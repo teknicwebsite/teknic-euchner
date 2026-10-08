@@ -1,0 +1,56 @@
+export default function CertificationsSection() {
+    return (
+        <section id="certifications" className="certifications">
+            <div className="cert-row">
+                <div className="cert-left">
+                    <h2 className="cert-heading">TEEPL Certifications</h2>
+
+                    <div className="cert-body">
+                        <div className="red-line"></div>
+                        <p className="cert-text">
+                            Our products support the machines and systems that keep modern manufacturing moving.
+                        </p>
+                    </div>
+                </div>
+
+                <div className="cert-logos">
+                    <div className="cert-logo cert-logo--iso">
+                        <img
+                            src="/assets/cert-iso.png"
+                            alt="ISO 9001:2015 certified company"
+                            width="124.81"
+                            height="124"
+                        />
+                    </div>
+
+                    <div className="cert-logo">
+                        <img
+                            src="/assets/cert-ul.png"
+                            alt="UL certification mark"
+                            width="124"
+                            height="124"
+                        />
+                    </div>
+
+                    <div className="cert-logo">
+                        <img
+                            src="/assets/cert-csa.png"
+                            alt="CSA certification mark"
+                            width="124"
+                            height="124"
+                        />
+                    </div>
+
+                    <div className="cert-logo cert-logo--bordered">
+                        <img
+                            src="/assets/cert-gptw.png"
+                            alt="Great Place To Work Certified, May 2024 to May 2025, India"
+                            width="124"
+                            height="124"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}

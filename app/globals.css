@@ -1,0 +1,4928 @@
+/* ============================================================
+   GLOBAL RESET + BODY
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: #ffffff;
+  color: #111111;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+
+/* ============================================================
+   SHARED — RED LINE
+   ============================================================ */
+
+.red-line {
+  width: 128px;
+  height: 1px;
+  background: #e60000;
+  margin-bottom: 14px;
+}
+
+
+/* ============================================================
+   SHARED — SECTION INTRO (ui-intro)
+   Used by SectionIntro.jsx
+   ============================================================ */
+
+.ui-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.ui-intro__heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 40.33px;
+  line-height: 1.276;
+  letter-spacing: 0;
+}
+
+.ui-intro__line {
+  display: block;
+}
+
+.ui-intro__side {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--ui-intro-body-w, 617px);
+}
+
+.ui-intro__rule {
+  display: block;
+  width: 128px;
+  height: 1px;
+  margin-bottom: 23px;
+  background: #e60000;
+}
+
+.ui-intro__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ui-intro__body p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.ui-intro--light .ui-intro__heading {
+  color: #0f0f0f;
+}
+
+.ui-intro--light .ui-intro__body p {
+  color: #5c5c5c;
+}
+
+.ui-intro--dark .ui-intro__heading {
+  color: #ffffff;
+}
+
+.ui-intro--dark .ui-intro__body p {
+  color: #cad1d9;
+}
+
+@media (max-width: 1100px) {
+  .ui-intro {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .ui-intro__side {
+    width: 100%;
+  }
+}
+
+
+/* ============================================================
+   SHARED — BUTTON SHINE
+   ============================================================ */
+
+.contact-button,
+.expert-button,
+.products-button,
+.control-gear-button,
+.journey-button,
+.quality-button,
+.talk-expert-button-2,
+.explore-products-button-2 {
+  position: relative;
+}
+
+.contact-button::before,
+.expert-button::before,
+.products-button::before,
+.control-gear-button::before,
+.journey-button::before,
+.quality-button::before,
+.talk-expert-button-2::before,
+.explore-products-button-2::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(255, 240, 240, 0.4) 50%,
+      transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition: background-position 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-button:hover::before,
+.expert-button:hover::before,
+.products-button:hover::before,
+.control-gear-button:hover::before,
+.journey-button:hover::before,
+.quality-button:hover::before,
+.talk-expert-button-2:hover::before,
+.explore-products-button-2:hover::before {
+  background-position: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-button::before,
+  .expert-button::before,
+  .products-button::before,
+  .control-gear-button::before,
+  .journey-button::before,
+  .quality-button::before,
+  .talk-expert-button-2::before,
+  .explore-products-button-2::before {
+    transition: none;
+  }
+}
+
+
+
+/* ============================================================
+   SECTION 1 — NAVBAR
+   ============================================================ */
+
+.navbar {
+  width: 1280px;
+  height: 60px;
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-left: 20px;
+  background: #151b20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+
+  /* cut the same corner as the Get In Touch button so the navbar bg doesn't show there */
+  clip-path: polygon(0 0, 100% 0, 100% 60%, calc(100% - 14.8px) 100%, 0 100%);
+}
+
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.logo-teknic {
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff;
+}
+
+.logo-euchner {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #e60000;
+}
+
+
+/* NAV ITEMS */
+
+.nav-links {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  height: 100%;
+  width: 100px;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #cccccc;
+  text-decoration: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  border-left: 1px solid #242b31;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-links a:first-child {
+  border-left: none;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  background: #e60000;
+}
+
+
+/* ABOUT LINK + ARROW */
+
+.about-link {
+  gap: 14px;
+}
+
+.nav-links .about-link {
+  width: 110px;
+  min-width: 110px;
+  justify-content: space-between;
+  padding: 0 17px;
+}
+
+.nav-arrow {
+  position: relative;
+  display: block;
+  width: 5px;
+  height: 14px;
+  font-size: 0;
+  line-height: 0;
+  transform: translateY(-1px);
+}
+
+.nav-arrow::before {
+  content: "";
+  position: absolute;
+  left: -1.4px;
+  top: 5.4px;
+  width: 5.5px;
+  height: 5.5px;
+  border-top: 1.5px solid #cccccc;
+  border-right: 1.5px solid #cccccc;
+  transform-origin: 75% 25%;
+  transform: rotate(45deg);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.about-link:hover .nav-arrow::before {
+  transform: rotate(135deg);
+  border-color: #ffffff;
+}
+
+
+/* SEARCH FIELD
+   Figma: 184 x 31, 1px red bottom border (inside),
+   padding 0 4px 6px 4px, vertically centred in the navbar */
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: center;
+  width: 184px;
+  height: 31px;
+  padding: 0 4px 6px 4px;
+  margin: 0 27px 0 48px;
+  border-bottom: 1px solid #e60000;
+}
+
+.nav-search input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.nav-search input::placeholder {
+  color: #cad1d9;
+  opacity: 1;
+}
+
+.nav-search-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+
+/* GET IN TOUCH */
+
+.contact-button {
+  background: #e60000 !important;
+  border-left: 1px solid #242b31 !important;
+  color: #ffffff !important;
+  font-family: "IBM Plex Mono", monospace !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  margin-left: 0;
+
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+}
+
+.nav-links .contact-button {
+  width: 148px;
+  min-width: 148px;
+  padding: 0 !important;
+}
+
+
+/* ============================================================
+   SECTION 1 — HERO
+   ============================================================ */
+
+.hero {
+  width: 100%;
+  height: 810px;
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+}
+
+
+/* HERO VIDEO */
+
+.hero-video {
+  position: absolute;
+  width: 1550px;
+  height: 872px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+  display: block;
+  opacity: 1;
+}
+
+
+/* CUSTOM VIDEO PLAY BUTTON */
+
+.video-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(25, 25, 25, 0.85);
+  cursor: pointer;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.play-icon {
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #ffffff;
+  margin-left: 4px;
+}
+
+.video-play-button:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(40, 40, 40, 0.95);
+}
+
+.video-play-button.hidden {
+  display: none;
+}
+
+
+/* VIDEO OVERLAY */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+/* HERO CONTENT */
+
+.hero-content {
+  width: 587px;
+  position: absolute;
+  left: 80px;
+  top: 470px;
+  z-index: 5;
+}
+
+.hero-content h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #ffffff;
+  width: 587px;
+  margin: 0 0 20px 0;
+}
+
+.hero-content>p {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #ffffff;
+  width: 587px;
+  margin: 0 0 24px 0;
+}
+
+
+/* HERO BUTTONS
+   Reference: ~60px height, 16px text, first button ~196px,
+   second ~224px. */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-buttons button {
+  height: 60px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  cursor: pointer;
+  border-radius: 0;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* Talk to an expert */
+.expert-button {
+  width: 196px;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+}
+
+.expert-button::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  background: #ffffff;
+  pointer-events: none;
+  clip-path: polygon(100% 60%,
+      90% 100%,
+      calc(90% - 1.26px) 100%,
+      calc(100% - 1.26px) 60%);
+}
+
+/* Explore our products */
+.products-button {
+  width: 224px;
+  background: #e60000;
+  color: #ffffff;
+  border: 1px solid #e60000;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+}
+
+
+/* RIGHT SIDE DESCRIPTION */
+
+.hero-description {
+  width: 296px;
+  position: absolute;
+  right: 80px;
+  top: 470px;
+  z-index: 5;
+}
+
+.hero-description p {
+  width: 296px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   SECTION 2 — ABOUT
+   ========================================================= */
+
+.about2 {
+  --about2-bg: #4e4c51;
+  --about2-text: #cad1d9;
+  --about2-highlight: #ffffff;
+  /* provisional */
+  --about2-red: #e60000;
+  --about2-font-heading: "Space Grotesk", sans-serif;
+  --about2-font-body: "IBM Plex Sans", sans-serif;
+  --about2-font-mono: "IBM Plex Mono", monospace;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 490px;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--about2-bg);
+  overflow: hidden;
+}
+
+/* ---- Decorative arcs ---- */
+.about2__arc {
+  position: absolute;
+  z-index: 0;
+  width: 300px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.about2__arc svg {
+  display: block;
+}
+
+.about2__arc--tr {
+  top: 0;
+  right: 0;
+}
+
+.about2__arc--bl {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);
+}
+
+/* ---- Row ---- */
+.about2__inner {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  height: 211px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+}
+
+/* ---- Left column ---- */
+.about2__left {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.about2__heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: var(--about2-font-heading);
+  font-weight: 700;
+  font-size: 40.33px;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.about2__heading span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ---- Button (with shine) ---- */
+.about2__btn {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 60px;
+  padding: 16px;
+  background: var(--about2-red);
+  color: #ffffff;
+  font-family: var(--about2-font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 19px),
+      calc(100% - 17px) 100%,
+      0 100%);
+}
+
+/* Shine: a soft diagonal light band that sweeps across on hover/focus */
+.about2__btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.7s ease;
+}
+
+.about2__btn:hover::before,
+.about2__btn:focus-visible::before {
+  left: 130%;
+}
+
+/* ---- Right column ---- */
+.about2__right {
+  flex: 0 0 auto;
+  width: 627px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about2__line {
+  display: block;
+  width: 128px;
+  height: 1px;
+  margin-bottom: -1px;
+  background: var(--about2-red);
+}
+
+.about2__text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--about2-font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--about2-text);
+}
+
+.about2__text p {
+  margin: -0.327em 0 -0.275em;
+}
+
+.about2__hl {
+  font-weight: 400;
+  color: var(--about2-highlight);
+}
+
+/* ---- Accessibility: no motion if the user asks for less ---- */
+@media (prefers-reduced-motion: reduce) {
+  .about2__btn::before {
+    transition: none;
+  }
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 1100px) {
+  .about2 {
+    height: auto;
+    padding: 60px 32px;
+  }
+
+  .about2__inner {
+    height: auto;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .about2__left {
+    gap: 32px;
+  }
+
+  .about2__heading span {
+    white-space: normal;
+  }
+
+  .about2__right {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================================
+   SECTION 3 — DECADES OF ENGINEERING
+   ========================================================== */
+
+.decades {
+  box-sizing: border-box;
+  width: 100%;
+  height: 574px;
+  min-height: 0;
+  padding: 60px 80px;
+  margin: 0;
+  background: #ffffff;
+  color: #0f0f0f;
+  display: block;
+  overflow: hidden;
+}
+
+.decades .decades-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.decades .decades-cards {
+  display: flex;
+  flex-direction: row;
+  grid-template-columns: none;
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.decades .decades-card {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  height: 252px;
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  background: rgba(92, 92, 92, 0.15);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* red corner marks: 8x8, 1px */
+.decades .decades-card .corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  transform: none;
+  border: 0 solid #e60000;
+  pointer-events: none;
+}
+
+.decades .decades-card .corner-tl {
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.decades .decades-card .corner-tr {
+  top: 0;
+  right: 0;
+  left: auto;
+  bottom: auto;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.decades .decades-card .corner-bl {
+  bottom: 0;
+  left: 0;
+  right: auto;
+  top: auto;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.decades .decades-card .corner-br {
+  bottom: 0;
+  right: 0;
+  left: auto;
+  top: auto;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.decades .decades-icon {
+  display: block;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  overflow: visible;
+}
+
+.decades .decades-value {
+  margin: -0.284em 0 -0.292em;
+  padding: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 20.16px;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #e60000;
+}
+
+.decades .decades-desc {
+  width: 201px;
+  margin: -0.327em 0 -0.275em;
+  padding: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+@media (max-width: 1100px) {
+  .decades {
+    height: auto;
+    padding: 48px 24px;
+  }
+
+  .decades .decades-inner {
+    height: auto;
+    gap: 48px;
+  }
+
+  .decades .decades-cards {
+    flex-wrap: wrap;
+  }
+
+  .decades .decades-card {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+@media (max-width: 600px) {
+  .decades .decades-card {
+    flex-basis: 100%;
+  }
+}
+
+
+/* ============================================================
+   SECTION B — WHY TEKNIC EUCHNER UPDATE
+   Figma (1440): white section, padding 60 / 80, gap 60, heading
+   40.33px centred, 6 rows x 190px with 24px gap (1260px list),
+   text column fills, image 383 x 190 with chamfered bottom-right.
+
+   Pure CSS stacking, no JavaScript. The rows are laid out as a normal
+   list. Each row is position: sticky at the same top offset, with a
+   higher z-index than the one before it, so when a row reaches the top
+   the next one slides up over it. After the last row has stuck and held
+   for a moment, the section ends and the next section scrolls up.
+
+   Sticky needs no ancestor with overflow set: none of the parents
+   (section, main, body) has one, and none is added here.
+   ============================================================ */
+
+.why-teknic {
+  --why-row-h: 190px;
+  --why-row-gap: 24px;
+  /* 85px = fixed navbar (25px top + 60px height), plus 20px of air */
+  --why-top: 105px;
+  /* how long the last row stays pinned before the section releases */
+  --why-hold: 24px;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.why-teknic-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.why-teknic-heading {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  color: #0f0f0f;
+}
+
+
+/* The list. Its height decides how long the rows can stay stuck. */
+.why-teknic-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--why-row-gap);
+}
+
+/* Hold space after the last row, so the last row can stay pinned
+   for --why-hold of scrolling before the section ends. */
+.why-teknic-stack::after {
+  content: "";
+  flex: none;
+  height: calc(var(--why-hold) - var(--why-row-gap));
+}
+
+
+/* One row. Opaque white background so it fully covers the row below it. */
+.why-teknic-row {
+  position: sticky;
+  top: var(--why-top);
+  z-index: var(--why-z, 1);
+  flex: none;
+  height: var(--why-row-h);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 383px;
+  column-gap: 24px;
+  background: #ffffff;
+}
+
+.why-teknic-text {
+  min-width: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e60000;
+}
+
+.why-teknic-row-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.why-teknic-row-desc {
+  max-width: 650px;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+/* Image: 383 x 190, chamfered bottom-right corner */
+.why-teknic-media {
+  width: 100%;
+  height: var(--why-row-h);
+  overflow: hidden;
+  background: #d9dde1;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 25px),
+      calc(100% - 25px) 100%,
+      0 100%);
+}
+
+.why-teknic-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* No stacking: small screens, or reduced motion.
+   Every row is simply shown, one after the other, in normal page flow. */
+@media (max-width: 1100px),
+(prefers-reduced-motion: reduce) {
+  .why-teknic-stack {
+    gap: 40px;
+  }
+
+  .why-teknic-stack::after {
+    display: none;
+  }
+
+  .why-teknic-row {
+    position: relative;
+    top: auto;
+    z-index: auto;
+  }
+}
+
+@media (max-width: 1100px) {
+  .why-teknic {
+    padding: 48px 24px;
+  }
+
+  .why-teknic-inner {
+    gap: 40px;
+  }
+
+  .why-teknic-heading {
+    font-size: 32px;
+  }
+
+  .why-teknic-row {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .why-teknic-media {
+    height: auto;
+    aspect-ratio: 383 / 190;
+  }
+}
+
+/* ============================================================
+   SECTION 6 — DESIGNED FOR MACHINES. TRUSTED ACROSS INDUSTRIES.
+   ============================================================ */
+
+.designed-machines {
+  width: 100%;
+  background: #4e4c51;
+  color: #ffffff;
+  padding: 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.designed-row-top {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.designed-heading {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #ffffff;
+  margin: 0;
+  width: 510px;
+  flex-shrink: 0;
+}
+
+
+.designed-caption {
+  width: 586px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.designed-caption .red-line {
+  margin-bottom: 0;
+}
+
+.designed-caption p {
+  width: 586px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #cad1d9;
+  margin: 0;
+}
+
+
+.designed-rows {
+  width: 100%;
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+
+  gap: 32px;
+}
+
+
+.designed-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 20px;
+
+}
+
+.designed-number {
+  width: 72px;
+  flex-shrink: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+.designed-title {
+  width: 647px;
+  flex-shrink: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: #ffffff;
+  margin: 0;
+}
+
+.designed-desc {
+  flex: 1;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #ffffff;
+  margin: 0;
+}
+
+.designed-arc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 112px;
+  height: 178px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.designed-arc svg {
+  display: block;
+}
+
+.designed-row-top,
+.designed-rows {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+/* ============================================================
+   SECTION 8 — QUALITY ISN'T AN INSPECTION. IT'S A COMMITMENT.
+   ============================================================ */
+
+.quality-section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 707px;
+  padding: 72px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 68px;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+
+.quality-image-wrap {
+  position: relative;
+  z-index: 1;
+  width: 585px;
+  height: 560px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.quality-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.quality-content {
+  position: relative;
+  z-index: 1;
+  width: 627px;
+  height: auto;
+  /* was 560px, now sized by its content */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 42px;
+  align-self: flex-start;
+  /* pins the heading to the image's top edge */
+}
+
+.quality-heading {
+  width: 534px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+  margin: -0.284em 0 -0.292em;
+}
+
+
+.quality-body-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quality-body-wrap .red-line {
+  margin-bottom: 0;
+}
+
+.quality-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  /* 2 lines between the 3 blocks of text, was 14px */
+}
+
+.quality-text {
+  width: 627px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+  margin: -0.327em 0 -0.275em;
+}
+
+
+.quality-button {
+  width: fit-content;
+  height: 60px;
+  padding: 0 16px;
+  background: #e60000;
+  border: none;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+
+}
+
+
+/* Decorative curves (Vector 7 top-right, Vector 8 bottom-right).
+   1px gradient border drawn with a mask. The unwanted sides sit
+   1px outside the section and get clipped by overflow: hidden. */
+.quality-section::before,
+.quality-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 7: 112 x 178, left + bottom edge */
+.quality-section::before {
+  top: -1px;
+  right: -1px;
+  width: 112px;
+  height: 178px;
+  border-bottom-left-radius: 96px;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 30%, #0f0f0f 100%);
+}
+
+/* Vector 8: 353 x 131, top + left edge */
+.quality-section::after {
+  bottom: -1px;
+  right: -1px;
+  width: 353px;
+  height: 131px;
+  border-top-left-radius: 96px;
+  background: linear-gradient(to top right, #0f0f0f 0%, #7a7a7a 30%, #0f0f0f 100%);
+}
+
+@media (max-width: 1100px) {
+  .quality-section {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+    padding: 48px 24px;
+  }
+
+  .quality-section::before,
+  .quality-section::after {
+    display: none;
+  }
+
+  .quality-image-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 585 / 560;
+  }
+
+  .quality-content,
+  .quality-heading,
+  .quality-text {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   SECTION 10 - FIND SOLUTION UPDATE
+   "Let's Find the Right Solution for Your Application."
+
+   Figma (1440): background #37353A, height 416, padding 60 / 80.
+   Column 296 = heading 79 + gap 40 + block 177.
+   Block 177 = Frame 68 (77) + gap 40 + buttons (60).
+   Frame 68 = red line 1 + 23 + paragraph 53 = 77.
+   Buttons 196 + 20 + 224 = 440. Two curves 300 x 100, 50% opacity.
+   Static.
+   ============================================================ */
+
+.find-solution {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 416px;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #37353a;
+  color: #ffffff;
+}
+
+
+/* Decorative curves: same technique as Section 9. The unwanted
+   sides sit 1px outside the section and are clipped. */
+.find-solution::before,
+.find-solution::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: top-right */
+.find-solution::before {
+  top: -1px;
+  right: -1px;
+}
+
+/* Vector 7: bottom-left, rotated 180deg */
+.find-solution::after {
+  bottom: -1px;
+  left: -1px;
+  transform: rotate(180deg);
+}
+
+
+/* ---------- Column (Frame 5) ---------- */
+
+.find-solution-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.find-solution-heading {
+  max-width: 100%;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+
+/* ---------- Block under the heading (Frame 69) ---------- */
+
+.find-solution-lower {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Frame 68: line 1 + 23 + paragraph 53 = 77. Flex column with gap 0
+   so the line margin and the paragraph trim margin do not collapse. */
+.find-solution-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.find-solution-body .red-line {
+  margin: 0 0 23px;
+}
+
+.find-solution-desc {
+  width: 100%;
+  max-width: 736px;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: #cad1d9;
+}
+
+
+/* ---------- Buttons (Frame 7: 196 + 20 + 224 = 440) ---------- */
+
+.find-solution-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Talk to an Expert: white 10% fill, 1px white border, 196 x 60 */
+.talk-expert-button-2 {
+  width: 196px;
+  height: 60px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.talk-expert-button-2::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  background: #ffffff;
+  pointer-events: none;
+  clip-path: polygon(100% 60%,
+      90% 100%,
+      calc(90% - 1.34px) 100%,
+      calc(100% - 1.34px) 60%);
+}
+
+/* Find Our Dealers: 224 x 60 */
+.explore-products-button-2 {
+  width: 224px;
+  height: 60px;
+  padding: 0;
+  background: #e60000;
+  border: none;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .find-solution {
+    height: auto;
+    padding: 48px 24px;
+  }
+
+  .find-solution::before,
+  .find-solution::after {
+    display: none;
+  }
+
+  .find-solution-heading,
+  .find-solution-desc {
+    width: 100%;
+  }
+
+  .find-solution-buttons {
+    flex-wrap: wrap;
+  }
+
+  .quality-content {
+    height: auto;
+    justify-content: flex-start;
+  }
+
+}
+
+
+
+/* ============================================================
+   SECTION 11 — FOOTER
+   Figma (1440): Frame 71, padding 60 / 80 / 0, content 1280.
+   Columns row 248 (brand 349 | 185 | 233 | 136, space-between,
+   3 gradient dividers 222 tall), padding-bottom 60, 1px gradient
+   bottom border. Bottom bar below (about 43px).
+
+   Text trimming follows the project convention: line-height 1.3 and
+   negative margins (-0.327em / -0.275em for IBM Plex,
+   -0.284em / -0.292em for Space Grotesk at line-height 1.276),
+   so the layout matches the Figma "cap height" trim in every browser.
+   ============================================================ */
+
+.footer {
+  --footer-bg: #4a4950;
+  --footer-accent: #e60000;
+  --footer-heading: #cad1d9;
+
+  width: 100%;
+  padding: 60px clamp(24px, 5.556vw, 80px) 0;
+  background: var(--footer-bg);
+  color: #ffffff;
+}
+
+.footer-content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+
+/* ---------- Frame 77: columns area + gradient bottom border ---------- */
+
+.footer-main {
+  padding-bottom: 60px;
+  border-style: solid;
+  border-width: 0 0 1px;
+  border-image: linear-gradient(90deg, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%) 1;
+}
+
+/* Frame 76 */
+.footer-columns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.footer-brand,
+.footer-links,
+.footer-contact,
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer-brand {
+  flex: 0 0 349px;
+}
+
+.footer-links {
+  flex: 0 0 185px;
+}
+
+.footer-contact,
+.footer-social {
+  flex: 0 0 auto;
+}
+
+/* Vertical gradient divider: 1 x 222 */
+.footer-divider {
+  flex: none;
+  width: 1px;
+  height: 222px;
+  background: linear-gradient(180deg,
+      rgba(122, 122, 122, 0.5) 0%,
+      #ffffff 50%,
+      rgba(122, 122, 122, 0.5) 100%);
+}
+
+
+/* ---------- Column 1: brand ---------- */
+
+.footer-tagline {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+/* Logo as text: outlined TEKNIC + solid red EUCHNER, 10px apart.
+   Margins trim the line box down to the cap height (about 24px). */
+.footer-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: -0.15em 0 -0.12em;
+  font-size: 32px;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.footer-logo-teknic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff;
+}
+
+.footer-logo-euchner {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #e60000;
+}
+
+.footer-brand-desc {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+
+/* ---------- Shared: red accent line + column heading ---------- */
+
+.footer-accent {
+  display: block;
+  flex: none;
+  width: 128px;
+  height: 1px;
+  background: var(--footer-accent);
+}
+
+.footer-col-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--footer-heading);
+}
+
+
+/* ---------- Column 2: quick links ---------- */
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  list-style: none;
+}
+
+.footer-nav-list li {
+  display: flex;
+}
+
+.footer-nav-list a {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+
+/* ---------- Column 3: contact ---------- */
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer-address,
+.footer-contact-link {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.footer-contact-link {
+  text-decoration: none;
+}
+
+
+/* ---------- Column 4: social ---------- */
+
+.footer-social-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: rgba(246, 246, 246, 0.149);
+  color: #ffffff;
+}
+
+.footer-social-btn svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+
+/* ---------- Frame 78: bottom bar ---------- */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+}
+
+.footer-copyright,
+.footer-credit,
+.footer-legal,
+.footer-legal a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.footer-copyright,
+.footer-credit,
+.footer-legal {
+  white-space: nowrap;
+}
+
+/* ---------- Focus (no hover states in Figma) ---------- */
+
+.footer a:focus-visible {
+  outline: 1px solid var(--footer-accent);
+  outline-offset: 4px;
+}
+
+
+/* ---------- Tablet: columns wrap 2 x 2 ---------- */
+
+@media (max-width: 1200px) {
+  .footer {
+    padding-top: 48px;
+  }
+
+  .footer-main {
+    padding-bottom: 48px;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
+  }
+
+  .footer-divider {
+    display: none;
+  }
+
+  .footer-bottom {
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+}
+
+
+/* ---------- Mobile: one column, bottom bar stacked and centred ---------- */
+
+@media (max-width: 700px) {
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .footer-contact-link {
+    overflow-wrap: anywhere;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .footer-copyright,
+  .footer-credit,
+  .footer-legal {
+    white-space: normal;
+  }
+}
+
+/* ============================================================
+   SECTION A — PRODUCT SWITCHER UPDATE
+   Section 4: "The Right Control Gear for Every Application."
+   Figma (1440): padding 60 / 80, gap 80, list 7 rows x 68px,
+   right column 628px (image 628 x 300).
+   The right column is a fixed-height viewport. All 7 items share one
+   grid cell and are moved by transform only, so the content scrolls
+   past the categories in between and page height never changes.
+   ============================================================ */
+
+.control-gear {
+  position: relative;
+  width: 100%;
+  padding: 60px 80px;
+  background: #4e4c51;
+  color: #ffffff;
+  overflow: clip;
+}
+
+.control-gear-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+
+/* Decorative curves (Figma Vector 6 top-left, Vector 7 bottom-right).
+   1px gradient border drawn with a mask; the unwanted sides sit
+   1px outside the section and are clipped by overflow. */
+.control-gear::before,
+.control-gear::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: 67 x 294, right + bottom edge */
+.control-gear::before {
+  top: -1px;
+  left: -1px;
+  width: 68px;
+  height: 295px;
+  border-bottom-right-radius: 48px;
+  background: linear-gradient(to top right, rgba(15, 15, 15, 0.5) 0%, rgba(122, 122, 122, 0.5) 50%, rgba(15, 15, 15, 0.5) 100%);
+}
+
+/* Vector 7: 237 x 95, left + top edge */
+.control-gear::after {
+  right: -1px;
+  bottom: -1px;
+  width: 238px;
+  height: 96px;
+  border-top-left-radius: 60px;
+  background: linear-gradient(to top right, rgba(15, 15, 15, 0.5) 0%, rgba(122, 122, 122, 0.5) 50%, rgba(15, 15, 15, 0.5) 100%);
+}
+
+
+/* ---------- Top row: heading + intro ---------- */
+
+.control-gear-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.control-gear-heading {
+  flex-shrink: 0;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.control-gear-caption {
+  flex: 0 0 628px;
+  width: 628px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.control-gear-caption .red-line {
+  margin-bottom: 0;
+}
+
+.control-gear-desc {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+
+/* ---------- Body: list + detail ---------- */
+
+.control-gear-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 628px;
+  column-gap: 52px;
+  align-items: stretch;
+}
+
+
+/* LEFT — category list (7 rows x 68px = 476px) */
+
+.control-gear-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.control-gear-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.control-gear-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 67px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.control-gear-link.is-active {
+  background: #41484c;
+}
+
+.control-gear-link:focus-visible {
+  outline: 1px solid #e60000;
+  outline-offset: -1px;
+}
+
+
+/* RIGHT — scrolling viewport.
+   Height = tallest item (all 7 items share one grid cell), so it never
+   changes and the page never moves. Overflow is clipped here only. */
+
+.control-gear-detail {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* One item = image + text + buttons. It is moved by transform only.
+   translateY(100%) is its own height, so (index - active) * 100% puts
+   the active item in view and the others above / below it. Moving from
+   one category to another scrolls past every category in between. */
+.cg-item {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transform: translate3d(0, calc((var(--cg-i, 0) - var(--cg-active, 0)) * 100%), 0);
+  transition: transform var(--cg-dur, 0.5s) cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* Image panel: fixed aspect ratio (628 x 300 on desktop) */
+.control-gear-image-frame {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 628 / 300;
+  overflow: hidden;
+  background: #41484c;
+}
+
+
+
+.control-gear-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Red corner marks: 16 x 16, 1px (Figma Vector 2 to 5) */
+.cg-corner {
+  position: absolute;
+  z-index: 4;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.cg-corner-tl {
+  top: 0;
+  left: 0;
+  border-top: 1px solid #e60000;
+  border-left: 1px solid #e60000;
+}
+
+.cg-corner-tr {
+  top: 0;
+  right: 0;
+  border-top: 1px solid #e60000;
+  border-right: 1px solid #e60000;
+}
+
+.cg-corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid #e60000;
+  border-left: 1px solid #e60000;
+}
+
+.cg-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid #e60000;
+  border-right: 1px solid #e60000;
+}
+
+/* Text + buttons fill the rest of the item (no fade, no visibility toggle) */
+.control-gear-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 30px;
+}
+
+.control-gear-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.control-gear-card-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.control-gear-card-desc {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+.control-gear-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.control-gear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 60px;
+  padding: 0 16px;
+  background: #e60000;
+  border: none;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+}
+
+/* Outlined "Explore all products": white 10% fill, 1px white border.
+   Padding is 15px (not 16px) because the 1px border is inside the 224px width. */
+.control-gear-button--ghost {
+  padding: 0 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #ffffff;
+}
+
+.control-gear-button--ghost::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  background: #ffffff;
+  pointer-events: none;
+  clip-path: polygon(100% 60%,
+      90% 100%,
+      calc(90% - 1.34px) 100%,
+      calc(100% - 1.34px) 60%);
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .control-gear {
+    padding: 48px 24px;
+  }
+
+  .control-gear-inner {
+    gap: 48px;
+  }
+
+  .control-gear::before,
+  .control-gear::after {
+    display: none;
+  }
+
+  .control-gear-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .control-gear-caption {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .control-gear-body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .control-gear-actions {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ---------- Reduced motion: simple state changes, no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .control-gear-link,
+  .cg-item {
+    transition: none;
+  }
+
+}
+
+
+/* ============================================================
+SECTION 7 - GERMAN UPDATE "German Know-How. Indian Manufacturing. Industrial Confidence."
+
+Figma (1440): white section,
+padding 60 / 80,
+gap 40,
+row 1280,
+caption 576,
+image 1280 x 500 radius 8,
+button 282 x 60. Image area: stacked images,
+opacity crossfade only (JSX timer).============================================================*/
+.german-section {
+  width: 100%;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.german-row {
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.german-left {
+  flex: 0 0 auto;
+}
+
+.german-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.german-caption {
+  flex: 0 1 576px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.german-caption .red-line {
+  margin-bottom: 9px;
+  /* 1px line + 9 + 14 gap = 24px, as in Figma */
+}
+
+.german-caption p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+.german-slider {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  aspect-ratio: 1280 / 500;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d9dde1;
+}
+
+.german-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s linear 0.8s;
+}
+
+.german-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+.journey-button {
+  width: 282px;
+  height: 60px;
+  padding: 0 0 0 16px;
+  background: #e60000;
+  border: none;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      0 100%);
+}
+
+@media (max-width: 1100px) {
+  .german-section {
+    padding: 48px 24px;
+  }
+
+  .german-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .german-caption {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .german-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .german-slide,
+  .german-slide.is-active {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   SECTION 9 - CERTIFICATIONS
+   "TEEPL Certifications"
+
+   Figma (1440): white section, height 400, padding 60 / 80,
+   row 1280 centred vertically (124px row), left column 586
+   (heading 28 + gap 40 + block 56 = 124), 4 round logos 124px,
+   gap 25. Two decorative curves 300 x 100 at 50% opacity.
+   Fully static.
+   ============================================================ */
+
+.certifications {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  height: 400px;
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+
+/* Decorative curves: 1px gradient border drawn with a mask, same
+   technique as the Quality section. The unwanted sides sit 1px
+   outside the section and are clipped by overflow: hidden. */
+.certifications::before,
+.certifications::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: top-right, shows left edge curving into bottom edge */
+.certifications::before {
+  top: -1px;
+  right: -1px;
+}
+
+/* Vector 7: bottom-left, same shape rotated 180deg (top + right edges) */
+.certifications::after {
+  bottom: -1px;
+  left: -1px;
+  transform: rotate(180deg);
+}
+
+
+/* ---------- Row ---------- */
+
+.cert-row {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+
+/* ---------- Left column (586 x 124) ---------- */
+
+.cert-left {
+  flex: 0 1 586px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cert-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: left;
+  color: #0f0f0f;
+}
+
+/* Flex column (not block) so the line margin and the paragraph trim
+   margin do not collapse into each other. 1 + 23 + 32 = 56px. */
+.cert-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.certifications .red-line {
+  margin-bottom: 23px;
+}
+
+.cert-text {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Logos (4 x 124px, gap 25) ---------- */
+
+.cert-logos {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.cert-logo {
+  position: relative;
+  flex: none;
+  width: 124px;
+  height: 124px;
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.cert-logo--iso {
+  width: 124.81px;
+}
+
+.cert-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Great Place To Work: 1px inner border, black at 10%.
+   Drawn above the image because an inset box-shadow would sit under it. */
+.cert-logo--bordered::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .certifications {
+    height: auto;
+    padding: 48px 24px;
+  }
+
+  .certifications::before,
+  .certifications::after {
+    display: none;
+  }
+
+  .cert-row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 40px;
+  }
+
+  .cert-left {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .cert-logos {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ============================================================
+   ABOUT PAGE — SECTION 1: HERO
+   Figma (1440): 1440 x 474, bg image, content block at
+   left 80 / top 217, width 631, gap 40.
+   Tag 87 x 36: padding 14, white 20% fill, background blur 40
+   (= 20px in CSS), 8 x 8 corner marks, IBM Plex Sans 600 12px.
+   H1: Space Grotesk 700, 50.81px, line-height 58px.
+   Trim margins are the project convention recalculated for
+   each line-height (tag text lh 1, H1 lh 1.1415).
+   ============================================================ */
+
+.about-s1-hero {
+  position: relative;
+  width: 100%;
+  height: 474px;
+  overflow: hidden;
+  background: #0b1014 url("/assets/about/about-hero-bg.png") center / cover no-repeat;
+  color: #ffffff;
+}
+
+.about-s1-content {
+  position: absolute;
+  top: 217px;
+  left: max(80px, calc((100% - 1280px) / 2));
+  width: 631px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+
+/* ---------- Tag ---------- */
+
+.about-s1-tag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.about-s1-tag-text {
+  margin: -0.177em 0 -0.125em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.about-s1-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid #ffffff;
+}
+
+.about-s1-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.about-s1-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.about-s1-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.about-s1-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+
+/* ---------- Heading ---------- */
+
+.about-s1-heading {
+  margin: -0.217em 0 -0.225em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  font-weight: 700;
+  line-height: 1.1415;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.about-s1-heading span {
+  display: block;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s1-hero {
+    height: auto;
+    min-height: 474px;
+    padding: 170px 24px 60px;
+  }
+
+  .about-s1-content {
+    position: static;
+    width: 100%;
+  }
+
+  .about-s1-heading {
+    font-size: clamp(32px, 6vw, 50.81px);
+  }
+
+  .about-s1-heading span {
+    display: inline;
+  }
+}
+
+
+/* ============================================================
+   ABOUT PAGE — SECTION 2: GERMAN ENGINEERING INTRO
+   Figma (1440): white, padding 60 / 80, row 1280 x 361.
+   Left column 629 (gap 40): H2 40.33px + body block
+   (red line, gap 24, 4 paragraphs 617 wide, gap 16).
+   Image 600 x 361, cropped to the row on the right.
+   ============================================================ */
+
+.about-s2-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.about-s2-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+
+/* ---------- Left column ---------- */
+
+.about-s2-left {
+  flex: 0 1 629px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-s2-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.about-s2-heading span {
+  display: block;
+}
+
+.about-s2-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-s2-body .red-line {
+  margin-bottom: 0;
+}
+
+.about-s2-text {
+  max-width: 617px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-s2-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Image ---------- */
+
+.about-s2-media {
+  flex: 0 1 595px;
+  min-width: 0;
+  height: 361px;
+  overflow: hidden;
+}
+
+.about-s2-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s2-section {
+    padding: 48px 24px;
+  }
+
+  .about-s2-inner {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .about-s2-left {
+    flex: 0 0 auto;
+  }
+
+  .about-s2-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-s2-heading span {
+    display: inline;
+  }
+
+  .about-s2-text {
+    max-width: 100%;
+  }
+
+  .about-s2-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 595 / 361;
+  }
+}
+
+/* ============================================================
+   ABOUT PAGE — SECTION 3: OUR HERITAGE
+   Figma (1440): bg #4E4C51, padding 60 / 80, content 1280,
+   gap 80 between head and columns. Head: tag + 40 + H1 (631).
+   Columns: H4 25.4px, 2 x 60 fading line, 128px red line, body
+   text max 348, gap 24 between blocks. Curves 300 x 100 (top-right)
+   and 300 x 80 (bottom-left, rotated 180deg).
+   Animation: columns rise from below one after another and blink
+   once. Tune with the three variables below.
+   The tag reuses .about-s1-tag classes (same design).
+   ============================================================ */
+
+.about-s3-section {
+  --about-s3-rise: 200px;
+  /* how far below the columns start */
+  --about-s3-dur: 1.1s;
+  /* length of one column's animation */
+  --about-s3-stagger: 1.1s;
+  /* delay between columns */
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+/* Decorative curves: 1px gradient border drawn with a mask.
+   The unwanted sides sit 1px outside and are clipped. */
+.about-s3-section::before,
+.about-s3-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 300px;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: 300 x 100, top-right */
+.about-s3-section::before {
+  top: -1px;
+  right: -1px;
+  height: 100px;
+  border-bottom-left-radius: 100px;
+}
+
+/* Vector 7: 300 x 80, bottom-left, rotated 180deg */
+.about-s3-section::after {
+  bottom: -1px;
+  left: -1px;
+  height: 80px;
+  border-bottom-left-radius: 80px;
+  transform: rotate(180deg);
+}
+
+.about-s3-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+
+/* ---------- Head ---------- */
+
+.about-s3-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.about-s3-heading {
+  max-width: 631px;
+  margin: -0.217em 0 -0.225em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  font-weight: 700;
+  line-height: 1.1415;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.about-s3-heading span {
+  display: block;
+}
+
+
+/* ---------- Columns ---------- */
+
+.about-s3-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 422fr) minmax(0, 356fr) minmax(0, 422fr);
+  column-gap: 40px;
+  align-items: start;
+}
+
+.about-s3-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+
+  /* hidden until the section scrolls into view */
+  opacity: 0;
+  transform: translateY(var(--about-s3-rise));
+}
+
+.about-s3-section.is-visible .about-s3-col {
+  animation: about-s3-rise var(--about-s3-dur) both;
+  animation-delay: calc(var(--about-s3-i) * var(--about-s3-stagger));
+}
+
+@keyframes about-s3-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--about-s3-rise));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  70% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+
+  85%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-s3-col-title {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.about-s3-vline {
+  display: block;
+  flex: none;
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(to bottom, #ffffff 0%, #4e4c51 100%);
+}
+
+.about-s3-col-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.about-s3-col-body .red-line {
+  margin-bottom: 0;
+}
+
+.about-s3-col-text {
+  width: 100%;
+  max-width: 348px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-s3-col-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: #cad1d9;
+}
+
+
+/* ---------- Reduced motion: show everything, no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-s3-col {
+    opacity: 1;
+    transform: none;
+  }
+
+  .about-s3-section.is-visible .about-s3-col {
+    animation: none;
+  }
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s3-section {
+    padding: 48px 24px;
+  }
+
+  .about-s3-section::before,
+  .about-s3-section::after {
+    display: none;
+  }
+
+  .about-s3-inner {
+    gap: 56px;
+  }
+
+  .about-s3-heading {
+    font-size: clamp(32px, 6vw, 50.81px);
+  }
+
+  .about-s3-heading span {
+    display: inline;
+  }
+
+  .about-s3-cols {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
+  }
+}
+
+/* ============================================================
+   ABOUT PAGE — SECTION 4: INDUSTRIAL CONTROL GEAR
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Top row: left 616 (tag 36 + 24 + H2 79), right 617
+   (red line, 23, paragraph). Bottom row (gap 48): image 615 x 321
+   with chamfered bottom-right corner, right column 617
+   (label 11 + 24 + grid 209 + 24 + paragraph 53).
+   Grid: 2 x 3 tiles, 211 wide, gap 16, padding 24, fill #E7E7E7.
+   Icon 11 x 10: grey 8x8 (#4E4C51) in front at 0,0, red 8x8
+   (#E60000) behind at 3,2. They swap places every 3 seconds.
+   ============================================================ */
+
+.about-s4-section {
+
+  --about-s4-cycle: 6s;
+  /* two swaps per cycle = one swap every 3s */
+
+  --about-s4-lift: 60px;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.about-s4-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Top row ---------- */
+
+.about-s4-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.about-s4-head {
+  flex: 0 1 616px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Tag: same box as the Section 1 tag, grey fill, red corners */
+.about-s4-tag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.about-s4-tag-text {
+  margin: -0.177em 0 -0.125em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #0f0f0f;
+}
+
+.about-s4-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid #e60000;
+}
+
+.about-s4-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.about-s4-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.about-s4-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.about-s4-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.about-s4-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.about-s4-heading span {
+  display: block;
+}
+
+.about-s4-side {
+  flex: 0 1 617px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-center;
+
+}
+
+.about-s4-side .red-line {
+  margin-top: 20px;
+  margin-bottom: 23px;
+}
+
+.about-s4-intro {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Bottom row ---------- */
+
+.about-s4-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+/* Image: fills the left space (615 at full width), 321 tall,
+   bottom-right corner cut */
+.about-s4-media {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 321px;
+  overflow: hidden;
+  background: #d9dde1;
+}
+
+.about-s4-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-s4-detail {
+  flex: 0 0 617px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+}
+
+
+
+
+
+.about-s4-label,
+.about-s4-note {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.about-s4-label {
+  color: #0f0f0f;
+}
+
+.about-s4-note {
+  color: #5c5c5c;
+}
+
+
+/* ---------- Tiles ---------- */
+
+.about-s4-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 211px);
+  gap: 16px;
+}
+
+.about-s4-tile {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 211px;
+  padding: 24px;
+  background: #e7e7e7;
+}
+
+.about-s4-tile-text {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #5c5c5c;
+}
+
+/* corner marks: 8 x 8, 1px, #0F0F0F */
+.about-s4-tile-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid #0f0f0f;
+}
+
+.about-s4-tile-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.about-s4-tile-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.about-s4-tile-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.about-s4-tile-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+
+/* ---------- Icon: two squares that swap places ---------- */
+
+.about-s4-icon {
+  position: relative;
+  flex: none;
+  width: 11px;
+  height: 10px;
+  isolation: isolate;
+}
+
+.about-s4-sq {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  animation-duration: var(--about-s4-cycle);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.about-s4-sq--grey {
+  background: #4e4c51;
+  animation-name: about-s4-grey;
+}
+
+.about-s4-sq--red {
+  background: #e60000;
+  animation-name: about-s4-red;
+}
+
+/* hold 3s, move (0.5s) so the swap lands on every 3s mark */
+@keyframes about-s4-grey {
+
+  0%,
+  41.66% {
+    transform: translate(0, 0);
+    z-index: 2;
+  }
+
+  50%,
+  91.66% {
+    transform: translate(3px, 2px);
+    z-index: 1;
+  }
+
+  100% {
+    transform: translate(0, 0);
+    z-index: 2;
+  }
+}
+
+@keyframes about-s4-red {
+
+  0%,
+  41.66% {
+    transform: translate(3px, 2px);
+    z-index: 1;
+  }
+
+  50%,
+  91.66% {
+    transform: translate(0, 0);
+    z-index: 2;
+  }
+
+  100% {
+    transform: translate(3px, 2px);
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-s4-sq {
+    animation: none;
+  }
+
+  .about-s4-sq--red {
+    transform: translate(3px, 2px);
+  }
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s4-section {
+    padding: 48px 24px;
+
+  }
+
+  .about-s4-inner {
+    gap: 40px;
+  }
+
+  .about-s4-top,
+  .about-s4-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .about-s4-head,
+  .about-s4-side {
+    flex: 0 0 auto;
+    width: 100%;
+    align-self: auto;
+  }
+
+  .about-s4-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-s4-heading span {
+    display: inline;
+  }
+
+  .about-s4-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 615 / 321;
+  }
+
+  .about-s4-detail {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .about-s4-grid {
+    grid-template-columns: repeat(auto-fit, minmax(211px, 1fr));
+  }
+
+  .about-s4-tile {
+    width: auto;
+  }
+}
+
+
+/* ============================================================
+   ABOUT PAGE — SECTION 5: MANUFACTURING
+   Figma (1440): 1440 x 700, full-bleed photo with 30% black
+   overlay. Centred glass card 882 wide (padding 24, gap 40,
+   black 25%, blur 40 = 20px CSS), 12 x 12 red corner marks, 2px.
+   Inside: tag (reuses .about-s1-tag), H1 50.81px centred,
+   body block 600 wide (red line, gap 24, 3 paragraphs, gap 14).
+   Animation (plays once when the section scrolls in):
+   1) photo starts zoomed in and settles to normal framing,
+   2) the card slides up and fades in.
+   Tune with the variables below.
+   ============================================================ */
+
+.about-s5-section {
+  --about-s5-zoom: 1.8;
+  /* photo scale while it pops (settles to 1) */
+  --about-s5-origin: 55% 45%;
+  --about-s5-grow-dur: 0.8s;
+  /* 1) tiny box grows to full */
+  --about-s5-hold: 0.5s;
+  /* 2) pause with photo only */
+  --about-s5-settle-dur: 1s;
+  /* 3) photo zooms out */
+  --about-s5-card-dur: 0.7s;
+  /* 3) card slides up */
+  --about-s5-rise: 440px;
+  /* card starts below the section */
+  --about-s5-settle-delay: calc(var(--about-s5-grow-dur) + var(--about-s5-hold));
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  height: 700px;
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+
+/* ---------- Photo ---------- */
+
+/* Starts as the Figma 22 x 10 box in the exact centre, then grows to full */
+.about-s5-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  clip-path: inset(49.3% 49.2% 49.3% 49.2%);
+}
+
+.about-s5-section.is-visible .about-s5-media {
+  animation: about-s5-grow var(--about-s5-grow-dur) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes about-s5-grow {
+  from {
+    clip-path: inset(49.3% 49.2% 49.3% 49.2%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.about-s5-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--about-s5-zoom));
+  transform-origin: var(--about-s5-origin);
+  will-change: transform;
+}
+
+/* black 30% overlay (Figma Rectangle 10 fill) */
+.about-s5-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* after the hold, the photo zooms out to its normal framing */
+.about-s5-section.is-visible .about-s5-media img {
+  animation: about-s5-zoom var(--about-s5-settle-dur) cubic-bezier(0.33, 1, 0.68, 1) var(--about-s5-settle-delay) both;
+}
+
+@keyframes about-s5-zoom {
+  from {
+    transform: scale(var(--about-s5-zoom));
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Glass card ---------- */
+
+.about-s5-card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 882px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  background: rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+
+  /* hidden until the section scrolls into view */
+  opacity: 0;
+  transform: translateY(var(--about-s5-rise));
+}
+
+.about-s5-section.is-visible .about-s5-card {
+  animation: about-s5-rise var(--about-s5-card-dur) cubic-bezier(0.33, 1, 0.68, 1) var(--about-s5-settle-delay) both;
+}
+
+@keyframes about-s5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--about-s5-rise));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* red corner marks: 12 x 12, 2px */
+.about-s5-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border: 0 solid #e60000;
+}
+
+.about-s5-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.about-s5-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.about-s5-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.about-s5-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+
+/* ---------- Heading ---------- */
+
+.about-s5-heading {
+  width: 100%;
+  margin: -0.217em 0 -0.225em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  font-weight: 700;
+  line-height: 1.1415;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.about-s5-heading span {
+  display: block;
+}
+
+
+/* ---------- Body (Frame 5: 600 wide, gap 24) ---------- */
+
+.about-s5-body {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.about-s5-body .red-line {
+  margin-bottom: 0;
+}
+
+.about-s5-text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-s5-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: #cad1d9;
+}
+
+
+/* ---------- Reduced motion: show final state, no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-s5-media img {
+    transform: none;
+  }
+
+  .about-s5-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .about-s5-section.is-visible .about-s5-media img,
+  .about-s5-section.is-visible .about-s5-card {
+    animation: none;
+  }
+
+  .about-s5-media {
+    clip-path: none;
+  }
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s5-section {
+    --about-s5-zoom: 1.6;
+    --about-s5-rise: 80px;
+
+    height: auto;
+    min-height: 700px;
+    padding: 48px 24px;
+  }
+
+  .about-s5-heading {
+    font-size: clamp(30px, 6vw, 50.81px);
+  }
+
+  .about-s5-heading span {
+    display: inline;
+  }
+}
+
+/* ============================================================
+   ABOUT PAGE — SECTION 6: QUALITY COMES FIRST
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Header row (space-between): left 616 (tag, gap 24, H2),
+   right 617 (red line, gap 24, 2 paragraphs, gap 12).
+   Cards: 3 x 410, gap 25. Each card: 1px dashed red top line
+   (dashes 2, 2), padding-top 20, photo 410 x 300, gap 30,
+   text block (title 25.4px, gap 24, description 16px).
+   Gap 40, then centred button (reuses .quality-button).
+   Curve: 300 x 100, bottom-left, rotated 180deg, 50% opacity
+   (same technique as .certifications::after).
+   The tag reuses .about-s4-tag classes. Static section.
+   ============================================================ */
+
+.about-s6-section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+/* Decorative curve: 1px gradient border drawn with a mask.
+   The unwanted sides sit 1px outside and are clipped. */
+.about-s6-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  bottom: -1px;
+  left: -1px;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  transform: rotate(180deg);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.about-s6-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Header row ---------- */
+
+.about-s6-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.about-s6-title-col {
+  flex: 0 1 616px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.about-s6-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.about-s6-side {
+  flex: 0 1 617px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.about-s6-side .red-line {
+  margin-bottom: -1px;
+}
+
+.about-s6-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-s6-intro p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Cards + button ---------- */
+
+.about-s6-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-s6-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 25px;
+  align-items: stretch;
+}
+
+.about-s6-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-top: 21px;
+  /* 1px dashed line + 20px padding */
+}
+
+/* Dashed top line: 1px, dashes 2 / gaps 2 (CSS "dashed" borders are browser-dependent) */
+.about-s6-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg,
+      #e60000 0,
+      #e60000 2px,
+      transparent 2px,
+      transparent 4px);
+  pointer-events: none;
+}
+
+.about-s6-photo {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.about-s6-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-s6-card-title {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.about-s6-card-desc {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Button ---------- */
+
+.about-s6-action {
+  display: flex;
+  justify-content: center;
+}
+
+/* .quality-button supplies colour, font, height, shine hover.
+   These lines make it work on an <a> and set the 16px cut corner. */
+.about-s6-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      0 100%);
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s6-section {
+    padding: 48px 24px;
+  }
+
+  .about-s6-section::after {
+    display: none;
+  }
+
+  .about-s6-inner {
+    gap: 40px;
+  }
+
+  .about-s6-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .about-s6-title-col,
+  .about-s6-side {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .about-s6-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-s6-cards {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .about-s6-photo {
+    height: auto;
+    aspect-ratio: 410 / 300;
+  }
+}
+
+/* Section 6: match Figma's 392px text box on card 2 */
+@media (min-width: 1101px) {
+  .about-s6-card:nth-child(2) .about-s6-card-desc {
+    max-width: 392px;
+  }
+}
+
+/* ============================================================
+   ABOUT PAGE — SECTION 7: OUR APPROACH
+   Figma (1440): bg #4E4C51, padding 60 / 80, content 1280 x 459,
+   gap 60. Left column 610 (gap 60): head (tag 36, gap 40, H1 50.81px,
+   3 lines) + body (red line, gap 24, 3 paragraphs, gap 14).
+   Image 610 x 459 on the right. Curve (Vector 6): 300 x 100,
+   top-right, 1px gradient border.
+   The tag reuses .about-s1-tag classes. Static section.
+   ============================================================ */
+
+.about-s7-section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+/* Vector 6: 300 x 100, top-right. 1px gradient border drawn with a mask;
+   the unwanted sides sit 1px outside and are clipped. */
+.about-s7-section::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -1px;
+  right: -1px;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.about-s7-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+}
+
+
+/* ---------- Left column ---------- */
+
+.about-s7-left {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.about-s7-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.about-s7-heading {
+  margin: -0.217em 0 -0.225em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  font-weight: 700;
+  line-height: 1.1415;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.about-s7-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.about-s7-body .red-line {
+  margin-bottom: -1px;
+}
+
+.about-s7-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-s7-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+
+/* ---------- Image ---------- */
+
+.about-s7-media {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 459px;
+  overflow: hidden;
+  background: #37353a;
+}
+
+.about-s7-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s7-section {
+    padding: 48px 24px;
+  }
+
+  .about-s7-section::before {
+    display: none;
+  }
+
+  .about-s7-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .about-s7-left {
+    flex: 0 0 auto;
+    gap: 40px;
+  }
+
+  .about-s7-heading {
+    font-size: clamp(30px, 6vw, 50.81px);
+  }
+
+  .about-s7-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 610 / 459;
+  }
+}
+
+/* ============================================================
+   ABOUT PAGE — SECTION 8: EXPERIENCE THAT SUPPORTS INDUSTRIAL APPLICATIONS
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Head (gap 24): centred QUALITY tag + H2 40.33px (2 lines, 616 wide).
+   List: 5 rows x 190 with gap 24 (1046). Row = text 873 (red top line,
+   padding-top 20, gap 24, title 25.4px, text 650 max) + image 383 x 190,
+   gap 24.
+   Stacking is identical to Home: the rows reuse the .why-teknic-stack /
+   -row / -text / -media classes, which use position: sticky.
+   IMPORTANT: sticky breaks if an ancestor has overflow: hidden, so the
+   section uses overflow: clip (which does not create a scroll container).
+   Curves: Vector 6 (top-right) and Vector 7 (bottom-left, rotated 180deg),
+   300 x 100, 50% opacity, same technique as .certifications.
+   The tag reuses .about-s4-tag classes.
+   ============================================================ */
+
+.about-s8-section {
+  /* same variables the Home stacking CSS reads */
+  --why-row-h: 190px;
+  --why-row-gap: 24px;
+  --why-top: 105px;
+  /* fixed navbar (25 + 60) + 20px of air */
+  --why-hold: 24px;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+/* Decorative curves: 1px gradient border drawn with a mask.
+   The unwanted top/right sides are cut with clip-path, so the section
+   needs no overflow (sticky rows need that). */
+.about-s8-section::before,
+.about-s8-section::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  clip-path: inset(1px 1px 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: top-right */
+.about-s8-section::before {
+  top: 0;
+  right: 0;
+}
+
+/* Vector 7: bottom-left, rotated 180deg */
+.about-s8-section::after {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);
+}
+
+.about-s8-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head ---------- */
+
+.about-s8-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.about-s8-heading {
+  max-width: 616px;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #0f0f0f;
+}
+
+.about-s8-heading span {
+  display: block;
+}
+
+
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s8-section {
+    padding: 48px 24px;
+  }
+
+  .about-s8-section::before,
+  .about-s8-section::after {
+    display: none;
+  }
+
+  .about-s8-inner {
+    gap: 40px;
+  }
+
+  .about-s8-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-s8-heading span {
+    display: inline;
+  }
+}
+
+/* ============================================================
+   ABOUT PAGE — SECTION 9: OUR COMMITMENT
+   Figma (1440): bg #37353A, padding 60 / 80, row 1280 x 519, gap 60.
+   Image 610 x 519 (left). Right column 610, gap 60: head (gap 40:
+   tag 36 + H2 50.81px, 2 lines = 94 trimmed), body (red line, gap 24,
+   3 paragraphs, gap 14), buttons (gap 20). 170 + 60 + 169 + 60 + 60 = 519.
+   Curve: Vector 6, 300 x 100, top-right, 1px gradient border, 50% opacity
+   (same as the Home find-solution section, which has the same background).
+   The tag reuses .about-s1-tag classes. The buttons reuse
+   .talk-expert-button-2 / .explore-products-button-2 (they supply size,
+   colours, cut corner and the shine hover). Static section.
+   ============================================================ */
+
+.about-s9-section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #37353a;
+  color: #ffffff;
+}
+
+/* Vector 6: 1px gradient border drawn with a mask. The unwanted sides
+   sit 1px outside the section and are clipped by overflow: hidden. */
+.about-s9-section::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -1px;
+  right: -1px;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.about-s9-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+}
+
+
+/* ---------- Image ---------- */
+
+.about-s9-media {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 519px;
+  overflow: hidden;
+  background: #4e4c51;
+}
+
+.about-s9-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Content column ---------- */
+
+.about-s9-content {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.about-s9-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.about-s9-heading {
+  margin: -0.217em 0 -0.225em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  font-weight: 700;
+  line-height: 1.1415;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.about-s9-heading span {
+  display: block;
+}
+
+.about-s9-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.about-s9-body .red-line {
+  margin-bottom: -1px;
+}
+
+.about-s9-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-s9-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.about-s9-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* The shared button classes were written for <button>. This lets them
+   work on a link: centred text, no underline. */
+.about-s9-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s9-section {
+    padding: 48px 24px;
+  }
+
+  .about-s9-section::before {
+    display: none;
+  }
+
+  .about-s9-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .about-s9-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 610 / 519;
+  }
+
+  .about-s9-content {
+    flex: 0 0 auto;
+    gap: 40px;
+  }
+
+  .about-s9-heading {
+    font-size: clamp(30px, 6vw, 50.81px);
+  }
+
+  .about-s9-heading span {
+    display: inline;
+  }
+
+  .about-s9-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+/* Section 9: pin the right column to the image height (Figma: 519px) so
+   the buttons end exactly at the image's bottom edge */
+@media (min-width: 1101px) {
+  .about-s9-inner {
+    align-items: stretch;
+  }
+
+  .about-s9-content {
+    justify-content: space-between;
+  }
+}
+
+
+/* ============================================================
+   ABOUT PAGE — SECTION 10: LOOKING FOR THE RIGHT INDUSTRIAL CONTROL SOLUTION?
+   Same structure as the Home find-solution section, on white.
+   Figma (1440): white, padding 60 / 80, height hugs the content
+   (60 + heading 79 + 40 + block 56 + 40 + buttons 60 + 60 = 395).
+   Block = red line 1 + 23 + paragraph 32 (2 lines, max 736).
+   Buttons 196 + 20 + 224. Curves 300 x 100, 50% opacity, top-right and
+   bottom-left (same technique as .certifications).
+   Buttons reuse .talk-expert-button-2 / .explore-products-button-2
+   (size, cut corner, shine); the ghost one is recoloured for white.
+   Static section.
+   ============================================================ */
+
+.about-s10-section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+/* Decorative curves: 1px gradient border drawn with a mask.
+   The unwanted sides sit 1px outside and are clipped. */
+.about-s10-section::before,
+.about-s10-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: top-right */
+.about-s10-section::before {
+  top: -1px;
+  right: -1px;
+}
+
+/* Vector 7: bottom-left, rotated 180deg */
+.about-s10-section::after {
+  bottom: -1px;
+  left: -1px;
+  transform: rotate(180deg);
+}
+
+.about-s10-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.about-s10-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #0f0f0f;
+}
+
+.about-s10-heading span {
+  display: block;
+}
+
+.about-s10-lower {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Flex column with gap 0 so the line margin and the paragraph trim
+   margin do not collapse. 1 + 23 + 32 = 56px. */
+.about-s10-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.about-s10-body .red-line {
+  margin: 0 0 23px;
+}
+
+.about-s10-desc {
+  width: 100%;
+  max-width: 736px;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.about-s10-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* The shared button classes were written for <button>. This lets them
+   work on a link: centred text, no underline. */
+.about-s10-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Ghost button on white: dark border, dark text, dark diagonal edge,
+   dark shine (the shared white shine is invisible on white). */
+.about-s10-section .talk-expert-button-2 {
+  background: transparent;
+  border-color: #0f0f0f;
+  color: #0f0f0f;
+}
+
+.about-s10-section .talk-expert-button-2::after {
+  background: #0f0f0f;
+}
+
+.about-s10-section .talk-expert-button-2::before {
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(15, 15, 15, 0.12) 50%,
+      transparent 58%);
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .about-s10-section {
+    padding: 48px 24px;
+  }
+
+  .about-s10-section::before,
+  .about-s10-section::after {
+    display: none;
+  }
+
+  .about-s10-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-s10-heading span {
+    display: inline;
+  }
+
+  .about-s10-buttons {
+    flex-wrap: wrap;
+  }
+}
