@@ -6,7 +6,7 @@ const QUICK_LINKS = [
     { label: "Products", href: "#products" },
     { label: "Dealers", href: "#dealers" },
     { label: "Events", href: "#events" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {

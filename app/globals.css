@@ -3046,42 +3046,33 @@ opacity crossfade only (JSX timer).=============================================
   color: #ffffff;
 }
 
-/* Decorative curves: 1px gradient border drawn with a mask.
-   The unwanted sides sit 1px outside and are clipped. */
-.about-s3-section::before,
-.about-s3-section::after {
+/* Decorative curves: the exact Figma exports (301 x 101 each, stroke
+   at 50% opacity, gradient #0F0F0F > #7A7A7A > #0F0F0F). The 0.5px
+   offsets match how Figma exports the stroke. */
+.contact-s6-section::before,
+.contact-s6-section::after {
   content: "";
   position: absolute;
   z-index: 0;
-  box-sizing: border-box;
-  width: 300px;
-  padding: 1px;
+  width: 301px;
+  height: 101px;
   pointer-events: none;
-  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
-/* Vector 6: 300 x 100, top-right */
-.about-s3-section::before {
-  top: -1px;
-  right: -1px;
-  height: 100px;
-  border-bottom-left-radius: 100px;
+/* Vector 6: top-right */
+.contact-s6-section::before {
+  top: 0;
+  right: -0.5px;
+  background-image: url("/assets/contact/contact-s6-curve-tr.svg");
 }
 
-/* Vector 7: 300 x 80, bottom-left, rotated 180deg */
-.about-s3-section::after {
-  bottom: -1px;
-  left: -1px;
-  height: 80px;
-  border-bottom-left-radius: 80px;
-  transform: rotate(180deg);
+/* Vector 7: bottom-left */
+.contact-s6-section::after {
+  bottom: -0.5px;
+  left: 0;
+  background-image: url("/assets/contact/contact-s6-curve-bl.svg");
 }
 
 .about-s3-inner {
@@ -4925,4 +4916,1592 @@ opacity crossfade only (JSX timer).=============================================
   .about-s10-buttons {
     flex-wrap: wrap;
   }
+}
+
+/* ============================================================
+   CONTACT PAGE — NAVBAR ACTIVE STATE
+   The current page's link shows red (same look as hover).
+   Only used when Navbar gets page="contact".
+   ============================================================ */
+
+.nav-links a.is-active {
+  color: #ffffff;
+  background: #e60000;
+}
+
+
+/* ============================================================
+   CONTACT PAGE — SECTION 1: HERO
+   Figma (1440): 1440 x 474, same background image as About.
+   Row at left 80 / top 217, width 1280, space-between, bottom
+   aligned (the paragraph's last line sits on the H1's last line).
+   Left 631 (tag 36 + gap 40 + H1 94 = 170).
+   Right 384 (red line 0 + gap 24 + paragraph 32 = 56).
+   The container, tag, corner marks and H1 reuse the .about-s1-*
+   classes (same design). Image overlay: black 20% (Figma image
+   layer fill). Set --contact-s1-overlay to 0 to remove it.
+   ============================================================ */
+
+.contact-s1-hero {
+  --contact-s1-overlay: 0.2;
+}
+
+.contact-s1-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--contact-s1-overlay));
+  pointer-events: none;
+}
+
+.contact-s1-content {
+  position: absolute;
+  z-index: 1;
+  top: 217px;
+  left: max(80px, calc((100% - 1280px) / 2));
+  right: max(80px, calc((100% - 1280px) / 2));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+
+/* ---------- Left block ---------- */
+
+.contact-s1-left {
+  flex: 0 1 631px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+
+/* ---------- Right block ---------- */
+
+.contact-s1-side {
+  flex: 0 0 384px;
+  width: 384px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.contact-s1-side .red-line {
+  margin-bottom: -1px;
+}
+
+.contact-s1-text {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .contact-s1-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .contact-s1-left {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .contact-s1-side {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 384px;
+  }
+}
+
+/* ============================================================
+   CONTACT PAGE — SECTION 2: WE'RE HERE TO HELP
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Head row (gap 40): left 620 (tag 36 + 24 + H2 28), right 620
+   (red line, gap 24, paragraph 32). Cards: 3 x 410 (410.67 at
+   1280), gap 24, each 197 tall: padding 24, gap 60, fill #F1F3F5,
+   red 8 x 8 corner marks. Icon circle 40 x 40 (#0F0F0F) with an
+   18 x 18 icon. Text block gap 24 (title 20.16px, value 16px).
+   The tag and corner marks reuse .about-s4-tag / .about-s4-corner
+   and the red line reuses .red-line. Static section.
+   ============================================================ */
+
+.contact-s2-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.contact-s2-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head row ---------- */
+
+.contact-s2-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.contact-s2-title-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.contact-s2-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.contact-s2-side {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.contact-s2-side .red-line {
+  margin-bottom: -1px;
+}
+
+.contact-s2-intro {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Cards ---------- */
+
+.contact-s2-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: stretch;
+}
+
+.contact-s2-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  padding: 24px;
+  background: #f1f3f5;
+}
+
+.contact-s2-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50px;
+  background: #0f0f0f;
+}
+
+.contact-s2-icon img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.contact-s2-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-s2-card-title {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.contact-s2-card-value {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .contact-s2-section {
+    padding: 48px 24px;
+  }
+
+  .contact-s2-inner {
+    gap: 40px;
+  }
+
+  .contact-s2-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .contact-s2-title-col,
+  .contact-s2-side {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .contact-s2-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .contact-s2-cards {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+}
+
+/* ============================================================
+   CONTACT PAGE — SECTION 3: FIND US IN INDIA
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Same layout as Section 2 (it reuses the .contact-s2-* classes
+   and the .about-s4-tag / .about-s4-corner marks). Only these differ:
+   card fill #CAD1D9 at 25% (about #F2F4F6 on white), pin icon
+   14 x 20, and a two-line address (32px tall after trim).
+   Static section.
+   ============================================================ */
+
+.contact-s2-card.contact-s3-card {
+  background: rgba(202, 209, 217, 0.25);
+}
+
+.contact-s2-icon.contact-s3-icon img {
+  width: 14px;
+  height: 20px;
+}
+
+.contact-s2-card-value.contact-s3-address {
+  font-style: normal;
+}
+
+
+/* ============================================================
+   CONTACT PAGE — SECTION 4: TELL US WHAT YOU NEED (ENQUIRY FORM)
+   Figma (1440): bg #4E4C51, padding 60 / 80, row 1280 x 457,
+   gap 53. Left column 610 (gap 60): head (tag 36 + 24 + H2 28) and
+   body (red line, 24, H5 + 20 + body text). Form card 603 wide:
+   padding 24, gap 40, white 10% fill, white 12 x 12 corner marks.
+   Fields: gap 21. Label 11 + 16 + input (43 / phone 35 / textarea 100).
+   Email + phone row: gap 20, 267.5 each. Button 148 x 60.
+   Curve: 300 x 100 svg, bottom-left. The tag reuses .about-s1-tag,
+   the red line reuses .red-line. Everything else is contact-s4-*.
+   ============================================================ */
+
+.contact-s4-section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+.contact-s4-curve {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: 0;
+  width: 300px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.contact-s4-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 53px;
+}
+
+
+/* ---------- Left column ---------- */
+
+.contact-s4-left {
+  flex: 0 1 610px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.contact-s4-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.contact-s4-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.contact-s4-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.contact-s4-body .red-line {
+  margin-bottom: -1px;
+}
+
+.contact-s4-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-s4-subheading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.contact-s4-note {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+
+/* ---------- Form card ---------- */
+
+.contact-s4-card {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 1 603px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* white corner marks: 12 x 12, 1px */
+.contact-s4-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border: 0 solid #ffffff;
+}
+
+.contact-s4-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.contact-s4-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.contact-s4-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.contact-s4-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+
+/* ---------- Fields ---------- */
+
+.contact-s4-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.contact-s4-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.contact-s4-row .contact-s4-field {
+  flex: 1 1 0;
+}
+
+.contact-s4-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-s4-label {
+  display: block;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.contact-s4-control {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input.contact-s4-control {
+  height: 43px;
+  padding: 0 12px;
+}
+
+textarea.contact-s4-control {
+  height: 100px;
+  padding: 16px 12px;
+  resize: none;
+}
+
+.contact-s4-control::placeholder,
+.contact-s4-phone input::placeholder {
+  color: #cad1d9;
+  opacity: 1;
+}
+
+/* Phone: "91" | number. Figma: 35px tall, padding 12, gap 10,
+   1 x 14 red divider */
+.contact-s4-phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 35px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.1);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contact-s4-phone-code {
+  flex: none;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: #cad1d9;
+}
+
+.contact-s4-phone-divider {
+  flex: none;
+  width: 1px;
+  height: 14px;
+  background: #e60000;
+}
+
+.contact-s4-phone input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* Focus (not in Figma): lighter fill + thin white ring */
+.contact-s4-control:focus,
+.contact-s4-phone:focus-within {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Error (not in Figma): red ring. Declared after focus so it wins. */
+.contact-s4-control[aria-invalid="true"],
+.contact-s4-phone.is-invalid {
+  box-shadow: inset 0 0 0 1px #e60000;
+}
+
+/* Keep browser autofill from painting its own colours */
+.contact-s4-control:-webkit-autofill,
+.contact-s4-phone input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.contact-s4-error {
+  margin: -8px 0 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ff8a8a;
+}
+
+/* Honeypot: off-screen, not display:none (some bots skip those) */
+.contact-s4-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+/* ---------- Button + status ---------- */
+
+.contact-s4-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-s4-button {
+  position: relative;
+  width: 148px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: #e60000;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+  transition: opacity 0.2s ease;
+}
+
+/* Shine on hover (same effect as the other buttons) */
+.contact-s4-button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(255, 240, 240, 0.4) 50%,
+      transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition: background-position 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-s4-button:hover:not(:disabled)::before {
+  background-position: 100% 100%;
+}
+
+.contact-s4-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.contact-s4-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-s4-status {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.contact-s4-status--success {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.contact-s4-status--error {
+  border-color: #e60000;
+  background: rgba(230, 0, 0, 0.08);
+  color: #ff8a8a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-s4-button::before,
+  .contact-s4-control,
+  .contact-s4-phone {
+    transition: none;
+  }
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .contact-s4-section {
+    padding: 48px 24px;
+  }
+
+  .contact-s4-curve {
+    display: none;
+  }
+
+  .contact-s4-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .contact-s4-left,
+  .contact-s4-card {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .contact-s4-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-s4-card {
+    padding: 20px 16px;
+  }
+
+  .contact-s4-row {
+    flex-direction: column;
+    gap: 21px;
+  }
+
+  .contact-s4-row .contact-s4-field {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   CONTACT PAGE — SECTION 5: CONNECT WITH OUR REGIONAL TEAM
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Head (gap 24): tag + H2 40.33px centred (2 lines).
+   Cards: 4 x 301.25, gap 25. Each card: 1px dashed red top line
+   (dashes 2, 2), padding-top 20, gap 20: region label (Mono 16px,
+   red), photo 301.25 x 300 (#E8E8E8), info (gap 16): name 25.4px,
+   email + phone 16px (gap 12). The tag reuses .about-s4-tag classes.
+   Static section: no links, no hover, no animation.
+   ============================================================ */
+
+.contact-s5-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.contact-s5-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head ---------- */
+
+.contact-s5-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.contact-s5-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #0f0f0f;
+}
+
+.contact-s5-heading span {
+  display: block;
+}
+
+
+/* ---------- Cards ---------- */
+
+.contact-s5-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 25px;
+  align-items: start;
+}
+
+.contact-s5-card {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 21px;
+  /* 1px dashed line + 20px padding */
+}
+
+/* Dashed top line: 1px, dashes 2 / gaps 2 */
+.contact-s5-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg,
+      #e60000 0,
+      #e60000 2px,
+      transparent 2px,
+      transparent 4px);
+  pointer-events: none;
+}
+
+.contact-s5-region {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #e60000;
+}
+
+.contact-s5-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 301.25 / 300;
+  object-fit: cover;
+  background: #e8e8e8;
+}
+
+.contact-s5-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-s5-name {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.contact-s5-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-s5-detail {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .contact-s5-section {
+    padding: 48px 24px;
+  }
+
+  .contact-s5-inner {
+    gap: 40px;
+  }
+
+  .contact-s5-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .contact-s5-heading span {
+    display: inline;
+  }
+
+  .contact-s5-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-s5-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   CONTACT PAGE — SECTION 6: TELL US WHAT YOU NEED (CTA)
+   Figma (1440): bg #37353A, height 412, padding 60 / 80. Centred
+   stack 610 wide, gap 40: head (gap 24: tag 36 + H2 28 = 88),
+   body (gap 24: red line 0 + paragraph 32 = 56, text max 392),
+   button 148 x 60. Total 284. Curves 300 x 100, 50% opacity,
+   top-right and bottom-left (same technique as .find-solution).
+   The tag reuses .about-s1-tag classes, the line reuses .red-line.
+   The button does not navigate yet (will be linked at the end).
+   ============================================================ */
+
+.contact-s6-section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  height: 412px;
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #37353a;
+  color: #ffffff;
+}
+
+/* Decorative curves: 1px gradient border drawn with a mask.
+   The unwanted sides sit 1px outside and are clipped. */
+.contact-s6-section::before,
+.contact-s6-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: top-right */
+.contact-s6-section::before {
+  top: -1px;
+  right: -1px;
+}
+
+/* Vector 7: bottom-left, rotated 180deg */
+.contact-s6-section::after {
+  bottom: -1px;
+  left: -1px;
+  transform: rotate(180deg);
+}
+
+
+/* ---------- Stack ---------- */
+
+.contact-s6-stack {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 610px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.contact-s6-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.contact-s6-heading {
+  max-width: 100%;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.contact-s6-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.contact-s6-body .red-line {
+  margin-bottom: -1px;
+}
+
+.contact-s6-text {
+  width: 100%;
+  max-width: 392px;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: #cad1d9;
+}
+
+
+/* ---------- Button ---------- */
+
+.contact-s6-button {
+  position: relative;
+  flex: none;
+  width: 148px;
+  height: 60px;
+  padding: 0 16px;
+  border: 0;
+  background: #e60000;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 60%,
+      90% 100%,
+      0 100%);
+}
+
+/* Shine on hover (same effect as the other buttons) */
+.contact-s6-button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(255, 240, 240, 0.4) 50%,
+      transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition: background-position 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-s6-button:hover::before {
+  background-position: 100% 100%;
+}
+
+.contact-s6-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-s6-button::before {
+    transition: none;
+  }
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .contact-s6-section {
+    height: auto;
+    padding: 48px 24px;
+  }
+
+  .contact-s6-section::before,
+  .contact-s6-section::after {
+    display: none;
+  }
+
+  .contact-s6-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+}
+
+/* ============================================================
+   CONTACT PAGE — SECTION 7: NEED HELP FINDING THE RIGHT PRODUCT?
+   Figma (1440): white, padding 60 / 80, content 1280 x 375, gap 60.
+   Image 610 x 375 (left, About photo reused). Right column 610,
+   gap 60: head (gap 24: tag 36 + H2 79 = 139), body (red line 0 + 24
+   + paragraph 32 = 56), buttons (gap 20: 197 x 60 frame + 224 x 60).
+   The tag reuses .about-s4-tag classes, the line reuses .red-line, the
+   buttons reuse .talk-expert-button-2 / .explore-products-button-2
+   (recoloured for white below). Static section, buttons do not
+   navigate yet. Tune the photo crop with --contact-s7-img-pos.
+   ============================================================ */
+
+.contact-s7-section {
+  --contact-s7-img-pos: 50% 50%;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.contact-s7-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 60px;
+}
+
+
+/* ---------- Image ---------- */
+
+.contact-s7-media {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 375px;
+  overflow: hidden;
+  background: #d9dde1;
+}
+
+.contact-s7-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--contact-s7-img-pos);
+}
+
+
+/* ---------- Right column ---------- */
+
+.contact-s7-content {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.contact-s7-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.contact-s7-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.contact-s7-heading span {
+  display: block;
+}
+
+.contact-s7-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.contact-s7-body .red-line {
+  margin-bottom: -1px;
+}
+
+.contact-s7-text {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.contact-s7-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Ghost button on white: dark border, dark text, dark diagonal edge,
+   dark shine (the shared white shine is invisible on white).
+   margin-right 1px: Figma frame is 197 wide, the visible shape is 196. */
+.contact-s7-section .talk-expert-button-2 {
+  background: transparent;
+  border-color: #0f0f0f;
+  color: #0f0f0f;
+  margin-right: 1px;
+}
+
+.contact-s7-section .talk-expert-button-2::after {
+  background: #0f0f0f;
+}
+
+.contact-s7-section .talk-expert-button-2::before {
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(15, 15, 15, 0.12) 50%,
+      transparent 58%);
+}
+
+/* Keyboard focus (not in Figma): drawn inside, same as Sections 4 and 6,
+   because clip-path would cut an outside outline */
+.contact-s7-section .talk-expert-button-2:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: -4px;
+}
+
+.contact-s7-section .explore-products-button-2:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .contact-s7-section {
+    padding: 48px 24px;
+  }
+
+  .contact-s7-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .contact-s7-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 610 / 375;
+  }
+
+  .contact-s7-content {
+    flex: 0 0 auto;
+    gap: 40px;
+  }
+
+  .contact-s7-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .contact-s7-heading span {
+    display: inline;
+  }
+
+  .contact-s7-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — NAVBAR
+   Desktop (1361px and up) is unchanged.
+   1101 - 1360px: same bar, slightly tighter so it fits one row.
+   1100px and below: logo + hamburger. The open menu grows the
+   header downward (a dropdown outside the bar would be cut off by
+   the navbar clip-path). Open/close is driven by .navbar.is-open.
+   Media queries only; no existing rule is edited.
+   ============================================================ */
+
+.nav-toggle {
+  display: none;
+}
+
+
+/* ---------- Laptops: 1101px to 1360px ---------- */
+
+@media (min-width: 1101px) and (max-width: 1360px) {
+  .navbar {
+    width: min(1280px, calc(100vw - 48px));
+    padding-left: 16px;
+  }
+
+  .logo-teknic,
+  .logo-euchner {
+    font-size: 20px;
+  }
+
+  .nav-links a {
+    width: 80px;
+    min-width: 80px;
+    font-size: 15px;
+  }
+
+  .nav-links .about-link {
+    width: 98px;
+    min-width: 98px;
+    padding: 0 12px;
+  }
+
+  .nav-search {
+    width: 150px;
+    margin: 0 14px 0 20px;
+  }
+
+  .nav-links .contact-button {
+    width: 136px;
+    min-width: 136px;
+  }
+}
+
+
+/* ---------- Tablet and phone: 1100px and below ---------- */
+
+@media (max-width: 1100px) {
+  .navbar {
+    width: calc(100% - 24px);
+    top: 12px;
+    height: auto;
+    padding: 0 0 0 16px;
+    flex-wrap: wrap;
+    /* same cut corner as desktop, in px so it also works when the bar is tall */
+    clip-path: polygon(0 0,
+        100% 0,
+        100% calc(100% - 24px),
+        calc(100% - 14.8px) 100%,
+        0 100%);
+  }
+
+  .logo {
+    height: 60px;
+    align-items: center;
+  }
+
+  /* Hamburger button */
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    margin-left: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid #242b31;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .nav-toggle:hover,
+  .navbar.is-open .nav-toggle {
+    background: #e60000;
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -4px;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #ffffff;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .navbar.is-open .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .navbar.is-open .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar.is-open .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Menu: closed = collapsed and hidden (also removed from tab order) */
+  .nav-links {
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition:
+      max-height 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .navbar.is-open .nav-links {
+    max-height: min(640px, calc(100vh - 100px));
+    overflow-y: auto;
+    visibility: visible;
+    border-top: 1px solid #242b31;
+    transition:
+      max-height 0.25s ease,
+      visibility 0s;
+  }
+
+  /* Stacked links: full width rows with thin dividers */
+  .nav-links a {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    justify-content: flex-start;
+    padding: 0 20px;
+    border-left: 0;
+    border-top: 1px solid #242b31;
+  }
+
+  .nav-links a:first-child {
+    border-top: 0;
+  }
+
+  .nav-links .about-link {
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+
+  .nav-search {
+    flex: none;
+    align-self: stretch;
+    width: auto;
+    margin: 16px 20px;
+  }
+
+  /* GET IN TOUCH: full width, same cut corner as desktop */
+  .nav-links .contact-button {
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+    justify-content: center;
+    border-top: 0;
+    border-left: 0 !important;
+    clip-path: polygon(0 0,
+        100% 0,
+        100% 60%,
+        calc(100% - 14.8px) 100%,
+        0 100%);
+  }
+}
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 700px) {
+
+  .logo-teknic,
+  .logo-euchner {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar {
+    padding-left: 12px;
+  }
+
+  .logo-teknic,
+  .logo-euchner {
+    font-size: 18px;
+  }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nav-links,
+  .navbar.is-open .nav-links,
+  .nav-toggle,
+  .nav-toggle-bar {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   NAVBAR — ACTIVE STATE FOR HOME AND ABOUT
+   The red active look itself already exists (.nav-links a.is-active).
+   This only keeps the ABOUT arrow white while ABOUT is the current page.
+   ============================================================ */
+
+.nav-links .about-link.is-active .nav-arrow::before {
+  border-color: #ffffff;
 }
