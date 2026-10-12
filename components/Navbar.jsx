@@ -1,9 +1,18 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+
+// Items in the ABOUT dropdown. To add one later, add one line here.
+// "key" must match the `page` value used by that page's Navbar.
+const ABOUT_MENU = [
+    { key: "overview", label: "Overview", href: "/overview" },
+];
 
 export default function Navbar({ page = "home" }) {
     const base = page === "home" ? "" : "/";
     const [open, setOpen] = useState(false);
+    const [aboutOpen, setAboutOpen] = useState(false);
+    const aboutRef = useRef(null);
+    const aboutActive = page === "about" || page === "overview";
 
     useEffect(() => {
         const mq = window.matchMedia("(min-width: 1101px)");
@@ -11,13 +20,23 @@ export default function Navbar({ page = "home" }) {
             if (e.matches) setOpen(false);
         };
         const onKey = (e) => {
-            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Escape") {
+                setOpen(false);
+                setAboutOpen(false);
+            }
+        };
+        const onPointerDown = (e) => {
+            if (aboutRef.current && !aboutRef.current.contains(e.target)) {
+                setAboutOpen(false);
+            }
         };
         mq.addEventListener("change", onChange);
         window.addEventListener("keydown", onKey);
+        document.addEventListener("pointerdown", onPointerDown);
         return () => {
             mq.removeEventListener("change", onChange);
             window.removeEventListener("keydown", onKey);
+            document.removeEventListener("pointerdown", onPointerDown);
         };
     }, []);
 
@@ -63,18 +82,54 @@ export default function Navbar({ page = "home" }) {
                     HOME
                 </a>
 
-                <a
-                    href="/about"
-                    className={page === "about" ? "about-link is-active" : "about-link"}
-                    aria-current={page === "about" ? "page" : undefined}
-                    onClick={handleNavClick}
+                <div
+                    className={aboutOpen ? "nav-item is-open" : "nav-item"}
+                    ref={aboutRef}
+                    onMouseEnter={() => setAboutOpen(true)}
+                    onMouseLeave={() => setAboutOpen(false)}
+                    onFocus={() => setAboutOpen(true)}
+                    onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) setAboutOpen(false);
+                    }}
                 >
-                    <span>ABOUT</span>
-                    <span className="nav-arrow">› </span>
-                </a>
+                    <a
+                        href="/about"
+                        className={aboutActive ? "about-link is-active" : "about-link"}
+                        aria-current={page === "about" ? "page" : undefined}
+                        aria-haspopup="true"
+                        aria-expanded={aboutOpen}
+                        aria-controls="about-menu"
+                        onClick={handleNavClick}
+                    >
+                        <span>ABOUT</span>
+                        <span className="nav-arrow">› </span>
+                    </a>
+
+                    <ul className="nav-dropdown" id="about-menu">
+                        {ABOUT_MENU.map((item) => (
+                            <li key={item.key}>
+                                <a
+                                    href={item.href}
+                                    className={page === item.key ? "is-active" : undefined}
+                                    aria-current={page === item.key ? "page" : undefined}
+                                    onClick={handleNavClick}
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
 
                 <a href={`${base}#products`} onClick={handleNavClick}>PRODUCTS</a>
-                <a href={`${base}#dealers`} onClick={handleNavClick}>DEALERS</a>
+                <a
+                    href="/dealers"
+                    className={page === "dealers" ? "is-active" : undefined}
+                    aria-current={page === "dealers" ? "page" : undefined}
+                    onClick={handleNavClick}
+                >
+                    DEALERS
+                </a>
                 <a href={`${base}#events`} onClick={handleNavClick}>EVENTS</a>
                 <a
                     href="/contact"

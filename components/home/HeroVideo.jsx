@@ -21,7 +21,7 @@ export default function HeroVideo() {
             ref={videoRef}
             id="heroVideo"
             className="hero-video"
-            src="/assets/hero.mp4"
+            src="/assets/home/hero.mp4"
             autoPlay
             playsInline
             muted

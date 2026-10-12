@@ -1,5 +1,5 @@
 
-import SectionIntro from "./ui/SectionIntro";
+import SectionIntro from "../ui/SectionIntro";
 
 const cards = [
     {

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ScrollButton from "./ScrollButton";
 
 export default function FindSolutionSection() {
@@ -32,13 +33,13 @@ export default function FindSolutionSection() {
                             Talk to an Expert
                         </ScrollButton>
 
-                        <ScrollButton
-                            className="explore-products-button-2"
+                        <Link
+                            href="/dealers"
+                            className="explore-products-button-2 about-s10-btn"
                             id="findSolutionProductsButton"
-                            targetId="products"
                         >
                             Find Our Dealers
-                        </ScrollButton>
+                        </Link>
                     </div>
                 </div>
             </div>

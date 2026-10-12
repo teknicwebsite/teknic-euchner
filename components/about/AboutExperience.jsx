@@ -5,27 +5,27 @@ const ROWS = [
     {
         heading: "German Engineering Know-How",
         desc: "Engineering knowledge and technology developed through Euchner Germany's long history in industrial switching and control.",
-        image: "/assets/why-industry-needs.png",
+        image: "/assets/home/why-industry-needs.png",
     },
     {
         heading: "Indian Manufacturing Expertise",
         desc: "Manufacturing experience developed in India to serve the requirements of industrial customers.",
-        image: "/assets/why-engineering.png",
+        image: "/assets/home/why-engineering.png",
     },
     {
         heading: "Machine-Tool Expertise",
         desc: "Products and experience developed around the requirements of machine tools and industrial equipment.",
-        image: "/assets/why-reliable.png",
+        image: "/assets/home/why-reliable.png",
     },
     {
         heading: "Quality Focus",
         desc: "A continued focus on customer requirements, product quality and continual improvement.",
-        image: "/assets/why-robust.png",
+        image: "/assets/home/why-robust.png",
     },
     {
         heading: "Application-Focused Solutions",
         desc: "Sensing, switching and control products designed around practical industrial applications.",
-        image: "/assets/why-industry-focused.png",
+        image: "/assets/home/why-industry-focused.png",
     },
 ];
 

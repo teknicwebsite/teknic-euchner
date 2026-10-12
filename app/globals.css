@@ -199,7 +199,7 @@ body {
   z-index: 1000;
 
   /* cut the same corner as the Get In Touch button so the navbar bg doesn't show there */
-  clip-path: polygon(0 0, 100% 0, 100% 60%, calc(100% - 14.8px) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 36px, calc(100% - 14.8px) 60px, calc(100% - 14.8px) 400px, 0 400px);
 }
 
 
@@ -6504,4 +6504,3022 @@ textarea.contact-s4-control {
 
 .nav-links .about-link.is-active .nav-arrow::before {
   border-color: #ffffff;
+}
+
+
+/* ============================================================
+   NAVBAR — ABOUT DROPDOWN
+   ABOUT is wrapped in .nav-item. The list is .nav-dropdown.
+   Desktop: opens on hover / keyboard focus (state class .is-open),
+   hangs directly under ABOUT (no gap). The .navbar clip-path was
+   extended below the bar so it is not cut off.
+   Mobile (1100px and below): the item is always visible as an
+   indented row inside the hamburger menu.
+   Hover and active colours come from the existing
+   ".nav-links a:hover" and ".nav-links a.is-active" rules.
+   ============================================================ */
+
+.nav-item {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+/* ABOUT is now the first child of .nav-item, so
+   ".nav-links a:first-child" would remove its left divider. Put it back. */
+.nav-links .nav-item>.about-link {
+  border-left: 1px solid #242b31;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  min-width: 100%;
+  list-style: none;
+  background: #151b20;
+  border-top: 1px solid #242b31;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+.nav-links .nav-dropdown a {
+  width: auto;
+  min-width: 0;
+  height: 52px;
+  justify-content: flex-start;
+  padding: 0 12px 0 17px;
+  border-left: 0;
+  white-space: nowrap;
+}
+
+.nav-dropdown li+li a {
+  border-top: 1px solid #242b31;
+}
+
+@media (min-width: 1101px) {
+  .nav-item.is-open>.nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s;
+  }
+
+  /* keep ABOUT red and the arrow turned while the menu is open */
+  .nav-links .nav-item.is-open>.about-link {
+    color: #ffffff;
+    background: #e60000;
+  }
+
+  .nav-item.is-open .nav-arrow::before {
+    transform: rotate(135deg);
+    border-color: #ffffff;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1360px) {
+  .nav-links .nav-dropdown a {
+    padding: 0 8px 0 12px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav-item {
+    display: block;
+    height: auto;
+  }
+
+  .nav-links .nav-item>.about-link {
+    border-left: 0;
+    border-top: 1px solid #242b31;
+  }
+
+  .nav-dropdown {
+    position: static;
+    width: auto;
+    min-width: 0;
+    border-top: 0;
+    opacity: 1;
+    visibility: inherit;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-links .nav-dropdown a {
+    height: 44px;
+    padding: 0 20px 0 36px;
+    border-top: 1px solid #242b31;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nav-dropdown,
+  .nav-item.is-open>.nav-dropdown {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 2: ABOUT TEKNIC EUCHNER
+   Figma (1440): white, 1440 x 600, padding 60 / 80, row 1280 x 470,
+   gap 60. Left column 638 (centred vertically, gap 40): H2 40.33px +
+   body block (red line, gap 24, 4 paragraphs 617 wide, gap 16).
+   Photos group 582 x 470: two 275 x 390 photos, the second one is
+   307px to the right and 80px lower (sizes below are percentages of
+   the group, so the group can shrink on smaller screens).
+   The heading, red line and text reuse .about-s2-heading,
+   .about-s2-body and .about-s2-text (same Figma design).
+   Animation (plays once, when the section scrolls into view):
+   the text glides in from the left and the photos glide in from the
+   right at the same time, fading in, with a soft landing.
+   Tune with the variables below.
+   ============================================================ */
+
+.overview-s2-section {
+  --overview-s2-travel: 700px;
+  /* start distance: just past the screen edge */
+  --overview-s2-dur: 1.2s;
+  /* slide length: raise for slower, lower for faster */
+  --overview-s2-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* gentle ease-out: smooth glide, soft landing */
+  --overview-s2-fade: 0.8s;
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 600px;
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.overview-s2-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+
+/* ---------- Left column ---------- */
+
+.overview-s2-left {
+  flex: 0 1 638px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  /* hidden until the section scrolls into view */
+  opacity: 0;
+  transform: translate3d(calc(var(--overview-s2-travel) * -1), 0, 0);
+  will-change: transform, opacity;
+}
+
+
+/* ---------- Photos ---------- */
+
+.overview-s2-media {
+  position: relative;
+  flex: 0 1 582px;
+  min-width: 0;
+  aspect-ratio: 582 / 470;
+
+  /* hidden until the section scrolls into view */
+  opacity: 0;
+  transform: translate3d(var(--overview-s2-travel), 0, 0);
+  will-change: transform, opacity;
+}
+
+.overview-s2-photo {
+  position: absolute;
+  display: block;
+  width: 47.25%;
+  /* 275 / 582 */
+  height: 82.98%;
+  /* 390 / 470 */
+  object-fit: cover;
+}
+
+.overview-s2-photo--1 {
+  top: 0;
+  left: 0;
+}
+
+.overview-s2-photo--2 {
+  top: 17.02%;
+  /* 80 / 470 */
+  left: 52.75%;
+  /* 307 / 582 */
+}
+
+
+/* ---------- Slide-in ---------- */
+
+.overview-s2-section.is-visible .overview-s2-left,
+.overview-s2-section.is-visible .overview-s2-media {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform var(--overview-s2-dur) var(--overview-s2-ease),
+    opacity var(--overview-s2-fade) ease-out;
+}
+
+
+/* ---------- Reduced motion: show the final state, no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .overview-s2-left,
+  .overview-s2-media,
+  .overview-s2-section.is-visible .overview-s2-left,
+  .overview-s2-section.is-visible .overview-s2-media {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ---------- Small screens: static, stacked ---------- */
+
+@media (max-width: 1100px) {
+  .overview-s2-section {
+    display: block;
+    min-height: 0;
+    padding: 48px 24px;
+  }
+
+  .overview-s2-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .overview-s2-left,
+  .overview-s2-media,
+  .overview-s2-section.is-visible .overview-s2-left,
+  .overview-s2-section.is-visible .overview-s2-media {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .overview-s2-left {
+    flex: 0 0 auto;
+  }
+
+  .overview-s2-media {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 3: OUR LEADERSHIP
+   Figma (1440): bg #4E4C51, padding 60 / 80, content 1280, gap 60.
+   Head (gap 24): tag + H2 40.33px centred (2 lines, 610 wide).
+   Cards: 3 x 410, gap 25. Each card (gap 30): photo 410 x 377,
+   white 8 x 8 corner marks (1.5px), then name 32px + role 16px
+   (gap 16, centred).
+   Hover / keyboard focus on the photo: the photo shrinks to
+   390 x 359 and a red #E60000 panel of that size (inset 10 / 9,
+   padding 20, gap 30) slides up over it. On leave both go back.
+   The corner marks stay at the original corners, so they end up
+   just outside the photo. Transform only.
+   The tag reuses .about-s1-tag classes.
+   Tune the speed with the two variables below.
+   ============================================================ */
+
+.overview-s3-section {
+  --overview-s3-dur: 0.5s;
+  --overview-s3-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+.overview-s3-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head ---------- */
+
+.overview-s3-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.overview-s3-heading {
+  max-width: 610px;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.overview-s3-heading span {
+  display: block;
+}
+
+
+/* ---------- Cards ---------- */
+
+.overview-s3-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 25px;
+  align-items: start;
+}
+
+.overview-s3-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Photo box: 410 x 377. It has no background, so the section colour
+   shows around the photo when the photo shrinks. No z-index here, so
+   the corner marks (z-index 2) sit above the sliding panel (z-index 1). */
+.overview-s3-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 410 / 377;
+  overflow: hidden;
+  outline: none;
+}
+
+.overview-s3-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #cad1d9;
+  transition: transform var(--overview-s3-dur) var(--overview-s3-ease);
+}
+
+/* photo shrinks to 390 x 359 (the red panel's size); corner marks stay put */
+.overview-s3-media:hover .overview-s3-photo,
+.overview-s3-media:focus-visible .overview-s3-photo {
+  transform: scale(0.9512, 0.9523);
+}
+
+/* white corner marks: 8 x 8, 1.5px */
+.overview-s3-corner {
+  position: absolute;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid #ffffff;
+}
+
+.overview-s3-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.overview-s3-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.overview-s3-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.overview-s3-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+/* Keyboard focus (not in Figma): thin white ring inside the photo box */
+.overview-s3-media:focus-visible {
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+
+/* ---------- Sliding panel ---------- */
+
+/* Same box as the photo. It clips the panel so it rises from nothing.
+   pointer-events none: the hover still reaches the photo below. */
+.overview-s3-clip {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 410 / 377;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 390 x 359: 10px inset left / right, 9px top / bottom */
+.overview-s3-panel {
+  position: absolute;
+  inset: 9px 10px;
+  box-sizing: border-box;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  background: #e60000;
+
+  /* closed: fully below the photo */
+  transform: translate3d(0, calc(100% + 10px), 0);
+  visibility: hidden;
+  transition:
+    transform var(--overview-s3-dur) var(--overview-s3-ease),
+    visibility 0s linear var(--overview-s3-dur);
+  will-change: transform;
+}
+
+.overview-s3-media:hover+.overview-s3-clip .overview-s3-panel,
+.overview-s3-media:focus-visible+.overview-s3-clip .overview-s3-panel {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition:
+    transform var(--overview-s3-dur) var(--overview-s3-ease),
+    visibility 0s;
+}
+
+.overview-s3-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.overview-s3-panel-name {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: left;
+  color: #ffffff;
+}
+
+.overview-s3-panel-role {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: left;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.overview-s3-panel-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0.9;
+}
+
+.overview-s3-panel-bio p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+
+/* ---------- Name + role under the photo ---------- */
+
+.overview-s3-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.overview-s3-name {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32.01px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.overview-s3-role {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+  opacity: 0.75;
+}
+
+
+/* ---------- Reduced motion: everything changes with no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .overview-s3-photo,
+  .overview-s3-panel,
+  .overview-s3-media:hover+.overview-s3-clip .overview-s3-panel,
+  .overview-s3-media:focus-visible+.overview-s3-clip .overview-s3-panel {
+    transition: none;
+  }
+
+  .overview-s3-panel {
+    transform: none;
+  }
+}
+
+
+/* ---------- Small screens: static, no hover, no shrink. Bio shows under the name ---------- */
+
+@media (max-width: 1100px) {
+  .overview-s3-section {
+    padding: 48px 24px;
+  }
+
+  .overview-s3-inner {
+    gap: 40px;
+  }
+
+  .overview-s3-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .overview-s3-heading span {
+    display: inline;
+  }
+
+  .overview-s3-cards {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+    max-width: 410px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .overview-s3-card {
+    gap: 20px;
+  }
+
+  .overview-s3-info {
+    order: 2;
+  }
+
+  .overview-s3-clip {
+    order: 3;
+    position: static;
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+
+  .overview-s3-media:hover .overview-s3-photo,
+  .overview-s3-media:focus-visible .overview-s3-photo {
+    transform: none;
+  }
+
+  .overview-s3-panel,
+  .overview-s3-media:hover+.overview-s3-clip .overview-s3-panel,
+  .overview-s3-media:focus-visible+.overview-s3-clip .overview-s3-panel {
+    position: static;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 4: EXPERIENCE THAT DRIVES OUR WORK
+   Figma (1440): white, 1440 x 819, padding 60 / 80, content 1280,
+   gap 60. Head row (gap 40, 139 tall): left 620 (gap 24: tag 36 +
+   H2 79), right 620 (red line 0, gap 24, 2 paragraphs, gap 12).
+   Photo 1280 x 500, radius 8.
+   Animation (plays once, when the section scrolls into view):
+   the photo slides up from below and fades in. The header stays
+   still. Tune with the variables below.
+   The tag reuses .about-s4-tag classes, the line reuses .red-line.
+   ============================================================ */
+
+.overview-s4-section {
+  --overview-s4-rise: 140px;
+  /* how far below the photo starts */
+  --overview-s4-dur: 1s;
+  /* slide length */
+  --overview-s4-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --overview-s4-fade: 0.7s;
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.overview-s4-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head row ---------- */
+
+.overview-s4-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.overview-s4-title-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.overview-s4-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.overview-s4-heading span {
+  display: block;
+}
+
+.overview-s4-side {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.overview-s4-side .red-line {
+  margin-bottom: -1px;
+}
+
+.overview-s4-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overview-s4-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Photo ---------- */
+
+.overview-s4-media {
+  width: 100%;
+  aspect-ratio: 1280 / 500;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d9dde1;
+
+  /* hidden until the section scrolls into view */
+  opacity: 0;
+  transform: translate3d(0, var(--overview-s4-rise), 0);
+  will-change: transform, opacity;
+}
+
+.overview-s4-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overview-s4-section.is-visible .overview-s4-media {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform var(--overview-s4-dur) var(--overview-s4-ease),
+    opacity var(--overview-s4-fade) ease-out;
+}
+
+
+/* ---------- Reduced motion: show the final state, no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .overview-s4-media,
+  .overview-s4-section.is-visible .overview-s4-media {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ---------- Small screens: static, stacked ---------- */
+
+@media (max-width: 1100px) {
+  .overview-s4-section {
+    padding: 48px 24px;
+  }
+
+  .overview-s4-inner {
+    gap: 40px;
+  }
+
+  .overview-s4-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .overview-s4-title-col,
+  .overview-s4-side {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .overview-s4-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .overview-s4-heading span {
+    display: inline;
+  }
+
+  .overview-s4-media,
+  .overview-s4-section.is-visible .overview-s4-media {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 5: LOOKING AHEAD / WHAT DRIVES US
+   Figma (1440): 1440 x 600, dark map photo (image 6).
+   VISION block: top 96, left 0, 670 x 248 = red line 200 (2px) +
+   gap 44 + text column 426 (gap 24: tag 36, H3 32.01px, red line
+   128 + 24 + paragraphs, gap 12). MISSION block: top 289, right 0,
+   620 x 227 = text column 376 (right aligned) + gap 44 + red line 200.
+   The tag reuses .about-s1-tag classes, the small line reuses .red-line.
+   Animation (plays once, when the section scrolls into view): after a
+   short delay the two blocks slide in, Vision from the left and Mission
+   from the right, blink once, then stay still. Tune with the variables.
+   ============================================================ */
+
+.overview-s5-section {
+  --overview-s5-travel: 720px;
+  /* start distance: past the screen edge */
+  --overview-s5-dur: 1.2s;
+  /* slide + blink length */
+  --overview-s5-delay: 0.4s;
+  /* pause with only the map visible */
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  height: 600px;
+  background: #1a1a1d;
+  color: #ffffff;
+}
+
+.overview-s5-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Blocks ---------- */
+
+.overview-s5-block {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 44px;
+
+  /* hidden until the section scrolls into view */
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.overview-s5-block--vision {
+  top: 96px;
+  left: 0;
+  transform: translate3d(calc(var(--overview-s5-travel) * -1), 0, 0);
+}
+
+.overview-s5-block--mission {
+  top: 289px;
+  right: 0;
+  transform: translate3d(var(--overview-s5-travel), 0, 0);
+}
+
+/* Red line (Figma Line 2): 200 wide, 2px. Height 0 + top border, so it
+   sits level with the top of the tag. */
+.overview-s5-line {
+  flex: none;
+  display: block;
+  width: 200px;
+  height: 0;
+  border-top: 2px solid #e60000;
+}
+
+
+/* ---------- Text column ---------- */
+
+.overview-s5-col {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.overview-s5-block--vision .overview-s5-col {
+  width: 426px;
+  align-items: flex-start;
+}
+
+.overview-s5-block--mission .overview-s5-col {
+  width: 376px;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.overview-s5-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32.01px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.overview-s5-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.overview-s5-block--mission .overview-s5-body {
+  align-items: flex-end;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.overview-s5-body .red-line {
+  margin-bottom: -1px;
+}
+
+.overview-s5-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overview-s5-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+
+/* ---------- Slide-in + one blink ---------- */
+
+.overview-s5-section.is-visible .overview-s5-block--vision {
+  animation: overview-s5-from-left var(--overview-s5-dur) both;
+  animation-delay: var(--overview-s5-delay);
+}
+
+.overview-s5-section.is-visible .overview-s5-block--mission {
+  animation: overview-s5-from-right var(--overview-s5-dur) both;
+  animation-delay: var(--overview-s5-delay);
+}
+
+@keyframes overview-s5-from-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(calc(var(--overview-s5-travel) * -1), 0, 0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  70% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0);
+  }
+
+  85%,
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes overview-s5-from-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--overview-s5-travel), 0, 0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  70% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0);
+  }
+
+  85%,
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+
+/* ---------- Reduced motion: show the final state, no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .overview-s5-block,
+  .overview-s5-section.is-visible .overview-s5-block--vision,
+  .overview-s5-section.is-visible .overview-s5-block--mission {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+
+/* ---------- Small screens: static, stacked ---------- */
+
+@media (max-width: 1100px) {
+  .overview-s5-section {
+    height: auto;
+    padding: 64px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .overview-s5-block,
+  .overview-s5-block--vision,
+  .overview-s5-block--mission,
+  .overview-s5-section.is-visible .overview-s5-block--vision,
+  .overview-s5-section.is-visible .overview-s5-block--mission {
+    position: static;
+    flex-direction: column;
+    gap: 24px;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  /* Mission markup has the line last; show it first like Vision */
+  .overview-s5-block--mission {
+    flex-direction: column-reverse;
+  }
+
+  .overview-s5-line {
+    width: 120px;
+  }
+
+  .overview-s5-block--vision .overview-s5-col,
+  .overview-s5-block--mission .overview-s5-col {
+    width: 100%;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .overview-s5-block--mission .overview-s5-body {
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 7: TRUSTED ACROSS INDUSTRIAL APPLICATIONS
+   Figma (1440): bg #4E4C51, padding 60 / 80, content 1280, gap 60.
+   Head row (gap 40, 154 tall): left 610 (tag 36 + gap 24 + H2),
+   right 630 (red line, gap 24, paragraph).
+   Grid: 5 x 236.8 cards, gap 24, each 160 tall, 1px inner border
+   #CAD1D9 at 50%. Logos 160px wide, centred. 23 logos: four full
+   rows and a last row of 3 centred (10-column grid, each card spans 2).
+   The tag reuses .about-s1-tag classes, the line reuses .red-line.
+   Static section.
+   ============================================================ */
+
+.overview-s7-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+.overview-s7-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head row ---------- */
+
+.overview-s7-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 154px;
+}
+
+.overview-s7-title-col {
+  flex: 0 1 610px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.overview-s7-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.overview-s7-heading span {
+  display: block;
+}
+
+.overview-s7-side {
+  flex: 1 1 0;
+  max-width: 630px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.overview-s7-side .red-line {
+  margin-bottom: -1px;
+}
+
+.overview-s7-text {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+
+/* ---------- Logo grid ---------- */
+
+.overview-s7-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.overview-s7-card {
+  grid-column: span 2;
+  box-sizing: border-box;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4e4c51;
+  border: 1px solid rgba(202, 209, 217, 0.5);
+}
+
+/* Last row: 3 logos, centred (start at column 3) */
+.overview-s7-card:nth-child(21) {
+  grid-column: 3 / span 2;
+}
+
+.overview-s7-logo {
+  display: block;
+  width: 160px;
+  max-width: 80%;
+  height: auto;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .overview-s7-section {
+    padding: 48px 24px;
+  }
+
+  .overview-s7-inner {
+    gap: 40px;
+  }
+
+  .overview-s7-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    min-height: 0;
+  }
+
+  .overview-s7-title-col,
+  .overview-s7-side {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+  }
+
+  .overview-s7-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .overview-s7-heading span {
+    display: inline;
+  }
+
+  .overview-s7-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .overview-s7-card,
+  .overview-s7-card:nth-child(21) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .overview-s7-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 7: FIXES
+   ============================================================ */
+
+/* Figma grid is 1276px wide (5 x 236 cards + 4 x 24 gaps) */
+.overview-s7-grid {
+  max-width: 1276px;
+}
+
+/* Ambuja Cement is smaller in Figma (about 139px wide) */
+.overview-s7-card:nth-child(12) .overview-s7-logo {
+  width: 139px;
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 8: OUR COMMITMENT TO CONTINUOUS IMPROVEMENT
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Head (gap 24): tag + H2 40.33px centred (2 lines, 548 wide).
+   Cards: 3 x 410, gap 24, each 240 tall, fill #F1F3F5, padding 20,
+   space-between: icon circle 40 x 40 (#0F0F0F) at the top, text block
+   (gap 16: title 20.16px, body 16px) at the bottom. Red 8 x 8 corners.
+   The tag reuses .about-s4-tag classes. Static section.
+   ============================================================ */
+
+.overview-s8-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.overview-s8-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head ---------- */
+
+.overview-s8-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.overview-s8-heading {
+  max-width: 548px;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #0f0f0f;
+}
+
+.overview-s8-heading span {
+  display: block;
+}
+
+
+/* ---------- Cards ---------- */
+
+.overview-s8-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: stretch;
+}
+
+.overview-s8-card {
+  position: relative;
+  box-sizing: border-box;
+  height: 240px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #f1f3f5;
+}
+
+/* corner marks: red, 8 x 8, 1px (override the dark colour of the tile marks) */
+.overview-s8-corner {
+  border-color: #e60000;
+}
+
+.overview-s8-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50px;
+  background: #0f0f0f;
+}
+
+.overview-s8-icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.overview-s8-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.overview-s8-card-title {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.overview-s8-card-desc {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .overview-s8-section {
+    padding: 48px 24px;
+  }
+
+  .overview-s8-inner {
+    gap: 40px;
+  }
+
+  .overview-s8-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .overview-s8-heading span {
+    display: inline;
+  }
+
+  .overview-s8-cards {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  .overview-s8-card {
+    height: auto;
+    min-height: 240px;
+    gap: 40px;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 8: FIXES
+   ============================================================ */
+
+/* Icon fills the 40px circle (the exported SVG includes the padding) */
+.overview-s8-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+/* Same text height in every card (Figma: 83px), so all titles line up */
+.overview-s8-card-text {
+  min-height: 83px;
+  justify-content: flex-start;
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 9: DECADES OF INDUSTRIAL MANUFACTURING EXPERIENCE
+   Figma (1440): bg #4E4C51, 1440 x 639, padding 60 / 80, row 1280 x 408,
+   gap 60, content centred vertically. Image 610 x 408 (left).
+   Right column 610, gap 60: head (gap 40: tag 36 + H2 79 = 155),
+   body (gap 24: red line + block 169 = 193). Block (gap 24): text
+   (gap 12) + stat row (610 x 69: padding 16 top / bottom, 1px bottom
+   border #CAD1D9 at 50%). "10+" Space Grotesk 700 50.81px, "AWARDS"
+   group on the right: icon 11 x 10 + 8 + label (IBM Plex Mono 500 16px).
+   Curve: Vector 6, 300 x 100, top-right (same as .about-s7-section).
+   Animation: the two icon squares swap places every 3 seconds
+   (white in front, then red in front, loop). It reuses the keyframes
+   about-s4-grey / about-s4-red from Section 4 of the About page.
+   The tag reuses .about-s1-tag classes, the line reuses .red-line.
+   ============================================================ */
+
+.overview-s9-section {
+  --overview-s9-cycle: 6s;
+  /* two swaps per cycle = one swap every 3s */
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 639px;
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+/* Vector 6: 300 x 100, top-right. 1px gradient border drawn with a mask;
+   the unwanted sides sit 1px outside and are clipped. */
+.overview-s9-section::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -1px;
+  right: -1px;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.overview-s9-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+}
+
+
+/* ---------- Image ---------- */
+
+.overview-s9-media {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 408px;
+  overflow: hidden;
+  background: #37353a;
+}
+
+.overview-s9-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Right column ---------- */
+
+.overview-s9-content {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.overview-s9-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.overview-s9-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.overview-s9-heading span {
+  display: block;
+}
+
+.overview-s9-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.overview-s9-body .red-line {
+  margin-bottom: -1px;
+}
+
+.overview-s9-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.overview-s9-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overview-s9-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+
+/* ---------- Stat row ---------- */
+
+.overview-s9-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(202, 209, 217, 0.5);
+}
+
+.overview-s9-stat-num {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: -0.217em 0 -0.225em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  font-weight: 700;
+  line-height: 1.1415;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+/* AWARDS group: icon + 8px + label, 24px in from the right edge */
+.overview-s9-awards {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 24px;
+}
+
+.overview-s9-awards-label {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+
+/* ---------- Icon: two squares that swap places ---------- */
+
+.overview-s9-icon {
+  position: relative;
+  flex: none;
+  width: 11px;
+  height: 10px;
+  isolation: isolate;
+}
+
+.overview-s9-sq {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  animation-duration: var(--overview-s9-cycle);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* white starts in front at 0,0; red starts behind at 3,2 */
+.overview-s9-sq--white {
+  background: #ffffff;
+  animation-name: about-s4-grey;
+}
+
+.overview-s9-sq--red {
+  background: #e60000;
+  animation-name: about-s4-red;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-s9-sq {
+    animation: none;
+  }
+
+  .overview-s9-sq--white {
+    z-index: 2;
+  }
+
+  .overview-s9-sq--red {
+    transform: translate(3px, 2px);
+    z-index: 1;
+  }
+}
+
+
+/* ---------- Small screens: stacked ---------- */
+
+@media (max-width: 1100px) {
+  .overview-s9-section {
+    display: block;
+    min-height: 0;
+    padding: 48px 24px;
+  }
+
+  .overview-s9-section::before {
+    display: none;
+  }
+
+  .overview-s9-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .overview-s9-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 610 / 408;
+  }
+
+  .overview-s9-content {
+    flex: 0 0 auto;
+    gap: 40px;
+  }
+
+  .overview-s9-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .overview-s9-heading span {
+    display: inline;
+  }
+
+  .overview-s9-stat-num {
+    font-size: clamp(36px, 8vw, 50.81px);
+  }
+
+  .overview-s9-awards {
+    padding-right: 0;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 9: FIX
+   Pin the right column to the photo height (Figma: 408px) so the
+   stat row's bottom border ends exactly at the photo's bottom edge.
+   ============================================================ */
+
+@media (min-width: 1101px) {
+  .overview-s9-inner {
+    align-items: stretch;
+  }
+
+  .overview-s9-content {
+    justify-content: space-between;
+  }
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 10: LOOKING FOR EXPERTISE IN THE CONTROL GEAR INDUSTRY?
+   Figma (1440): white, padding 60 / 80, height hugs the content
+   (60 + heading 79 + 40 + block 56 + 40 + button 60 + 60 = 395).
+   Same layout as About Section 10, so it reuses the .about-s10-* classes
+   (section, curves, heading, red line, paragraph) and the
+   .explore-products-button-2 button. Only differences:
+   the paragraph is 542px wide (About: 736px), one button only.
+   The button does not navigate yet (will be linked at the end).
+   Static section.
+   ============================================================ */
+
+.about-s10-desc.overview-s10-desc {
+  max-width: 542px;
+}
+
+/* Keyboard focus (not in Figma): drawn inside, because clip-path
+   would cut an outside outline */
+.overview-s10-section .explore-products-button-2:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* ============================================================
+   OVERVIEW PAGE — SECTION 5: DARK OVERLAY (match Figma tone)
+   The Figma map photo sits under a near-black layer (~61%).
+   Painted above the photo, below the Vision / Mission blocks.
+   ============================================================ */
+
+.overview-s5-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(3, 3, 5, 0.61);
+}
+
+/* ============================================================
+   NAVBAR — ABOUT DROPDOWN: FIGMA CARD STYLE (desktop only)
+   Two separate cards (300 x 60, radius 4, gap 8), 8px below the bar.
+   The 8px gap is padding on the list, so the hover does not break
+   when the mouse moves from ABOUT down to the cards.
+   Red hover / active colours are unchanged.
+   ============================================================ */
+
+@media (min-width: 1101px) {
+  .nav-dropdown {
+    width: 300px;
+    min-width: 0;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: none;
+    border-top: 0;
+  }
+
+  .nav-links .nav-dropdown a {
+    width: 100%;
+    height: 60px;
+    padding: 0 14px;
+    justify-content: flex-start;
+    border-left: 0;
+    border-radius: 4px;
+    background: #151b20;
+    color: #cad1d9;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .nav-dropdown li+li a {
+    border-top: 0;
+  }
+
+  /* keep the red hover and the red current-page state */
+  .nav-links .nav-dropdown a:hover,
+  .nav-links .nav-dropdown a.is-active {
+    background: #151b20;
+    color: #ffffff;
+  }
+}
+
+/* ============================================================
+   DEALERS PAGE — SECTION 1: HERO
+   Figma (1440): same design as the Contact hero (reuses the
+   .about-s1-* and .contact-s1-* classes: background, 20% overlay,
+   tag, H1, row position, bottom alignment).
+   Only the widths and the two paragraphs differ.
+   Left 572 (tag 36 + gap 40 + H1 94 = 170).
+   Right 439 (red line 0 + gap 24 + 2 paragraphs of 32, gap 24 = 112).
+   Static section.
+   ============================================================ */
+
+.dealers-s1-left {
+  flex: 0 1 572px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.dealers-s1-side {
+  flex: 0 0 439px;
+  width: 439px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.dealers-s1-side .red-line {
+  margin-bottom: -1px;
+}
+
+.dealers-s1-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .dealers-s1-left {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .dealers-s1-side {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 439px;
+  }
+}
+
+/* ==========================================================
+   DEALERS PAGE – SECTION 4: Looking for the Right Dealer?
+   ========================================================== */
+.dealers-s4 {
+  position: relative;
+  background: #37353a;
+  padding: 60px 80px;
+}
+
+.dealers-s4-arc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.dealers-s4-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.dealers-s4-media {
+  position: relative;
+  width: 100%;
+  height: 386px;
+  overflow: hidden;
+}
+
+.dealers-s4-img {
+  object-fit: cover;
+}
+
+.dealers-s4-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 60px;
+  min-width: 0;
+}
+
+.dealers-s4-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+}
+
+/* Badge */
+.dealers-s4-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+
+.dealers-s4-badge-text {
+  display: block;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  margin-top: -0.327em;
+  margin-bottom: -0.275em;
+}
+
+.dealers-s4-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 0 solid #fff;
+}
+
+.dealers-s4-corner-tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.dealers-s4-corner-tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.dealers-s4-corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.dealers-s4-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* Heading (50.81px / 58px line-height, trim adjusted for the 58px line) */
+.dealers-s4-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 50.81px;
+  line-height: 58px;
+  color: #fff;
+  margin: -0.205em 0 -0.213em;
+}
+
+/* Red line + body */
+.dealers-s4-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.dealers-s4-line {
+  display: block;
+  width: 128px;
+  height: 1px;
+  background: #e60000;
+}
+
+.dealers-s4-text {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #cad1d9;
+  margin: -0.327em 0 -0.275em;
+}
+
+/* Button: uses the existing .talk-expert-button-2 class (no custom CSS) */
+
+/* Section 4 button: make the link behave like the Home "Talk to an Expert" button */
+.dealers-s4 a.talk-expert-button-2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 197px;
+  height: 60px;
+  padding: 16px;
+  box-sizing: border-box;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
+}
+
+@media (max-width: 1100px) {
+  .dealers-s4 {
+    padding: 60px 24px;
+  }
+
+  .dealers-s4-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .dealers-s4-arc {
+    display: none;
+  }
+}
+
+/* ============================================================
+   DEALERS PAGE — SECTION 5: NEED TEKNIC EUCHNER PRODUCTS? (CTA)
+   Same layout as About Section 10, so it reuses the .about-s10-*
+   classes (section, arcs, heading, red line, paragraph, buttons).
+   Only differences: narrower paragraph (wraps after "right"),
+   and a wider outlined button so "EXPLORE OUR PRODUCTS" fits
+   (Figma's 196px only fits the typo "PRDUCTS").
+   Static section.
+   ============================================================ */
+
+.about-s10-desc.dealers-s5-desc {
+  max-width: 420px;
+}
+
+.dealers-s5 .talk-expert-button-2.dealers-s5-explore {
+  width: auto;
+  min-width: 196px;
+  padding: 0 16px;
+}
+
+/* Keyboard focus (not in Figma): drawn inside, because clip-path
+   would cut an outside outline */
+.dealers-s5 .talk-expert-button-2:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: -4px;
+}
+
+.dealers-s5 .explore-products-button-2:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* ==========================================================
+   DEALERS PAGE – SECTION 2: DEALER FINDER
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Heading row reuses .overview-s4-* and .about-s4-tag (no CSS here).
+   Finder row: sidebar 339 + gap 40 + results 901.
+   Sidebar 339 x 700, #4E4C51, padding 24 / 16, gap 24 (sticky).
+   Results: header (padding 0 10), 1px red rule, gap 40, state blocks
+   (901, padding 24, gap 40, #F1F3F5, 1px border #5C5C5C 25%), gap 24.
+   City card 275 x 226, padding 24, gap 24, white. Buttons reuse
+   .quality-button + .about-s6-button (cut corner + shine).
+   Trim margins follow the project convention.
+   ========================================================== */
+
+.dealers-s2-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+  /* no overflow here: the sidebar is position: sticky */
+}
+
+.dealers-s2-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.dealers-s2-finder-grid {
+  display: grid;
+  grid-template-columns: 339px minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: start;
+}
+
+
+/* ---------- Corner marks (8 x 8, 1px) ---------- */
+
+.dealers-s2-mark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid #0f0f0f;
+}
+
+.dealers-s2-mark--red {
+  border-color: #e60000;
+}
+
+.dealers-s2-mark--light {
+  border-color: #cad1d9;
+}
+
+.dealers-s2-mark--tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.dealers-s2-mark--tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.dealers-s2-mark--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.dealers-s2-mark--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* city cards have no border, so their marks sit exactly on the corner */
+.dealers-s2-card .dealers-s2-mark--tl {
+  top: 0;
+  left: 0;
+}
+
+.dealers-s2-card .dealers-s2-mark--tr {
+  top: 0;
+  right: 0;
+}
+
+.dealers-s2-card .dealers-s2-mark--bl {
+  bottom: 0;
+  left: 0;
+}
+
+.dealers-s2-card .dealers-s2-mark--br {
+  bottom: 0;
+  right: 0;
+}
+
+
+/* ==================== SIDEBAR ==================== */
+
+.dealers-s2-sidebar {
+  position: sticky;
+  /* fixed navbar (25 + 60) + 20px of air: same as Why Teknic */
+  top: 105px;
+  box-sizing: border-box;
+  width: 339px;
+  height: 700px;
+  /* on short screens the sidebar gets its own scroll instead of leaving the viewport */
+  max-height: calc(100vh - 125px);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #4e4c51;
+  color: #ffffff;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #7a7a7a transparent;
+}
+
+.dealers-s2-sidebar-head {
+  flex: none;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e60000;
+}
+
+.dealers-s2-sidebar-title {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+
+/* ---------- Field: label + control (gap 12) ---------- */
+
+.dealers-s2-field {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dealers-s2-field.is-open {
+  z-index: 5;
+}
+
+.dealers-s2-label {
+  display: block;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+
+/* ---------- Search (same text + icon as the navbar search) ---------- */
+
+.dealers-s2-search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 49px;
+  padding: 0 12px;
+  background: #37353a;
+  border: 1px solid #5c5c5c;
+}
+
+.dealers-s2-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #ffffff;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.dealers-s2-search input::placeholder {
+  color: #cad1d9;
+  opacity: 1;
+}
+
+.dealers-s2-search-icon {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* focus (not in Figma): red border, same colour as the navbar search line */
+.dealers-s2-search:focus-within {
+  border-color: #e60000;
+}
+
+
+/* ---------- Filter box: 1px border + light corner marks ---------- */
+
+.dealers-s2-filter {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding: 12px 8px;
+  border: 1px solid #5c5c5c;
+}
+
+
+/* ---------- Dropdown (custom: the open list can be styled) ---------- */
+
+.dealers-s2-dd {
+  position: relative;
+}
+
+.dealers-s2-dd-btn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 49px;
+  margin: 0;
+  padding: 0 12px;
+  background: #37353a;
+  border: 1px solid #5c5c5c;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+.dealers-s2-dd-btn.is-set {
+  color: #ffffff;
+}
+
+.dealers-s2-dd-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dealers-s2-chevron {
+  display: block;
+  flex: none;
+}
+
+/* open / keyboard focus (not in Figma): red border */
+.dealers-s2-dd-btn:focus-visible,
+.dealers-s2-dd-btn[aria-expanded="true"] {
+  outline: 0;
+  border-color: #e60000;
+}
+
+.dealers-s2-dd-btn[aria-expanded="true"] .dealers-s2-chevron {
+  transform: rotate(180deg);
+}
+
+.dealers-s2-dd-list {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  background: #37353a;
+  border: 1px solid #e60000;
+  scrollbar-width: thin;
+  scrollbar-color: #7a7a7a transparent;
+}
+
+.dealers-s2-dd-option {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+.dealers-s2-dd-option.is-active {
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+.dealers-s2-dd-option.is-selected {
+  color: #ffffff;
+  box-shadow: inset 2px 0 0 #e60000;
+}
+
+
+/* ==================== RESULTS ==================== */
+
+.dealers-s2-results {
+  min-width: 0;
+  /* the section is never shorter than the 700px sidebar */
+  min-height: 700px;
+}
+
+/* Header: padding 0 10, 16px under the text, 1px red rule, 40 to the first block */
+.dealers-s2-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  box-sizing: border-box;
+  padding: 10px 10px 16px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #e60000;
+}
+
+.dealers-s2-results-title {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+
+/* ---------- Tags: red dot + mono text (header 16px, state block 12px) ---------- */
+
+.dealers-s2-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.dealers-s2-tag-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dealers-s2-dot {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e60000;
+}
+
+.dealers-s2-tag-text {
+  display: block;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #e60000;
+}
+
+.dealers-s2-tags--sm .dealers-s2-tag-text {
+  font-size: 12px;
+}
+
+
+/* ---------- State blocks ---------- */
+
+.dealers-s2-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dealers-s2-block {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 24px;
+  background: #f1f3f5;
+  border: 1px solid rgba(92, 92, 92, 0.25);
+}
+
+/* 54px row: 10 + 28 (bar) + 15 + 1px divider */
+.dealers-s2-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 10px 0 15px;
+  border-bottom: 1px solid rgba(92, 92, 92, 0.25);
+}
+
+.dealers-s2-block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dealers-s2-bar {
+  display: block;
+  flex: none;
+  width: 4px;
+  height: 28px;
+  background: #e60000;
+}
+
+.dealers-s2-block-name {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+/* Fixed 275px cards, left-aligned, 24px gap (2 per row at 851px) */
+.dealers-s2-cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 275px);
+  gap: 24px;
+}
+
+
+/* ---------- City card ---------- */
+
+.dealers-s2-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 275px;
+  min-height: 226px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #ffffff;
+}
+
+.dealers-s2-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dealers-s2-card-place {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dealers-s2-card-city {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.dealers-s2-card-state {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #5c5c5c;
+}
+
+.dealers-s2-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50px;
+  background: #0f0f0f;
+}
+
+.dealers-s2-card-icon img {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+/* "2 DEALERS": big red number + mono label, baselines aligned, 9px apart */
+.dealers-s2-count {
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.dealers-s2-count-num {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #e60000;
+}
+
+.dealers-s2-count-label {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #5c5c5c;
+}
+
+/* .quality-button + .about-s6-button give colour, font, 60px, cut corner, shine */
+.dealers-s2-view-btn {
+  width: 100%;
+  flex: none;
+}
+
+.dealers-s2-view-btn:focus-visible,
+.dealers-s2-empty-btn:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: -4px;
+}
+
+
+/* ---------- Empty state (not in Figma) ---------- */
+
+.dealers-s2-empty {
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background: #f1f3f5;
+  border: 1px solid rgba(92, 92, 92, 0.25);
+  text-align: center;
+}
+
+.dealers-s2-empty-text {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Small screens: stacked, sidebar not sticky ---------- */
+
+@media (max-width: 1100px) {
+  .dealers-s2-section {
+    padding: 48px 24px;
+  }
+
+  .dealers-s2-inner {
+    gap: 40px;
+  }
+
+  .dealers-s2-finder-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .dealers-s2-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .dealers-s2-results {
+    min-height: 0;
+  }
+
+  .dealers-s2-cities {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .dealers-s2-card {
+    width: auto;
+  }
+}
+
+/* ============================================================
+   DEALERS PAGE — SECTION 3: DEALER DETAILS
+   Figma (1440): white, padding 60 / 80, content 1280, gap 24.
+   City block: 1px border (#5C5C5C 25%), padding 24, gap 40.
+   Header: padding 10 / 0 / 16, 1px bottom rule (55px tall).
+   Card 412.67 wide: padding 24, gap 40, #F1F3F5. Card top = name +
+   red sub-label (gap 16) + icon, 16px padding, 1px red rule (57px).
+   Fields: gap 30 between groups, 16 between label and value (316px).
+   Buttons 60px: BACK 111 + gap 24 + CALL DEALER fills the rest.
+   Reuses the .dealers-s2-* header, tag, mark and icon classes and
+   .quality-button + .about-s6-button (red button, cut corner, shine).
+   Only animation: BACK scrolls smoothly to Section 2 (DealersBackButton).
+   ============================================================ */
+
+.dealers-s3-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.dealers-s3-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* ---------- City block ---------- */
+
+.dealers-s3-block {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 24px;
+  border: 1px solid rgba(92, 92, 92, 0.25);
+}
+
+/* header uses .dealers-s2-block-head; Figma padding is 10 / 16 */
+.dealers-s3-head {
+  padding: 10px 0 16px;
+}
+
+.dealers-s3-city {
+  color: #e60000;
+}
+
+
+/* ---------- Cards ---------- */
+
+.dealers-s3-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 412.67px);
+  justify-content: start;
+  gap: 24px;
+}
+
+.dealers-s3-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 412.67px;
+  max-width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  background: #f1f3f5;
+}
+
+
+
+.dealers-s3-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e60000;
+}
+
+.dealers-s3-card-place {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dealers-s3-card-sub {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #e60000;
+}
+
+
+/* ---------- Fields ---------- */
+
+.dealers-s3-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.dealers-s3-field {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dealers-s3-label {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #5c5c5c;
+}
+
+.dealers-s3-value {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #0f0f0f;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.dealers-s3-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* BACK: 111 x 60, white 10% fill, 1px #0F0F0F border, cut bottom-right
+   corner (the diagonal edge is drawn by ::after, same technique as the
+   other outlined buttons), dark shine on hover */
+.dealers-s3-back {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 111px;
+  height: 60px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  border: 1px solid #0f0f0f;
+  color: #0f0f0f;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      0 100%);
+}
+
+.dealers-s3-back::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  background: #0f0f0f;
+  pointer-events: none;
+  clip-path: polygon(100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      calc(100% - 17.4px) 100%,
+      calc(100% - 1.4px) calc(100% - 16px));
+}
+
+.dealers-s3-back::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(15, 15, 15, 0.12) 50%,
+      transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition: background-position 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dealers-s3-back:hover::before {
+  background-position: 100% 100%;
+}
+
+.dealers-s3-back:focus-visible,
+.dealers-s3-call:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: -4px;
+}
+
+/* CALL DEALER: .quality-button + .about-s6-button give the red fill, font,
+   60px height, cut corner and shine. This makes it fill the rest of the row. */
+.dealers-s3-call {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  gap: 16px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.dealers-s3-call-icon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dealers-s3-back::before {
+    transition: none;
+  }
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .dealers-s3-section {
+    padding: 48px 24px;
+  }
+
+  .dealers-s3-cards {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .dealers-s3-card {
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .dealers-s3-block {
+    padding: 16px;
+  }
+
+  .dealers-s3-actions {
+    flex-wrap: wrap;
+  }
+
+  .dealers-s3-call {
+    flex: 1 1 100%;
+  }
+}
+
+.dealers-s2-results {
+  overflow-anchor: none;
 }

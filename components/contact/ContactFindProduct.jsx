@@ -1,6 +1,6 @@
 /* Static section. The photo is reused from the About page (no new file).
    The buttons do not navigate yet: wire them up at the end. */
-
+import Link from "next/link";
 export default function ContactFindProduct() {
     return (
         <section className="contact-s7-section" aria-labelledby="contact-s7-title">
@@ -37,9 +37,9 @@ export default function ContactFindProduct() {
                     </div>
 
                     <div className="contact-s7-buttons">
-                        <button type="button" className="talk-expert-button-2">
+                        <Link href="/dealers" className="talk-expert-button-2 about-s10-btn">
                             Find a Dealer
-                        </button>
+                        </Link>
                         <button type="button" className="explore-products-button-2">
                             Explore Our Products
                         </button>

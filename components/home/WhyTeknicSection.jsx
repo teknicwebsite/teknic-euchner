@@ -7,32 +7,32 @@ const ROWS = [
     {
         heading: "Built Around What Industry Needs.",
         desc: "Industrial environments leave little room for uncertainty. That's why our approach combines engineering expertise, robust materials and manufacturing experience to create products designed for dependable performance.",
-        image: "/assets/why-industry-needs.png",
+        image: "/assets/home/why-industry-needs.png",
     },
     {
         heading: "Engineering Expertise",
         desc: "Built on decades of experience and strengthened by Euchner Germany's engineering heritage.",
-        image: "/assets/why-engineering.png",
+        image: "/assets/home/why-engineering.png",
     },
     {
         heading: "Reliable Performance",
         desc: "Products designed to deliver consistent operation in demanding industrial environments.",
-        image: "/assets/why-reliable.png",
+        image: "/assets/home/why-reliable.png",
     },
     {
         heading: "Robust Construction",
         desc: "Quality materials, precision manufacturing and application-focused design for long-term performance.",
-        image: "/assets/why-robust.png",
+        image: "/assets/home/why-robust.png",
     },
     {
         heading: "Industry-Focused Solutions",
         desc: "Products developed around the practical requirements of machines, automation systems and industrial equipment.",
-        image: "/assets/why-industry-focused.png",
+        image: "/assets/home/why-industry-focused.png",
     },
     {
         heading: "Quality as a Standard",
         desc: "Our commitment to quality extends from product development and manufacturing to customer service.",
-        image: "/assets/why-industry-needs.png",
+        image: "/assets/home/why-industry-needs.png",
     },
 ];
 
