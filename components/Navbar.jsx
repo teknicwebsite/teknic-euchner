@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 // Items in the ABOUT dropdown. To add one later, add one line here.
 // "key" must match the `page` value used by that page's Navbar.
@@ -13,6 +14,8 @@ export default function Navbar({ page = "home" }) {
     const [aboutOpen, setAboutOpen] = useState(false);
     const aboutRef = useRef(null);
     const aboutActive = page === "about" || page === "overview";
+    const [navSearch, setNavSearch] = useState("");
+    const router = useRouter();
 
     useEffect(() => {
         const mq = window.matchMedia("(min-width: 1101px)");
@@ -50,6 +53,13 @@ export default function Navbar({ page = "home" }) {
             event.preventDefault();
             target.scrollIntoView({ behavior: "smooth" });
         }
+    }
+
+    function submitNavSearch() {
+        const trimmed = navSearch.trim();
+        if (!trimmed) return;
+        setOpen(false);
+        router.push(`/products?q=${encodeURIComponent(trimmed)}`);
     }
 
     return (
@@ -121,7 +131,14 @@ export default function Navbar({ page = "home" }) {
                     </ul>
                 </div>
 
-                <a href={`${base}#products`} onClick={handleNavClick}>PRODUCTS</a>
+                <a
+                    href="/products"
+                    className={page === "products" ? "is-active" : undefined}
+                    aria-current={page === "products" ? "page" : undefined}
+                    onClick={handleNavClick}
+                >
+                    PRODUCTS
+                </a>
                 <a
                     href="/dealers"
                     className={page === "dealers" ? "is-active" : undefined}
@@ -130,7 +147,14 @@ export default function Navbar({ page = "home" }) {
                 >
                     DEALERS
                 </a>
-                <a href={`${base}#events`} onClick={handleNavClick}>EVENTS</a>
+                <a
+                    href="/events"
+                    className={page === "events" ? "is-active" : undefined}
+                    aria-current={page === "events" ? "page" : undefined}
+                    onClick={handleNavClick}
+                >
+                    EVENTS
+                </a>
                 <a
                     href="/contact"
                     className={page === "contact" ? "is-active" : undefined}
@@ -141,13 +165,29 @@ export default function Navbar({ page = "home" }) {
                 </a>
 
                 <div className="nav-search">
-                    <input type="text" placeholder="Search..." aria-label="Search" />
+                    <input
+                        type="text"
+                        placeholder="Search..."
+                        aria-label="Search products"
+                        value={navSearch}
+                        onChange={(e) => setNavSearch(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") submitNavSearch();
+                        }}
+                    />
                     <svg
                         className="nav-search-icon"
                         viewBox="0 0 24 24"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
+                        aria-label="Search"
+                        role="button"
+                        tabIndex={0}
+                        style={{ cursor: "pointer" }}
+                        onClick={submitNavSearch}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") submitNavSearch();
+                        }}
                     >
                         {/* handle first, so it sits behind the circle */}
                         <path

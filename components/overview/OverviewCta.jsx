@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function OverviewCta() {
     return (
         <section
@@ -20,9 +21,9 @@ export default function OverviewCta() {
                         </p>
                     </div>
 
-                    <button type="button" className="explore-products-button-2">
+                    <Link href="/products" className="explore-products-button-2 about-s10-btn">
                         Explore Our Products
-                    </button>
+                    </Link>
                 </div>
             </div>
         </section>

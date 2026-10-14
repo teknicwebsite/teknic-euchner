@@ -40,9 +40,9 @@ export default function ContactFindProduct() {
                         <Link href="/dealers" className="talk-expert-button-2 about-s10-btn">
                             Find a Dealer
                         </Link>
-                        <button type="button" className="explore-products-button-2">
+                        <Link href="/products" className="explore-products-button-2 about-s10-btn">
                             Explore Our Products
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>

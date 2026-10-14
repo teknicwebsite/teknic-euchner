@@ -3,9 +3,9 @@ import Link from "next/link";
 const QUICK_LINKS = [
     { label: "Home", href: "/#home" },
     { label: "About", href: "/about" },
-    { label: "Products", href: "#products" },
+    { label: "Products", href: "/products" },
     { label: "Dealers", href: "/dealers" },
-    { label: "Events", href: "#events" },
+    { label: "Events", href: "/events" },
     { label: "Contact", href: "/contact" },
 ];
 

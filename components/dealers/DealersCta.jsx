@@ -18,7 +18,7 @@ export default function DealersCta() {
                     <div className="about-s10-buttons">
                         {/* Not linked yet (same as the other pages: linked at the end) */}
                         <Link
-                            href="#"
+                            href="/products"
                             className="talk-expert-button-2 about-s10-btn dealers-s5-explore"
                         >
                             Explore Our Products

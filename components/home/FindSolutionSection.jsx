@@ -28,7 +28,7 @@ export default function FindSolutionSection() {
                         <ScrollButton
                             className="talk-expert-button-2"
                             id="findSolutionExpertButton"
-                            targetId="contact"
+                            href="/contact"
                         >
                             Talk to an Expert
                         </ScrollButton>

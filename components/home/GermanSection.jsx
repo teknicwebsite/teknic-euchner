@@ -92,7 +92,7 @@ export default function GermanSection() {
             <ScrollButton
                 className="journey-button"
                 id="journeyButton"
-                targetId="journey"
+                href="/about"
             >
                 Learn About Our Journey
             </ScrollButton>

@@ -2507,9 +2507,9 @@ opacity crossfade only (JSX timer).=============================================
 }
 
 .journey-button {
-  width: 282px;
+  width: fit-content;
   height: 60px;
-  padding: 0 0 0 16px;
+  padding: 0 40px 0 16px;
   background: #e60000;
   border: none;
   color: #ffffff;
@@ -9522,4 +9522,1481 @@ textarea.contact-s4-control {
 
 .dealers-s2-results {
   overflow-anchor: none;
+}
+
+/* ============================================================
+   DEALERS PAGE — SECTION 2: RESET FILTERS BUTTON
+   White outlined button, same look as the BACK button in Section 3,
+   recoloured for the dark sidebar. Same dropdown colours as the filters.
+   ============================================================ */
+
+.dealers-s2-reset {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      0 100%);
+  transition: background-color 0.2s ease;
+}
+
+/* white diagonal edge so the cut corner keeps its border */
+.dealers-s2-reset::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  background: #ffffff;
+  pointer-events: none;
+  clip-path: polygon(100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      calc(100% - 17.4px) 100%,
+      calc(100% - 1.4px) calc(100% - 16px));
+}
+
+/* shine on hover, same as the other buttons */
+.dealers-s2-reset::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition: background-position 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dealers-s2-reset:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dealers-s2-reset:hover:not(:disabled)::before {
+  background-position: 100% 100%;
+}
+
+/* disabled: still clearly visible, just calmer */
+.dealers-s2-reset:disabled {
+  color: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.35);
+  cursor: not-allowed;
+}
+
+.dealers-s2-reset:disabled::after {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.dealers-s2-reset:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dealers-s2-reset,
+  .dealers-s2-reset::before {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 0: HOME CONTROL GEAR BUTTONS AS LINKS
+   The Home "Explore ..." buttons are now links to /products.
+   This only removes the default link underline.
+   ============================================================ */
+
+.control-gear-button.products-s0-link {
+  text-decoration: none;
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 0: HOME HERO BUTTON AS LINK
+   The Home hero "EXPLORE OUR PRODUCTS" button is now a link to /products.
+   ".hero-buttons button" only styles <button> elements, so this gives the
+   link the same height, font and centring (values copied from that rule).
+   ============================================================ */
+
+.hero-buttons a.products-s0-hero-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 3: GET IN TOUCH WITH OUR DEALERS (CTA)
+   Figma (1440): bg #37353A, padding 60 / 80, hugs the content
+   (60 + heading 28 + 40 + block 56 + 40 + button 60 + 60 = 344).
+   Block (gap 24): red line + paragraph (516 wide, 2 lines = 32).
+   Button 272 x 60, #E60000, 16px cut corner. Curves 300 x 100,
+   50% opacity, top-right and bottom-left (same technique as
+   .find-solution). The line reuses .red-line. Static section.
+   ============================================================ */
+
+.products-s3-section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #37353a;
+  color: #ffffff;
+}
+
+/* Decorative curves: 1px gradient border drawn with a mask.
+   The unwanted sides sit 1px outside and are clipped. */
+.products-s3-section::before,
+.products-s3-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100px;
+  padding: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Vector 6: top-right */
+.products-s3-section::before {
+  top: -1px;
+  right: -1px;
+}
+
+/* Vector 7: bottom-left, rotated 180deg */
+.products-s3-section::after {
+  bottom: -1px;
+  left: -1px;
+  transform: rotate(180deg);
+}
+
+
+/* ---------- Stack (Frame 5) ---------- */
+
+.products-s3-stack {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.products-s3-heading {
+  max-width: 100%;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+
+/* ---------- Block under the heading (Frame 69) ---------- */
+
+.products-s3-lower {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Frame 68: line + 24 + paragraph 32 = 56 */
+.products-s3-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.products-s3-body .red-line {
+  margin-bottom: -1px;
+}
+
+.products-s3-text {
+  width: 100%;
+  max-width: 516px;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: #cad1d9;
+}
+
+
+/* ---------- Button (Frame 7): 272 x 60 ---------- */
+
+.products-s3-button {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 272px;
+  max-width: 100%;
+  height: 60px;
+  padding: 0 16px;
+  background: #e60000;
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      0 100%);
+}
+
+/* Shine on hover (same effect as the other buttons) */
+.products-s3-button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+  background-image: linear-gradient(315deg,
+      transparent 42%,
+      rgba(255, 240, 240, 0.4) 50%,
+      transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition: background-position 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.products-s3-button:hover::before {
+  background-position: 100% 100%;
+}
+
+/* Keyboard focus (not in Figma): drawn inside, because clip-path
+   would cut an outside outline */
+.products-s3-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products-s3-button::before {
+    transition: none;
+  }
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .products-s3-section {
+    padding: 48px 24px;
+  }
+
+  .products-s3-section::before,
+  .products-s3-section::after {
+    display: none;
+  }
+
+  .products-s3-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 1: HERO
+   Figma (1440): same design as the Dealers hero. It reuses the
+   .about-s1-*, .contact-s1-* and .dealers-s1-* classes (background,
+   black 20% overlay, tag, H1, widths 572 / 439, red line, paragraph).
+   Only difference: the right block is NOT bottom aligned. Figma puts
+   it at top 275 and the left block at top 217, so the row is top
+   aligned and the right block is pushed down 58px.
+   Static section.
+   ============================================================ */
+
+.products-s1-content {
+  align-items: flex-start;
+}
+
+.products-s1-side {
+  margin-top: 58px;
+}
+
+@media (max-width: 1100px) {
+  .products-s1-side {
+    margin-top: 0;
+  }
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 2 (PART 2a): PRODUCT RANGE
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Head (gap 24): tag + H2 40.33px. Content gap 40: filter row
+   (search 756 + 24 + product 500) then product blocks (gap 40).
+   Block: 1280, padding 24, gap 40, #F1F3F5, 1px border #5C5C5C 25%,
+   red 8 x 8 corner marks. Title row 1230 x 60 (number 56, gap 30,
+   titles, gap 30, button 208). Image row 1230 x 400 (595 + 40 + 595).
+   Tabs gap 30, lists 2 x 605 (gap 20), rows 31 tall (gap 19).
+   Reuses: .about-s4-tag, .red-line, .quality-button + .about-s6-button
+   and the about-s4 swapping squares (cycle variable set below).
+   ============================================================ */
+
+.products-s2-section {
+  --about-s4-cycle: 6s;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.products-s2-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head ---------- */
+
+.products-s2-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.products-s2-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #0f0f0f;
+}
+
+.products-s2-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+
+/* ---------- Filters ---------- */
+
+.products-s2-filters {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.products-s2-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.products-s2-field--search {
+  flex: 1 1 0;
+}
+
+.products-s2-field--product {
+  flex: 0 0 500px;
+  width: 500px;
+}
+
+.products-s2-label {
+  display: block;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #0f0f0f;
+}
+
+.products-s2-box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  padding: 12px;
+  background: rgba(66, 64, 68, 0.1);
+  border: 1px solid rgba(202, 209, 217, 0.25);
+  border-radius: 0;
+}
+
+.products-s2-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.products-s2-search input::placeholder {
+  color: #5c5c5c;
+  opacity: 1;
+}
+
+.products-s2-search-icon {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.products-s2-select {
+  text-align: left;
+  cursor: pointer;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+.products-s2-chevron {
+  display: block;
+  flex: none;
+}
+
+/* focus (not in Figma): red border, same as the Dealers filters */
+.products-s2-search:focus-within,
+.products-s2-select:focus-visible {
+  outline: 0;
+  border-color: #e60000;
+}
+
+.products-s2-count {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Block ---------- */
+
+.products-s2-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.products-s2-block {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 24px;
+  background: #f1f3f5;
+  border: 1px solid rgba(92, 92, 92, 0.25);
+}
+
+/* red corner marks: 8 x 8, 1px, on the outer corners */
+.products-s2-mark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid #e60000;
+}
+
+.products-s2-mark--tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.products-s2-mark--tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.products-s2-mark--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.products-s2-mark--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+
+/* ---------- Title row ---------- */
+
+.products-s2-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  min-height: 60px;
+}
+
+.products-s2-num {
+  flex: none;
+  width: 56px;
+  margin: -0.217em 0 -0.225em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50.81px;
+  font-weight: 700;
+  line-height: 1.1415;
+  letter-spacing: 0;
+  color: #e60000;
+}
+
+.products-s2-titles {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.products-s2-title {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32.01px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.products-s2-sub {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #5c5c5c;
+}
+
+/* .quality-button + .about-s6-button give red fill, font, 60px, cut corner, shine */
+.products-s2-button {
+  flex: none;
+  width: 208px;
+  max-width: 100%;
+  padding: 0 16px;
+}
+
+.products-s2-button:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: -4px;
+}
+
+
+/* ---------- Image + information ---------- */
+
+.products-s2-media-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.products-s2-image {
+  box-sizing: border-box;
+  flex: 0 0 595px;
+  width: 595px;
+  height: 400px;
+  padding: 23px 15px;
+  background: #d9d9d9;
+}
+
+.products-s2-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.products-s2-info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.products-s2-info-title {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.products-s2-info .red-line {
+  margin-bottom: -1px;
+}
+
+.products-s2-info p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Tabs ---------- */
+
+.products-s2-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.products-s2-tablist {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  border-bottom: 1px solid rgba(230, 0, 0, 0.25);
+}
+
+.products-s2-tab {
+  margin: 0;
+  padding: 10px 0 16px;
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+  color: #0f0f0f;
+  transition: border-color 0.2s ease;
+}
+
+.products-s2-tab-text {
+  display: block;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20.16px;
+  font-weight: 500;
+  line-height: 1.276;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.products-s2-tab.is-active {
+  border-bottom-color: #e60000;
+}
+
+/* hover (not in Figma): faint underline */
+.products-s2-tab:not(.is-active):hover {
+  border-bottom-color: rgba(230, 0, 0, 0.5);
+}
+
+.products-s2-tab:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: 2px;
+}
+
+
+/* ---------- Lists ---------- */
+
+.products-s2-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.products-s2-col {
+  flex: 1 1 0;
+  min-width: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.products-s2-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.products-s2-item-text {
+  min-width: 0;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Small screens (full responsive pass comes later) ---------- */
+
+@media (max-width: 1100px) {
+  .products-s2-section {
+    padding: 48px 24px;
+  }
+
+  .products-s2-inner {
+    gap: 40px;
+  }
+
+  .products-s2-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .products-s2-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .products-s2-field--product {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .products-s2-top {
+    flex-wrap: wrap;
+  }
+
+  .products-s2-titles {
+    flex: 1 1 240px;
+  }
+
+  .products-s2-media-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .products-s2-image {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .products-s2-panel {
+    flex-direction: column;
+  }
+
+  .products-s2-col {
+    width: 100%;
+  }
+}
+
+/* PRODUCTS PAGE — SECTION 2: tab underline sits on the tab-row line */
+.products-s2-tab {
+  margin-bottom: -1px;
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 2 (PARTS 2b / 2c): NUMBERED GROUPS
+   Used by the Plunger Options tab of product 04:
+   "1. Chisel" heading with indented bullets under it.
+   Spacing is estimated from the Figma screenshots.
+   ============================================================ */
+
+.products-s2-col--grouped {
+  gap: 9px;
+}
+
+.products-s2-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.products-s2-group-title {
+  box-sizing: border-box;
+  padding: 5px 8px;
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+.products-s2-sublist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding-left: 24px;
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 2 (PART 2d): SENSING TYPES
+   Product 05, first tab: bullet + bold title, description under it.
+   Spacing is estimated from the Figma screenshots.
+   ============================================================ */
+
+.products-s2-col--terms {
+  gap: 24px;
+}
+
+.products-s2-term {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.products-s2-term .about-s4-icon {
+  margin-top: 3px;
+}
+
+.products-s2-term-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.products-s2-term-title {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #0f0f0f;
+}
+
+.products-s2-term-desc {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 2: ALIGNMENT FIX
+   Figma centres the "Product Information" column vertically next to
+   the 400px image; the image stays at the top. The image box clips
+   a scaled photo (products 06 and 07).
+   ============================================================ */
+
+.products-s2-media-row {
+  align-items: center;
+  min-height: 400px;
+}
+
+.products-s2-image {
+  align-self: flex-start;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .products-s2-media-row {
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .products-s2-image {
+    align-self: auto;
+  }
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 2: FINE-TUNING (from browser vs Figma)
+   ============================================================ */
+
+/* 05 Sensing Types: bullet to text 16px, title to description 25px,
+   item to item 33px */
+.products-s2-term {
+  gap: 16px;
+}
+
+.products-s2-term-body {
+  gap: 25px;
+}
+
+.products-s2-col--terms {
+  gap: 33px;
+}
+
+/* 06: Figma fits the long item on one line */
+.products-s2-item {
+  padding-right: 0;
+}
+
+/* 04 Plunger Options headings look bolder in Figma */
+.products-s2-group-title {
+  font-weight: 600;
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 2f: SEARCH + DROPDOWN
+   ============================================================ */
+
+.products-s2-field--product {
+  position: relative;
+}
+
+.products-s2-select {
+  cursor: pointer;
+}
+
+.products-s2-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.products-s2-select[aria-expanded="true"] .products-s2-chevron {
+  transform: rotate(180deg);
+}
+
+.products-s2-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.products-s2-option {
+  padding: 14px 20px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #0f0f0f;
+  cursor: pointer;
+}
+
+.products-s2-option.is-active {
+  background: #f1f2f4;
+}
+
+.products-s2-option.is-selected {
+  color: #e60000;
+  font-weight: 600;
+}
+
+.products-s2-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.products-s2-empty-text {
+  margin: 0;
+  font-size: 20px;
+  color: #0f0f0f;
+}
+
+.products-s2-empty-reset {
+  padding: 14px 28px;
+  border: 0;
+  background: #e60000;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.products-s2-empty-reset:hover {
+  background: #0f0f0f;
+}
+
+/* ============================================================
+   EVENTS PAGE — SECTION 1: HERO
+   Figma (1440): same design as the Contact hero (reuses the
+   .about-s1-*, .contact-s1-* and .dealers-s1-side classes).
+   Left block 642 (tag 36 + gap 40 + H1 94 = 170), right block 439
+   (red line 0 + gap 24 + paragraph 53 = 77). Both end at the same
+   bottom edge (217 + 170 = 310 + 77 = 387), so the row stays
+   bottom aligned. Only the left width is new.
+   Static section.
+   ============================================================ */
+
+.events-s1-left {
+  flex: 0 1 642px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* ============================================================
+   EVENTS PAGE — SECTION 2: OUR EVENTS (SCROLLING STRIP)
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Head row (reuses .overview-s4-head and .about-s4-tag classes).
+   Gallery frame 1280 x 307: 1.5px dashed red line top and bottom
+   (dashes 2 / 2), padding 24, clip 1280 x 256. Track 2584 x 256 =
+   8 containers of 302 x 256, gap 24.
+   Animation: translateX only. Every move shows the next 4 items.
+   Each half of the cycle: hold 3s, then 4s at a slow steady pace for
+   the first 3 items, then 3s while the last item slows to a stop.
+   The track has a second copy of the 8 items, so it keeps going left
+   with no jump. Starts when the strip is in view, pauses off screen.
+   Tune with the variables below.
+   ============================================================ */
+
+.events-s2-section {
+  --events-s2-item-w: 302px;
+  --events-s2-item-h: 256px;
+  --events-s2-gap: 24px;
+  /* distance of one move = 4 containers + 4 gaps */
+  --events-s2-step: calc(4 * (var(--events-s2-item-w) + var(--events-s2-gap)));
+  /* distance of the first 3 containers (where the slowing starts) */
+  --events-s2-three: calc(3 * (var(--events-s2-item-w) + var(--events-s2-gap)));
+  /* full cycle = 2 x (3s hold + 4s steady + 3s slowing) = 20s.
+     The keyframes below are percentages, so changing this number
+     scales the hold and both move parts together. */
+  --events-s2-cycle: 36s;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.events-s2-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Gallery frame (dashed lines top and bottom) ---------- */
+
+.events-s2-gallery {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  /* 1.5px line + 24px padding */
+  padding: 25.5px 0;
+}
+
+.events-s2-gallery::before,
+.events-s2-gallery::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: repeating-linear-gradient(90deg,
+      #e60000 0,
+      #e60000 2px,
+      transparent 2px,
+      transparent 4px);
+  pointer-events: none;
+}
+
+.events-s2-gallery::before {
+  top: 0;
+}
+
+.events-s2-gallery::after {
+  bottom: 0;
+}
+
+.events-s2-viewport {
+  width: 100%;
+  height: var(--events-s2-item-h);
+  overflow: hidden;
+}
+
+
+/* ---------- Track + containers ---------- */
+
+.events-s2-track {
+  display: flex;
+  gap: var(--events-s2-gap);
+  width: max-content;
+  animation: events-s2-scroll var(--events-s2-cycle) infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.events-s2-track.is-playing {
+  animation-play-state: running;
+}
+
+.events-s2-item {
+  flex: 0 0 var(--events-s2-item-w);
+  width: var(--events-s2-item-w);
+  height: var(--events-s2-item-h);
+  overflow: hidden;
+  background: #d9d9d9;
+}
+
+.events-s2-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Per half (50% = 18s): hold 8.333% (3s) | steady part 25% (9s) | slowing part 16.667% (6s).
+   The timing function on a keyframe controls the part that STARTS there:
+   - steady part: gentle start, then a slow even pace
+   - slowing part: begins at the same speed, then eases to a full stop */
+@keyframes events-s2-scroll {
+
+  0%,
+  8.333% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.35, 0, 0.8, 0.75);
+  }
+
+  33.333% {
+    transform: translate3d(calc(var(--events-s2-three) * -1), 0, 0);
+    animation-timing-function: cubic-bezier(0.2, 0.55, 0.4, 1);
+  }
+
+  50%,
+  58.333% {
+    transform: translate3d(calc(var(--events-s2-step) * -1), 0, 0);
+    animation-timing-function: cubic-bezier(0.35, 0, 0.8, 0.75);
+  }
+
+  83.333% {
+    transform: translate3d(calc(var(--events-s2-step) * -1 - var(--events-s2-three)), 0, 0);
+    animation-timing-function: cubic-bezier(0.2, 0.55, 0.4, 1);
+  }
+
+  100% {
+    transform: translate3d(calc(var(--events-s2-step) * -2), 0, 0);
+  }
+}
+
+/* ---------- Reduced motion: static strip ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .events-s2-track,
+  .events-s2-track.is-playing {
+    animation: none;
+    transform: none;
+  }
+}
+
+
+/* ---------- Small screens (full responsive pass comes later) ---------- */
+
+@media (max-width: 1100px) {
+  .events-s2-section {
+    padding: 48px 24px;
+  }
+
+  .events-s2-inner {
+    gap: 40px;
+  }
+}
+
+/* ============================================================
+   PRODUCTS PAGE — SECTION 2: STICKY FILTER ROW
+   The search + product dropdown stay under the fixed navbar while
+   the product blocks scroll or filter underneath.
+   85px = fixed navbar (25px offset + 60px height).
+   The 16px padding is cancelled by the negative margin, so the
+   layout and spacing stay exactly as in Figma.
+   Needs no ancestor with overflow (the section has none).
+   z-index 20: below the navbar (1000), above the product blocks.
+   ============================================================ */
+
+.products-s2-filters {
+  position: sticky;
+  top: 85px;
+  z-index: 20;
+  padding: 16px 0;
+  margin: -16px 0;
+  background: #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .products-s2-filters {
+    position: static;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* ============================================================
+   EVENTS PAGE — SECTION 3: LABOUR DAY (CLICK TO ENLARGE)
+   Figma (1440): dark #4E4C51, padding 60 / 80, content 1280, gap 60,
+   height 640 (60 + 139 + 60 + 321 + 60). Head row reuses
+   .overview-s4-head and .about-s4-tag (dark colours below).
+   Gallery frame reuses .events-s2-gallery (1.5px dashed lines,
+   padding 24). Boxes: 4 x 304.06 x 270, gap 21.25 (Figma #D9D9D9).
+   Lightbox: 788 x 700 (same shape as the box), overlay black 50%
+   above the navbar (z-index 1000). No animation.
+   Sections 4 to 6 reuse these classes (use theme="light" for white).
+   ============================================================ */
+
+.events-s3-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+}
+
+.events-s3-section--dark {
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+.events-s3-section--light {
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+
+/* ---------- Dark colours for the shared header ---------- */
+
+.events-s3-section--dark .overview-s4-heading {
+  color: #ffffff;
+}
+
+.events-s3-section--dark .overview-s4-text p {
+  color: #cad1d9;
+}
+
+.events-s3-section--dark .about-s4-tag {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.events-s3-section--dark .about-s4-tag-text {
+  color: #ffffff;
+}
+
+.events-s3-section--dark .about-s4-corner {
+  border-color: #ffffff;
+}
+
+
+/* ---------- Gallery ---------- */
+
+.events-s3-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 21.25px;
+}
+
+.events-s3-item {
+  display: block;
+  width: 100%;
+  height: 270px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #d9d9d9;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.events-s3-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Keyboard focus (not in Figma) */
+.events-s3-item:focus-visible {
+  outline: 2px solid #e60000;
+  outline-offset: 3px;
+}
+
+
+/* ---------- Lightbox ---------- */
+
+.events-s3-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* 788 x 700, same ratio as the 304.06 x 270 box. Shrinks only if the window is small. */
+.events-s3-lightbox-panel {
+  width: min(788px, 90vw, calc(90vh * 788 / 700));
+  aspect-ratio: 788 / 700;
+  background: #d9d9d9;
+  overflow: hidden;
+  cursor: default;
+  outline: 0;
+}
+
+.events-s3-lightbox-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* EVENTS PAGE — SECTIONS 2 AND 3: right block centred next to the left block (Figma Frame 18) */
+.events-s2-section .overview-s4-head,
+.events-s3-section .overview-s4-head {
+  align-items: center;
+}
+
+
+/* ============================================================
+   EVENTS PAGE — SECTION 7: STAY CONNECTED WITH TEKNIC EUCHNER (CTA)
+   Figma (1440): bg #F1F3F5, padding 60 / 80, hugs the content
+   (60 + heading 79 + 40 + block 135 + 60 = 374). Block = red line
+   + 24 + paragraph 11 (1 line) = 35, gap 40, buttons 196 + 20 + 224.
+   Same layout as About Section 10, so it reuses the .about-s10-*
+   classes (curves, heading, red line, paragraph, buttons).
+   Only these differ: the grey background, the white 10% fill of the
+   ghost button, and the focus rings. Static section.
+   ============================================================ */
+
+.events-s7-section {
+  background: #f1f3f5;
+}
+
+/* Ghost button: white 10% fill as in Figma (About uses transparent) */
+.events-s7-section .talk-expert-button-2 {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Keyboard focus (not in Figma): drawn inside, because clip-path
+   would cut an outside outline */
+.events-s7-section .talk-expert-button-2:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: -4px;
+}
+
+.events-s7-section .explore-products-button-2:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
 }

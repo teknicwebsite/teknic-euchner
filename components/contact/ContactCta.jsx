@@ -1,4 +1,10 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+
 export default function ContactCta() {
+    const router = useRouter();
+
     return (
         <section className="contact-s6-section" aria-labelledby="contact-s6-title">
             <div className="contact-s6-stack">
@@ -24,10 +30,16 @@ export default function ContactCta() {
                     </p>
                 </div>
 
-                <button type="button" className="contact-s6-button">
+                <button
+                    type="button"
+                    className="contact-s6-button"
+                    onClick={() => router.push("/contact")}
+                >
                     Get in Touch
                 </button>
             </div>
         </section>
     );
 }
+
+

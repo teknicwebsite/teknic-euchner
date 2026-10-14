@@ -413,6 +413,15 @@ export default function DealersFinder({ initialData = { regions: [] } }) {
                         onChange={onCity}
                     />
                 </div>
+
+                <button
+                    type="button"
+                    className="dealers-s2-reset"
+                    onClick={reset}
+                    disabled={region === ALL && state === ALL && city === ALL && !search}
+                >
+                    Reset Filters
+                </button>
             </aside>
 
             {/* ===== RESULTS ===== */}

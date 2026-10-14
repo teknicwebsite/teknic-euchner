@@ -26,6 +26,9 @@ const TEAM = [
         email: "nishan.shetty@teknic-euchner.co.in",
         phone: "+91 9611341676",
         image: "/assets/contact/contact-s5-shetty.jpg",
+        // This photo has more empty space around him than the others.
+        // Zoom in from the bottom edge so his head and shoulders match the other three.
+        imageScale: 1.1,
     },
 ];
 
@@ -52,14 +55,32 @@ export default function ContactTeam() {
                         <li key={person.name} className="contact-s5-card">
                             <p className="contact-s5-region">{person.region}</p>
 
-                            <img
-                                className="contact-s5-photo"
-                                src={person.image}
-                                alt={person.name}
-                                width="603"
-                                height="600"
-                                loading="lazy"
-                            />
+                            {/* Same box for every photo (301.25 x 300). It clips the zoom. */}
+                            <div
+                                style={{
+                                    overflow: "hidden",
+                                    aspectRatio: "301.25 / 300",
+                                    background: "#e8e8e8",
+                                }}
+                            >
+                                <img
+                                    className="contact-s5-photo"
+                                    src={person.image}
+                                    alt={person.name}
+                                    width="603"
+                                    height="600"
+                                    loading="lazy"
+                                    style={{
+                                        height: "100%",
+                                        aspectRatio: "auto",
+                                        transform: person.imageScale
+                                            ? `scale(${person.imageScale})`
+                                            : undefined,
+                                        transformOrigin: "50% 100%",
+                                        objectPosition: person.imageScale ? "50% 0%" : undefined,
+                                    }}
+                                />
+                            </div>
 
                             <div className="contact-s5-info">
                                 <h3 className="contact-s5-name">{person.name}</h3>

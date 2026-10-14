@@ -1,6 +1,7 @@
 import Navbar from "../Navbar";
 import HeroVideo from "./HeroVideo";
 import ScrollButton from "./ScrollButton";
+import Link from "next/link";
 
 export default function HeroSection() {
     return (
@@ -26,18 +27,18 @@ export default function HeroSection() {
                     <ScrollButton
                         className="expert-button"
                         id="expertButton"
-                        targetId="contact"
+                        href="/contact"
                     >
                         TALK TO AN EXPERT
                     </ScrollButton>
 
-                    <ScrollButton
-                        className="products-button"
+                    <Link
+                        href="/products"
+                        className="products-button products-s0-hero-link"
                         id="productsButton"
-                        targetId="products"
                     >
                         EXPLORE OUR PRODUCTS
-                    </ScrollButton>
+                    </Link>
                 </div>
             </div>
 

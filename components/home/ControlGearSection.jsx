@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-
+import Link from "next/link";
 
 /* Image files expected in public/assets (rename your images to these):
    control-gear-1.png  Inductive Proximity Switches
@@ -15,41 +15,47 @@ import { useRef, useState } from "react";
 const products = [
     {
         label: "Inductive Proximity Switches",
+        href: "/products#inductive-proximity-switches",
         image: "/assets/home/control-gear-1.png",
         heading: "Reliable non-contact detection for automated machines.",
         desc: "Designed for control and positioning applications, our inductive proximity switches deliver precise object detection without physical contact.",
         button: "Explore Proximity Switches",
     },
     {
-        label: "Single Limit Switches",
+        label: "Single Limit Switches — NG Series",
+        href: "/products#single-limit-switches-ng-series",
         image: "/assets/home/control-gear-2.png",
         heading: "Precision switching for dependable machine control.",
         desc: "Robust construction, corrosion-resistant materials and high protection ratings make our limit switches suitable for demanding industrial environments.",
-        button: "Explore Limit Switches",
+        button: "Explore NG Limit Switches",
     },
     {
-        label: "Precision Single & Multiple Limit Switches",
+        label: "Single Limit Switches — NK Series",
+        href: "/products#single-limit-switches-nk-series",
         image: "/assets/home/control-gear-3.png",
+        heading: "Compact. Robust. Built for dependable switching.",
+        desc: "Designed to meet demanding industrial requirements, NK Limit Switches offer flexible actuation, robust construction and options suited to safety-related applications.",
+        button: "Explore NK Limit Switches",
+    },
+    {
+        label: "Precision Single and Multiple Limit Switches",
+        href: "/products#precision-single-and-multiple-limit-switches",
+        image: "/assets/home/control-gear-4.png",
         heading: "Engineered for accurate machine positioning.",
         desc: "Developed with decades of machine-tool expertise, these solutions provide reliable control and positioning for industrial machinery and equipment.",
         button: "Explore Precision Limit Switches",
     },
     {
         label: "Photoelectric Sensors",
-        image: "/assets/home/control-gear-4.png",
+        href: "/products#photoelectric-sensors",
+        image: "/assets/home/control-gear-5.png",
         heading: "Detect with precision. Respond with confidence.",
         desc: "Our photoelectric sensors use light-based detection to support reliable object sensing and automation across a range of industrial applications.",
         button: "Explore Photoelectric Sensors",
     },
     {
-        label: "NK Limit Switches",
-        image: "/assets/home/control-gear-5.png",
-        heading: "Compact. Robust. Built for dependable switching.",
-        desc: "Designed to meet demanding industrial requirements, NK Limit Switches offer flexible actuation, robust construction and options suited to safety-related applications.",
-        button: "Explore NK Limit Switches",
-    },
-    {
         label: "Cable Connectors",
+        href: "/products#cable-connectors",
         image: "/assets/home/control-gear-6.png",
         // Same headline as Inductive, exactly as in the screen recording.
         // TODO: confirm against Figma whether this is intended.
@@ -58,14 +64,15 @@ const products = [
         button: "Explore Cable Connectors",
     },
     {
-        label: "STM PRO",
+        label: "STM Pro",
+        href: "/products#stm-pro",
         image: "/assets/home/control-gear-7.png",
         // TODO: STM PRO copy is not in the Figma or the video. The text below
         // only mirrors what the recording showed (the Cable Connectors text).
         // Replace heading and desc with the real copy.
         heading: "Reliable non-contact detection for automated machines.",
         desc: "Our sensor and actuator cables are designed for demanding applications, including energy-chain environments, with options suited to different installation requirements.",
-        button: "Explore STM PRO",
+        button: "Explore STM Pro",
     },
 ];
 
@@ -160,20 +167,20 @@ export default function ControlGearSection() {
                                     </div>
 
                                     <div className="control-gear-actions">
-                                        <button
-                                            type="button"
-                                            className="control-gear-button"
+                                        <Link
+                                            href={product.href}
+                                            className="control-gear-button products-s0-link"
                                             tabIndex={index === active ? 0 : -1}
                                         >
                                             {product.button}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="control-gear-button control-gear-button--ghost"
+                                        </Link>
+                                        <Link
+                                            href="/products"
+                                            className="control-gear-button control-gear-button--ghost products-s0-link"
                                             tabIndex={index === active ? 0 : -1}
                                         >
                                             Explore All Products
-                                        </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
