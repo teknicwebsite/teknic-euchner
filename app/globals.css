@@ -11903,3 +11903,60 @@ textarea.contact-s4-control {
   outline: 2px solid #ffffff;
   outline-offset: -4px;
 }
+
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+
+/* ============================================================
+   FOOTER — ACTIVE PAGE LINK (all pages)
+   Figma: inactive links are dimmer, the current page's link is
+   white with a 1px red #E60000 underline, 8px below the text.
+   The underline is as wide as the text. The active item is about
+   9px taller than the others (8 + 1), as in Figma.
+   --footer-link is provisional: confirm the inactive colour in
+   the Figma Properties panel.
+   ============================================================ */
+
+.footer-nav-list a {
+  --footer-link: #cad1d9;
+  color: var(--footer-link);
+}
+
+.footer-nav-list a.is-active {
+  margin-bottom: 0;
+  padding-bottom: 3.6px;
+  border-bottom: 1px solid #e60000;
+  color: #ffffff;
+}
+
+/* ============================================================
+   FOOTER — FONT SIZES FROM FIGMA (new footer frames)
+   Tagline 12px, Quick Links 14px, contact text 14px.
+   Trim margins are in em, so they scale with the size.
+   The 12px tagline also fits the 349px brand column again, which
+   puts the dividers and the Quick Links column back where Figma has them.
+   ============================================================ */
+
+.footer-tagline {
+  font-size: 12px;
+}
+
+.footer-nav-list a {
+  font-size: 14px;
+}
+
+.footer-address,
+.footer-contact-link {
+  font-size: 14px;
+}
+
+/* Underline runs 8px past the text, as in Figma */
+.footer-nav-list a.is-active {
+  padding-right: 8px;
+}
+
+/* Gap between TEKNIC and EUCHNER, 4px tighter */
+.footer-logo {
+  gap: 6px;
+}

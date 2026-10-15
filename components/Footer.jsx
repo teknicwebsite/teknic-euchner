@@ -1,15 +1,25 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const QUICK_LINKS = [
-    { label: "Home", href: "/#home" },
-    { label: "About", href: "/about" },
-    { label: "Products", href: "/products" },
-    { label: "Dealers", href: "/dealers" },
-    { label: "Events", href: "/events" },
-    { label: "Contact", href: "/contact" },
+    { label: "Home", href: "/#home", exact: true },
+    { label: "About", href: "/about", match: ["/about", "/overview", "/quality-policy"] },
+    { label: "Products", href: "/products", match: ["/products"] },
+    { label: "Dealers", href: "/dealers", match: ["/dealers"] },
+    { label: "Events", href: "/events", match: ["/events"] },
+    { label: "Contact", href: "/contact", match: ["/contact"] },
 ];
 
+function isActive(pathname, item) {
+    if (item.exact) return pathname === "/";
+    return item.match.some((p) => pathname === p || pathname.startsWith(p + "/"));
+}
+
 export default function Footer() {
+    const pathname = usePathname();
+
     return (
         <footer id="footer" className="footer">
             <div className="footer-content">
@@ -17,7 +27,7 @@ export default function Footer() {
                     <div className="footer-columns">
                         {/* COLUMN 1 — BRAND */}
                         <div className="footer-brand">
-                            <p className="footer-tagline">SENSE. SWITCH. CONTROL. PROTECT.</p>
+                            <p className="footer-tagline">PRECISION. SAFETY. AUTOMATION. RELIABILITY.</p>
 
                             <p className="footer-logo">
                                 <span className="footer-logo-teknic">Teknic</span>
@@ -38,11 +48,20 @@ export default function Footer() {
 
                             <nav aria-label="Footer">
                                 <ul className="footer-nav-list">
-                                    {QUICK_LINKS.map((item) => (
-                                        <li key={item.href}>
-                                            <Link href={item.href}>{item.label}</Link>
-                                        </li>
-                                    ))}
+                                    {QUICK_LINKS.map((item) => {
+                                        const active = isActive(pathname, item);
+                                        return (
+                                            <li key={item.href}>
+                                                <Link
+                                                    href={item.href}
+                                                    className={active ? "is-active" : undefined}
+                                                    aria-current={active ? "page" : undefined}
+                                                >
+                                                    {item.label}
+                                                </Link>
+                                            </li>
+                                        );
+                                    })}
                                 </ul>
                             </nav>
                         </div>

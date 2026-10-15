@@ -9,11 +9,20 @@ export default function HeroVideo() {
         const video = videoRef.current;
         if (!video) return;
 
+        video.setAttribute("muted", "");
+        video.defaultMuted = true;
         video.muted = true;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-            playPromise.catch(() => { });
-        }
+
+        const tryPlay = () => {
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => { });
+            }
+        };
+
+        tryPlay();
+        video.addEventListener("canplay", tryPlay);
+        return () => video.removeEventListener("canplay", tryPlay);
     }, []);
 
     return (
