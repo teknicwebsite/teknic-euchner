@@ -14,25 +14,15 @@ export default function AboutIntro() {
                         <div className="about-s2-text">
                             <p>
                                 Teknic Euchner Electronics Pvt. Ltd. is a joint venture between
-                                Euchner Germany and Teknic India, combining Euchner&apos;s
-                                engineering know-how with Teknic&apos;s manufacturing expertise
-                                in India.
+                                EUCHNER Germany and TEKNIC India, established in Bangalore in
+                                1989 with technology transfer from EUCHNER.
                             </p>
                             <p>
-                                The joint venture was approved by the Government of India in
-                                1989 and established in Bangalore with technology transfer from
-                                Euchner Germany.
-                            </p>
-                            <p>
-                                Since then, Teknic Euchner has focused on developing and
-                                manufacturing industrial control gear and switching solutions
-                                for the requirements of Indian industry, with particular
-                                expertise in machine tools and industrial equipment.
-                            </p>
-                            <p>
-                                Our products support applications involving sensing, switching,
-                                positioning, control and machine safety, with a focus on
-                                quality, reliability and customer requirements.
+                                From our Bangalore and Navi Mumbai facilities, we manufacture
+                                limit switches, proximity and photoelectric sensors, connectors
+                                and safety switch components for machine tools and industrial
+                                equipment, built to EN and IEC standards for reliability and
+                                precision.
                             </p>
                         </div>
                     </div>

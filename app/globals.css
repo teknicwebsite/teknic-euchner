@@ -11960,3 +11960,162 @@ textarea.contact-s4-control {
 .footer-logo {
   gap: 6px;
 }
+
+/* ============================================================
+   ABOUT CHANGE 1 — SECTION 2: INTRO
+   Figma: the text column is vertically centred next to the photo.
+   Desktop only (below 1100px the section stacks, unchanged).
+   ============================================================ */
+
+@media (min-width: 1101px) {
+  .about-s2-inner {
+    align-items: center;
+  }
+}
+
+@media (min-width: 1101px) {
+  .about-s2-media {
+    height: 358px;
+  }
+}
+
+/* ============================================================
+   ABOUT CHANGE 2 — SECTION 3: HERITAGE (static, Figma layout)
+   No animation. Heading 40.33px. Cards: padding 30, white 10%,
+   6x6 / 2px white corners, min height 351 (row = 477).
+   Curves: Vector 6 (300 x 100, top-right), Vector 7 (300 x 80,
+   bottom-left, rotated). Hidden below 1100px by the existing rule.
+   ============================================================ */
+
+.about-s3-section::before,
+.about-s3-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 300px;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  border-bottom-left-radius: 100px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.about-s3-section::before {
+  top: -1px;
+  right: -1px;
+  height: 100px;
+}
+
+.about-s3-section::after {
+  bottom: -1px;
+  left: -1px;
+  height: 80px;
+  transform: rotate(180deg);
+}
+
+.about-s3-heading.about-chg-3-heading {
+  max-width: 532px;
+  margin: -0.284em 0 -0.292em;
+  font-size: 40.33px;
+  line-height: 1.276;
+}
+
+.about-s3-cols.about-chg-3-cols {
+  align-items: stretch;
+}
+
+.about-chg-3-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.about-chg-3-card {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 351px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.about-chg-3-p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+.about-chg-3-p strong {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.about-chg-3-corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  border: 0 solid #ffffff;
+}
+
+.about-chg-3-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.about-chg-3-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.about-chg-3-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.about-chg-3-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+@media (max-width: 1100px) {
+  .about-s3-heading.about-chg-3-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-chg-3-card {
+    min-height: 0;
+  }
+}
+
+/* ABOUT CHANGE 2 — SECTION 3: card text line spacing (Figma 21px) */
+.about-chg-3-p {
+  line-height: 21px;
+}
