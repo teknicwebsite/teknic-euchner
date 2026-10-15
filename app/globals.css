@@ -11000,3 +11000,906 @@ textarea.contact-s4-control {
   outline: 2px solid #ffffff;
   outline-offset: -4px;
 }
+
+/* ============================================================
+   QUALITY POLICY PAGE — SECTION 1: HERO
+   Figma (1440): same design as the Products hero (reuses the
+   .about-s1-*, .contact-s1-*, .dealers-s1-* and .products-s1-*
+   classes). Left block 572 at top 217, right block 439 at top 275
+   (58px lower, from .products-s1-side).
+   Only difference: the two paragraphs are 12px apart (Dealers: 24px).
+   Static section.
+   ============================================================ */
+
+.dealers-s1-text.qpolicy-s1-text {
+  gap: 12px;
+}
+
+/* ============================================================
+   QUALITY POLICY PAGE — SECTION 2: MEETING REQUIREMENTS. BUILDING TRUST.
+   Figma (1440): white, padding 60 / 80, row 1280 x 361, gap 68,
+   content centred vertically. Left column 617 (gap 40): head (gap 40:
+   tag 36 + H2 79 = 155) + body (gap 24: red line 0 + 2 paragraphs of
+   32, gap 16 = 104). Photo 600 x 361 on the right.
+   Figma text + gap + photo = 1285, so both columns shrink a little
+   to fit 1280 (about 2.5px each).
+   The tag reuses .about-s4-tag classes, the heading reuses
+   .about-s2-heading, the paragraphs reuse .about-s2-text, the line
+   reuses .red-line. Static section.
+   ============================================================ */
+
+.qpolicy-s2-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.qpolicy-s2-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 68px;
+}
+
+
+/* ---------- Left column ---------- */
+
+.qpolicy-s2-left {
+  flex: 0 1 617px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.qpolicy-s2-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.qpolicy-s2-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.qpolicy-s2-body .red-line {
+  margin-bottom: -1px;
+}
+
+
+/* ---------- Photo ---------- */
+
+.qpolicy-s2-media {
+  flex: 0 1 600px;
+  min-width: 0;
+  height: 361px;
+  overflow: hidden;
+  background: #d9dde1;
+}
+
+.qpolicy-s2-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .qpolicy-s2-section {
+    padding: 48px 24px;
+  }
+
+  .qpolicy-s2-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .qpolicy-s2-left {
+    flex: 0 0 auto;
+  }
+
+  .qpolicy-s2-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 361;
+  }
+}
+
+/* ============================================================
+   QUALITY POLICY PAGE — SECTION 3: QUALITY OBJECTIVES
+   Figma (1440): 1440 x 600 photo band, black 40% overlay.
+   Stack 865 wide, gap 60, centred (86px above and below).
+   Head (gap 40): tag + H2 40.33px (2 lines, 79 tall).
+   Cards: 2 x 413 x 214, gap 39, padding 30, black 40% fill,
+   background blur 40 (= 20px CSS), red 12 x 12 corners, 2px.
+   Icon 40 x 40 at the top, text block (gap 24: H4 25.4px + body
+   16px, 353 wide) at the bottom (space-between). Centred text.
+   The tag reuses .about-s1-tag classes. Static section.
+   ============================================================ */
+
+.qpolicy-s3-section {
+  --qpolicy-s3-body: #cad1d9;
+  /* provisional: confirm against Figma */
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  height: 600px;
+  padding: 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1d;
+  color: #ffffff;
+}
+
+.qpolicy-s3-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* black 40% overlay (Figma Rectangle 14 fill) */
+.qpolicy-s3-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.qpolicy-s3-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 865px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+
+/* ---------- Head ---------- */
+
+.qpolicy-s3-head {
+  width: 100%;
+  max-width: 498px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.qpolicy-s3-heading {
+  width: 100%;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.qpolicy-s3-heading span {
+  display: block;
+}
+
+
+/* ---------- Cards ---------- */
+
+.qpolicy-s3-cards {
+  list-style: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 39px;
+}
+
+.qpolicy-s3-card {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 214px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+/* red corner marks: 12 x 12, 2px */
+.qpolicy-s3-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border: 0 solid #e60000;
+}
+
+.qpolicy-s3-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.qpolicy-s3-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.qpolicy-s3-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.qpolicy-s3-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.qpolicy-s3-icon {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+
+/* Text block: 353 wide, gap 24 (H4 18 + 24 + body 32 = 74) */
+.qpolicy-s3-card-text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.qpolicy-s3-card-title {
+  width: 100%;
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25.4px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.qpolicy-s3-card-desc {
+  width: 100%;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--qpolicy-s3-body);
+}
+
+
+/* ---------- Small screens (full responsive pass comes later) ---------- */
+
+@media (max-width: 1100px) {
+  .qpolicy-s3-section {
+    height: auto;
+    padding: 64px 24px;
+  }
+
+  .qpolicy-s3-inner {
+    gap: 40px;
+  }
+
+  .qpolicy-s3-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .qpolicy-s3-cards {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+}
+
+/* ============================================================
+   QUALITY POLICY PAGE — SECTION 4: QUALITY STARTS WITH EVERYONE
+   Figma (1440): white, padding 60 / 80, row 1280 x 440, gap 80,
+   items left-aligned and centred vertically.
+   Photo group 571 x 440: large photo 360 x 440 at 0,0; two small
+   photos 180 x 208 at left 391, top 0 and top 232.
+   Text column 498 (gap 60): head (gap 40: tag 36 + H2 79 = 155) +
+   body (gap 24: red line 0 + 2 paragraphs of 32 and 53, gap 16 = 101).
+   Total 340, so 50px above and below it next to the photos.
+   The tag reuses .about-s4-tag classes, the heading reuses
+   .about-s2-heading, the paragraphs reuse .about-s2-text, the line
+   reuses .red-line. Photo sizes are percentages of the group so it can
+   shrink on smaller screens. Static section.
+   ============================================================ */
+
+.qpolicy-s4-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.qpolicy-s4-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+
+/* ---------- Photo group ---------- */
+
+.qpolicy-s4-photos {
+  position: relative;
+  flex: 0 1 571px;
+  min-width: 0;
+  aspect-ratio: 571 / 440;
+}
+
+.qpolicy-s4-photo {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  background: #d9dde1;
+}
+
+/* 360 x 440 */
+.qpolicy-s4-photo--large {
+  top: 0;
+  left: 0;
+  width: 63.05%;
+  height: 100%;
+}
+
+/* 180 x 208 at left 391 (68.48%) */
+.qpolicy-s4-photo--top,
+.qpolicy-s4-photo--bottom {
+  left: 68.48%;
+  width: 31.52%;
+  height: 47.27%;
+}
+
+.qpolicy-s4-photo--top {
+  top: 0;
+}
+
+/* top 232 of 440 */
+.qpolicy-s4-photo--bottom {
+  top: 52.73%;
+}
+
+
+/* ---------- Text column ---------- */
+
+.qpolicy-s4-content {
+  flex: 0 1 498px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.qpolicy-s4-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.qpolicy-s4-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.qpolicy-s4-body .red-line {
+  margin-bottom: -1px;
+}
+
+
+/* ---------- Small screens (full responsive pass comes later) ---------- */
+
+@media (max-width: 1100px) {
+  .qpolicy-s4-section {
+    padding: 48px 24px;
+  }
+
+  .qpolicy-s4-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .qpolicy-s4-photos {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 571px;
+  }
+
+  .qpolicy-s4-content {
+    flex: 0 0 auto;
+  }
+}
+
+/* ============================================================
+   QUALITY POLICY PAGE — SECTION 5: QUALITY AT EVERY STAGE
+   Figma (1440): bg #4E4C51, padding 60 / 80, content 1280, gap 60
+   (header 104 + 60 + stages 264 = 428). Header (gap 40): tag + H2
+   40.33px centred. Stages (gap 60): 1px line #CAD1D9 (1280) with a
+   red #E60000 3px segment as wide as one card (236.8), then 5 cards
+   in a row, gap 24, each 236.8 x 203: padding 14, gap 40, white 10%
+   fill, blur 40 (= 20px CSS). Number Mono 16px, title Plex Sans
+   500 18px, description Plex Sans 400 16px #CAD1D9.
+   Animation: one card is active at a time, every 3s (JSX timer).
+   Active card = opacity 100% + white 8 x 8 corner marks; inactive
+   cards = opacity 75% (Figma card 02). The red segment slides to the
+   active card. Transform and opacity only. The tag reuses the
+   .about-s1-tag classes. Tune the timings with the variables below.
+   ============================================================ */
+
+.qpolicy-s5-section {
+  --qpolicy-s5-slide: 1.5s;
+  ;
+  /* red segment slide */
+  --qpolicy-s5-in: 0.5s;
+  /* corner marks appear */
+  --qpolicy-s5-out: 1.1s;
+  /* corner marks fade away (slow) */
+  --qpolicy-s5-text: 0.6s;
+  /* card opacity change (text brightness) */
+  --qpolicy-s5-fade: 0.25s;
+  /* segment fade when it wraps 05 -> 01 (keep in sync with FADE_MS in the JSX) */
+  --qpolicy-s5-inactive: 0.75;
+  /* Figma card opacity 75% */
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #4e4c51;
+  color: #ffffff;
+}
+
+.qpolicy-s5-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head ---------- */
+
+.qpolicy-s5-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.qpolicy-s5-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+
+/* ---------- Line + cards ---------- */
+
+.qpolicy-s5-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.qpolicy-s5-line {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: #cad1d9;
+}
+
+/* Red segment: one card wide. One step = its own width + the 24px gap. */
+.qpolicy-s5-marker {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: calc((100% - 96px) / 5);
+  height: 3px;
+  background: #e60000;
+  transform: translate3d(calc(var(--qpolicy-s5-i, 0) * (100% + 24px)), 0, 0);
+  transition:
+    transform var(--qpolicy-s5-slide) ease-in-out,
+    opacity var(--qpolicy-s5-fade) ease;
+  will-change: transform, opacity;
+}
+
+.qpolicy-s5-marker.is-hidden {
+  opacity: 0;
+}
+
+/* wrap 05 -> 01: reposition without sliding */
+.qpolicy-s5-marker.is-reset {
+  transition: opacity var(--qpolicy-s5-fade) ease;
+}
+
+.qpolicy-s5-cards {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.qpolicy-s5-card {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 203px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  opacity: var(--qpolicy-s5-inactive);
+  transition: opacity var(--qpolicy-s5-text) ease;
+}
+
+.qpolicy-s5-card.is-active {
+  opacity: 1;
+}
+
+
+/* ---------- Corner marks: white, 8 x 8, 1px ---------- */
+
+.qpolicy-s5-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border: 0 solid #ffffff;
+  opacity: 0;
+  /* going inactive: slow fade away */
+  transition: opacity var(--qpolicy-s5-out) ease;
+}
+
+.qpolicy-s5-card.is-active .qpolicy-s5-corner {
+  opacity: 1;
+  /* going active: quicker fade in */
+  transition: opacity var(--qpolicy-s5-in) ease;
+}
+
+.qpolicy-s5-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.qpolicy-s5-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.qpolicy-s5-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.qpolicy-s5-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+
+/* ---------- Card text ---------- */
+
+.qpolicy-s5-number {
+  display: block;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.qpolicy-s5-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qpolicy-s5-card-title {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.qpolicy-s5-card-desc {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+
+/* ---------- Reduced motion: no movement, no fades ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .qpolicy-s5-marker,
+  .qpolicy-s5-marker.is-reset,
+  .qpolicy-s5-card,
+  .qpolicy-s5-corner,
+  .qpolicy-s5-card.is-active .qpolicy-s5-corner {
+    transition: none;
+  }
+}
+
+
+/* ---------- Small screens (full responsive pass comes later) ---------- */
+
+@media (max-width: 1100px) {
+  .qpolicy-s5-section {
+    padding: 48px 24px;
+  }
+
+  .qpolicy-s5-inner {
+    gap: 40px;
+  }
+
+  .qpolicy-s5-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .qpolicy-s5-stages {
+    gap: 0;
+  }
+
+  /* the red segment only makes sense in a row of 5 */
+  .qpolicy-s5-line {
+    display: none;
+  }
+
+  .qpolicy-s5-cards {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .qpolicy-s5-card {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 203px;
+  }
+}
+
+/* Figma wraps "Continuous Improvement" onto two lines */
+.qpolicy-s5-card:nth-child(4) .qpolicy-s5-card-title {
+  max-width: 150px;
+}
+
+/* ============================================================
+   QUALITY POLICY PAGE — SECTION 6: QUALITY YOU CAN DEPEND ON
+   Figma (1440): white, padding 60 / 80, content 1280, gap 60.
+   Head row (space-between, 104 tall): left 528 (gap 40: tag 36 +
+   H2 28), right 576 (gap 24: red line 0 + two paragraphs of 32,
+   gap 14 = 78). Photo 1280 x 500, radius 8, no overlay.
+   The tag reuses .about-s4-tag classes, the line reuses .red-line.
+   Same layout as Overview Section 4, without the slide-up animation.
+   Static section.
+   ============================================================ */
+
+.qpolicy-s6-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 60px 80px;
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.qpolicy-s6-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+/* ---------- Head row ---------- */
+
+.qpolicy-s6-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.qpolicy-s6-title-col {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.qpolicy-s6-heading {
+  margin: -0.284em 0 -0.292em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40.33px;
+  font-weight: 700;
+  line-height: 1.276;
+  letter-spacing: 0;
+  color: #0f0f0f;
+  white-space: nowrap;
+}
+
+.qpolicy-s6-side {
+  flex: 0 1 576px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Figma line is 0px tall (1px border), so pull the 1px back */
+.qpolicy-s6-side .red-line {
+  margin-bottom: -1px;
+}
+
+.qpolicy-s6-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qpolicy-s6-text p {
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+
+/* ---------- Photo ---------- */
+
+.qpolicy-s6-media {
+  width: 100%;
+  aspect-ratio: 1280 / 500;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d9dde1;
+}
+
+.qpolicy-s6-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Small screens (full responsive pass comes later) ---------- */
+
+@media (max-width: 1100px) {
+  .qpolicy-s6-section {
+    padding: 48px 24px;
+  }
+
+  .qpolicy-s6-inner {
+    gap: 40px;
+  }
+
+  .qpolicy-s6-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .qpolicy-s6-title-col,
+  .qpolicy-s6-side {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .qpolicy-s6-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .qpolicy-s6-heading {
+    white-space: normal;
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+}
+
+/* ============================================================
+   QUALITY POLICY PAGE — SECTION 7: LOOKING FOR RELIABLE INDUSTRIAL PRODUCTS? (CTA)
+   Figma (1440): bg #F1F3F5, padding 60 / 80, hugs the content
+   (60 + heading 79 + 40 + block 56 + 40 + button 60 + 60 = 395).
+   Same layout as About Section 10, so it reuses the .about-s10-*
+   classes (curves, heading, red line, paragraph, button).
+   Only these differ: the grey background and the 434px paragraph.
+   Static section.
+   ============================================================ */
+
+.qpolicy-s7-section {
+  background: #f1f3f5;
+}
+
+.about-s10-desc.qpolicy-s7-desc {
+  max-width: 434px;
+}
+
+/* Keyboard focus (not in Figma): drawn inside, because clip-path
+   would cut an outside outline */
+.qpolicy-s7-section .explore-products-button-2:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}

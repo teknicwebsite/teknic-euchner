@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 // "key" must match the `page` value used by that page's Navbar.
 const ABOUT_MENU = [
     { key: "overview", label: "Overview", href: "/overview" },
+    { key: "quality-policy", label: "Quality Policy", href: "/quality-policy" },
 ];
 
 export default function Navbar({ page = "home" }) {
@@ -13,7 +14,7 @@ export default function Navbar({ page = "home" }) {
     const [open, setOpen] = useState(false);
     const [aboutOpen, setAboutOpen] = useState(false);
     const aboutRef = useRef(null);
-    const aboutActive = page === "about" || page === "overview";
+    const aboutActive = page === "about" || page === "overview" || page === "quality-policy";
     const [navSearch, setNavSearch] = useState("");
     const router = useRouter();
 
