@@ -14,7 +14,7 @@ export default function HeroSection() {
 
             <div className="hero-content">
                 <h1>
-                    Precision That Keeps<br />
+                    Precision That Keeps{" "}<br />
                     Industry Moving.
                 </h1>
 

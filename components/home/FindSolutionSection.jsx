@@ -6,7 +6,7 @@ export default function FindSolutionSection() {
         <section id="find-solution" className="find-solution">
             <div className="find-solution-content">
                 <h2 className="find-solution-heading">
-                    Let&rsquo;s Find the Right Solution<br />
+                    Let&rsquo;s Find the Right Solution{" "}<br />
                     for Your Application.
                 </h2>
 

@@ -9,7 +9,7 @@ const DEALERS_HREF = "/dealers";
 
 export default function AboutCta() {
     return (
-        <section className="about-s10-section" aria-labelledby="about-s10-title">
+        <section className="about-s10-section about-chg-10-section" aria-labelledby="about-s10-title">
             <div className="about-s10-content">
                 <h2 id="about-s10-title" className="about-s10-heading">
                     <span>Looking for the Right</span>{" "}
@@ -19,10 +19,10 @@ export default function AboutCta() {
                 <div className="about-s10-lower">
                     <div className="about-s10-body">
                         <div className="red-line"></div>
-                        <p className="about-s10-desc">
-                            Tell us about your machine, equipment or application and our team
-                            can help you identify the right Teknic Euchner product for your
-                            requirements.
+                        <p className="about-s10-desc about-chg-10-desc">
+                            Tell us about your machine, equipment or application, and our team
+                            will help you identify the right Teknic Euchner product for your
+                            requirements
                         </p>
                     </div>
 

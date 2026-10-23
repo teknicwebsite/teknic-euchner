@@ -12119,3 +12119,3196 @@ textarea.contact-s4-control {
 .about-chg-3-p {
   line-height: 21px;
 }
+
+/* ============================================================
+   ABOUT CHANGE 3 — SECTION 4: APPLICATIONS (hover to open)
+   Figma (1440): tiles fill the 617 column (2 x 300.5, gap 16),
+   padding 24, gap 24, icon aligned to the top. Hover/focus: the tile
+   grows from 59 to 128 and shows its description (gap 16 under the
+   title). The sibling tile in the row stays small, rows below move
+   down, and the photo stretches to the column height.
+   All rules are About-only (about-chg-4-); no shared class is edited.
+   Below 1100px: static, descriptions always visible (no hover on touch).
+   ============================================================ */
+
+/* red line level with the top of the tag */
+@media (min-width: 1101px) {
+  .about-s4-side.about-chg-4-side .red-line {
+    margin-top: 0;
+  }
+
+  /* photo follows the height of the right column */
+  .about-s4-bottom.about-chg-4-bottom {
+    align-items: stretch;
+  }
+
+  .about-s4-media.about-chg-4-media {
+    height: auto;
+    min-height: 321px;
+  }
+
+  .about-s4-grid.about-chg-4-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.about-s4-media.about-chg-4-media {
+  position: relative;
+}
+
+.about-s4-media img.about-chg-4-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* tile */
+.about-s4-tile.about-chg-4-tile {
+  width: auto;
+  align-items: flex-start;
+  gap: 24px;
+  outline: 0;
+  transition: padding-bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* icon (10 tall) centred on the 11px cap height of the title */
+.about-chg-4-tile .about-s4-icon {
+  margin-top: 0.6px;
+}
+
+.about-chg-4-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Figma: title is #0F0F0F (the old tile text was #5C5C5C) */
+.about-s4-tile-text.about-chg-4-title {
+  color: #0f0f0f;
+}
+
+/* description: rows 0fr -> 1fr opens the tile smoothly */
+.about-chg-4-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.about-chg-4-reveal-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 16px gap from the title's cap line (the 0.327em is the text trim);
+   the bottom trim is handled by the tile's padding-bottom on hover */
+.about-chg-4-desc {
+  display: block;
+  padding-top: calc(16px - 0.327em);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #5c5c5c;
+}
+
+/* open: hover or keyboard focus */
+.about-chg-4-tile:hover .about-chg-4-reveal,
+.about-chg-4-tile:focus-visible .about-chg-4-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.about-s4-tile.about-chg-4-tile:hover,
+.about-s4-tile.about-chg-4-tile:focus-visible {
+  /* 24px minus the 0.275em text trim, so the open tile is exactly 128px */
+  padding-bottom: calc(24px - 0.275 * 16px);
+}
+
+/* below 1100px: static, everything visible */
+@media (max-width: 1100px) {
+  .about-chg-4-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: none;
+  }
+
+  .about-s4-tile.about-chg-4-tile {
+    padding-bottom: calc(24px - 0.275 * 16px);
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-chg-4-reveal,
+  .about-s4-tile.about-chg-4-tile {
+    transition: none;
+  }
+}
+
+/* ABOUT CHANGE 3 — SECTION 4: match Figma's line wrap.
+   Figma's description box is 217px and wraps "NG and NK limit switches
+   built to EN 50041 and EN 50047" onto 3 lines. This width gives the
+   same wrap for all six descriptions (desktop only). */
+@media (min-width: 1101px) {
+  .about-chg-4-desc {
+    max-width: 214.5px;
+  }
+}
+
+/* ABOUT CHANGE 3 — SECTION 4: open tile height = Figma 128px.
+   Description line spacing is 21px in Figma (as in About Section 3 cards). */
+.about-chg-4-desc {
+  line-height: 21px;
+  /* 16px gap from the title; 0.333em = text trim at 21px line height */
+  padding-top: calc(16px - 0.333em);
+}
+
+@media (min-width: 1101px) {
+  .about-s4-tile.about-chg-4-tile {
+    min-height: 59px;
+    transition:
+      padding-bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .about-s4-tile.about-chg-4-tile:hover,
+  .about-s4-tile.about-chg-4-tile:focus-visible {
+    /* 24px minus the text trim; min-height locks the open tile at Figma's 128px */
+    padding-bottom: calc(24px - 0.281 * 16px);
+    min-height: 128px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-s4-tile.about-chg-4-tile {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   ABOUT CHANGE 4 — SECTION 5: MANUFACTURING (content + sizes)
+   Figma: heading 40.33px / 1.276 (2 lines, trimmed 80px),
+   glass card padding 48 (card about 502 tall, centred in the 700 section).
+   Animations are NOT touched (about-s5-media / about-s5-card keyframes).
+   About-only classes (about-chg-5-).
+   ============================================================ */
+
+.about-s5-heading.about-chg-5-heading {
+  margin: -0.284em 0 -0.292em;
+  font-size: 40.33px;
+  line-height: 1.276;
+}
+
+@media (min-width: 1101px) {
+  .about-s5-card.about-chg-5-card {
+    padding: 48px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .about-s5-heading.about-chg-5-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+}
+
+/* ABOUT CHANGE 4 — SECTION 5: paragraph line spacing = Figma (about 22px).
+   The margins keep the text trim exact at 22px:
+   0.327em / 0.275em plus the 0.6px half-leading of the taller line. */
+.about-s5-card.about-chg-5-card .about-s5-text p {
+  line-height: 21px;
+  margin: calc(-0.327em - 0.1px) 0 calc(-0.275em - 0.1px);
+}
+
+/* ============================================================
+   ABOUT CHANGE 5 — SECTION 6: QUALITY (text + line spacing)
+   Figma body text line height is 21px (same as About Sections 3 to 5).
+   The margins keep the text trim exact at 21px:
+   0.327em / 0.275em plus the 0.1px half-leading of the taller line.
+   About-only classes (about-chg-6-); no existing rule is edited.
+   The 392px width of card 2 (rule above) is kept: it gives Figma's wrap.
+   ============================================================ */
+
+.about-s6-intro.about-chg-6-intro p,
+.about-s6-card-desc.about-chg-6-desc {
+  line-height: 21px;
+  margin: calc(-0.327em - 0.1px) 0 calc(-0.275em - 0.1px);
+}
+
+/* ============================================================
+   ABOUT CHANGE 6 — SECTION 7: APPROACH (heading + bullets)
+   Figma: heading 40.33px on 2 lines, no red line, 3 bullets
+   (swapping-squares icon, white label, grey text), left block
+   centred next to the photo.
+   The icon reuses the keyframes about-s4-grey / about-s4-red
+   (white square starts in front, red behind, swap every 3s).
+   Gaps (heading to bullets 68, bullet to bullet 44) are measured
+   from screenshots: replace with the Figma Properties if they differ.
+   About-only classes (about-chg-7-); no existing rule is edited.
+   ============================================================ */
+
+.about-s7-heading.about-chg-7-heading {
+  margin: -0.284em 0 -0.292em;
+  font-size: 40.33px;
+  line-height: 1.276;
+}
+
+.about-chg-7-heading span {
+  display: block;
+}
+
+.about-chg-7-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.about-chg-7-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-left: 10px;
+}
+
+/* icon (10 tall) centred on the first line of text.
+   --about-s4-cycle is what .about-s4-sq reads for its duration
+   (6s = a swap every 3s, same as Section 4). */
+.about-chg-7-icon {
+  --about-s4-cycle: 6s;
+  margin-top: 0.3px;
+}
+
+.about-chg-7-sq--white {
+  background: #ffffff;
+  animation-name: about-s4-grey;
+}
+
+.about-chg-7-sq--red {
+  background: #e60000;
+  animation-name: about-s4-red;
+}
+
+.about-chg-7-text {
+  min-width: 0;
+  margin: calc(-0.327em - 0.1px) 0 calc(-0.275em - 0.1px);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0;
+  color: #cad1d9;
+}
+
+.about-chg-7-text strong {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+@media (min-width: 1101px) {
+
+  /* left block centred next to the photo */
+  .about-s7-inner.about-chg-7-inner {
+    align-items: center;
+  }
+
+  .about-s7-left.about-chg-7-left {
+    gap: 68px;
+  }
+
+  /* Figma wraps "function required." onto the second line */
+  .about-chg-7-item:nth-child(1) .about-chg-7-text {
+    max-width: 490px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .about-s7-heading.about-chg-7-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-chg-7-heading span {
+    display: inline;
+  }
+
+  .about-chg-7-list {
+    gap: 28px;
+  }
+}
+
+/* reduced motion: no swapping, white in front, red behind */
+@media (prefers-reduced-motion: reduce) {
+
+  .about-chg-7-sq--white,
+  .about-chg-7-sq--red {
+    animation: none;
+  }
+
+  .about-chg-7-sq--white {
+    z-index: 2;
+  }
+
+  .about-chg-7-sq--red {
+    transform: translate(3px, 2px);
+    z-index: 1;
+  }
+}
+
+/* ABOUT CHANGE 6 — SECTION 7: left block sits about 5px higher, as in Figma
+   (the extra 11px at the bottom shifts the centred block up by 5.5px) */
+@media (min-width: 1101px) {
+  .about-s7-left.about-chg-7-left {
+    padding-bottom: 11px;
+  }
+}
+
+/* ============================================================
+   ABOUT CHANGE 8 — SECTION 9: COMMITMENT (heading, text, height)
+   Figma: heading 40.33px / 1.276 (2 lines), 2 paragraphs with 21px
+   line spacing, photo and row 479 tall (section 599). The two 60px
+   gaps (head / text / buttons) come from space-between over 479:
+   (479 - 156 - 145 - 60) / 2 = 59.
+   About-only classes (about-chg-9-); no existing rule is edited.
+   ============================================================ */
+
+.about-s9-heading.about-chg-9-heading {
+  margin: -0.284em 0 -0.292em;
+  font-size: 40.33px;
+  line-height: 1.276;
+}
+
+.about-chg-9-text p {
+  line-height: 21px;
+  margin: calc(-0.327em - 0.1px) 0 calc(-0.275em - 0.1px);
+}
+
+@media (min-width: 1101px) {
+  .about-s9-media.about-chg-9-media {
+    height: 479px;
+  }
+
+  /* the column fills the 479px row: the free space becomes the gaps */
+  .about-s9-content.about-chg-9-content {
+    gap: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .about-s9-heading.about-chg-9-heading {
+    font-size: clamp(28px, 6vw, 40.33px);
+  }
+
+  .about-s9-media.about-chg-9-media {
+    aspect-ratio: 610 / 479;
+  }
+}
+
+/* ============================================================
+   ABOUT CHANGE 9 — SECTION 10: CTA (text + height)
+   Figma: the frame is about 400px tall with the content centred
+   (about 3px more space above and 2px more below than the 395px
+   the content needs). The section already centres its content
+   (flex, justify-content: center), so a min-height is enough.
+   Paragraph line spacing is 21px, as in the other About sections.
+   About-only classes (about-chg-10-): the .about-s10-* classes are
+   shared with the Overview, Dealers, Events and Quality Policy CTAs,
+   so no existing rule is edited.
+   ============================================================ */
+
+@media (min-width: 1101px) {
+  .about-s10-section.about-chg-10-section {
+    min-height: 400px;
+  }
+}
+
+.about-s10-desc.about-chg-10-desc {
+  line-height: 21px;
+  margin: calc(-0.327em - 0.1px) 0 calc(-0.275em - 0.1px);
+}
+
+/* ============================================================
+   RESPONSIVE LAYER 2 — TABLET AND PHONE (Figma)
+   ============================================================ */
+
+
+/* ============================================================
+   RESPONSIVE — TOKENS
+   Tablet values (Figma 768). The phone block is added later.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  :root {
+    --r-pad-x: 60px;
+    --r-pad-y: 60px;
+    --r-gap: 24px;
+    --r-btn-h: 60px;
+    --r-content: 648px;
+
+    --r-h1: 44.21px;
+    --r-h2: 36.04px;
+    --r-h3: 29.39px;
+    --r-h4: 23.98px;
+    --r-h5: 19.58px;
+    --r-small: 13.08px;
+
+    --r-nav-top: 40px;
+    --r-nav-h: 55px;
+    --r-nav-side: 60px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — NAVBAR: NEW ELEMENTS (hidden by default)
+   These three elements are new in Navbar.jsx, so hiding them here
+   cannot change the existing desktop bar.
+   ============================================================ */
+
+.nav-overlay-head,
+.nav-about-toggle {
+  display: none;
+}
+
+/* The bar search is rendered for tablet only. If your CSS already hides
+   it on desktop this rule does nothing. */
+@media (min-width: 1101px) {
+  .navbar>.nav-search--bar {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — NAVBAR BAR (tablet)
+   Figma: 648 x 55, padding 12 / 16, #151B20, one row:
+   logo | search | hamburger. Square corners, no GET IN TOUCH.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .navbar {
+    top: var(--r-nav-top);
+    left: var(--r-nav-side);
+    right: var(--r-nav-side);
+    width: auto;
+    height: var(--r-nav-h);
+    padding: 0 16px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    transform: none;
+    /* a transform or clip-path here would trap the fixed overlay */
+    clip-path: none;
+  }
+
+  .navbar .logo {
+    height: auto;
+    align-items: baseline;
+  }
+
+  .navbar .logo-teknic,
+  .navbar .logo-euchner {
+    font-size: 22px;
+  }
+
+  /* search in the bar: shrinks first on narrow screens */
+  .navbar>.nav-search--bar {
+    display: flex;
+    flex: 0 1 150px;
+    width: 150px;
+    min-width: 0;
+    height: 31px;
+    margin: 0 16px 0 auto;
+  }
+
+  /* the desktop search and the button live inside the menu: hide them */
+  .navbar .nav-links .nav-search,
+  .navbar .nav-links .contact-button {
+    display: none;
+  }
+
+  /* hamburger: icon only */
+  .navbar .nav-toggle {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    gap: 4px;
+  }
+
+  .navbar .nav-toggle:hover,
+  .navbar.is-open .nav-toggle {
+    background: transparent;
+  }
+
+  .navbar .nav-toggle-bar {
+    width: 18px;
+    height: 2px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — NAVBAR OVERLAY MENU (tablet)
+   Figma: full screen #4E4C51, padding 60, top row = logo + X with a
+   1px red line (23px tall), gap 60, then 6 rows of 75px with a 1px
+   #CAD1D9 25% divider, white mono 24px, 10px indent.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .navbar .nav-links {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    flex: none;
+    max-height: none;
+    /* 60 top + 23 head + 60 gap */
+    padding: calc(var(--r-nav-side) + 23px + 60px) var(--r-nav-side) 60px;
+    flex-direction: column;
+    align-items: stretch;
+    background: #4e4c51;
+    overflow-x: hidden;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    border-top: 0;
+    transition:
+      opacity 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .navbar.is-open .nav-links {
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+    border-top: 0;
+    transition:
+      opacity 0.25s ease,
+      visibility 0s;
+  }
+
+  /* head: logo left, X right, red line under it */
+  .navbar.is-open .nav-overlay-head {
+    display: flex;
+    position: fixed;
+    z-index: 11;
+    top: var(--r-nav-side);
+    left: var(--r-nav-side);
+    right: var(--r-nav-side);
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e60000;
+  }
+
+  .navbar .nav-overlay-head .logo {
+    line-height: 1;
+  }
+
+  .nav-overlay-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .nav-overlay-close svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-overlay-close:focus-visible,
+  .nav-about-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+  }
+
+  /* rows */
+  .navbar .nav-links>a:not(.contact-button),
+  .navbar .nav-links .nav-item>.about-link {
+    flex: none;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    height: 75px;
+    padding: 0 10px;
+    justify-content: flex-start;
+    border: 0;
+    border-bottom: 1px solid rgba(202, 209, 217, 0.25);
+    background: transparent;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .navbar .nav-links>a:not(.contact-button):hover,
+  .navbar .nav-links .nav-item>.about-link:hover {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  /* current page (provisional: red text) */
+  .navbar .nav-links>a.is-active:not(.contact-button),
+  .navbar .nav-links .nav-item>.about-link.is-active {
+    background: transparent;
+    color: #e60000;
+  }
+
+  .navbar .nav-links a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -4px;
+  }
+
+  /* ABOUT row: text link + chevron button */
+  .navbar .nav-links .nav-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+  }
+
+  /* the old arrow is replaced by the chevron button */
+  .navbar .nav-links .about-link .nav-arrow {
+    display: none;
+  }
+
+  .navbar .nav-about-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 48px;
+    height: 75px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(202, 209, 217, 0.25);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .navbar .nav-about-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.25s ease;
+  }
+
+  .navbar .nav-item.is-open .nav-about-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  /* accordion: closed = hidden, open = two options */
+  .navbar .nav-links .nav-dropdown {
+    grid-column: 1 / -1;
+    display: none;
+    position: static;
+    width: auto;
+    padding: 0;
+    background: none;
+  }
+
+  .navbar .nav-item.is-open .nav-dropdown {
+    display: block;
+  }
+
+  /* Figma has only OVERVIEW and QUALITY POLICY */
+  .navbar .nav-dropdown .nav-about-us {
+    display: none;
+  }
+
+  .navbar .nav-links .nav-dropdown a {
+    box-sizing: border-box;
+    width: auto;
+    height: 60px;
+    padding: 0 10px 0 30px;
+    justify-content: flex-start;
+    border: 0;
+    background: transparent;
+    color: #cad1d9;
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .navbar .nav-links .nav-dropdown a:hover {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .navbar .nav-links .nav-dropdown a.is-active {
+    background: transparent;
+    color: #e60000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navbar .nav-links,
+  .navbar.is-open .nav-links,
+  .navbar .nav-about-toggle svg {
+    transition: none;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — FOOTER (tablet, 601 to 1100px)
+   Figma 768: padding 60. Row 1: brand left, FOLLOW US right.
+   Row 2: QUICK LINKS | vertical divider | CONTACT.
+   Bottom: copyright left, legal right, credit centred below.
+   Uses the existing DOM order, so Footer.jsx is unchanged.
+   ============================================================ */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .footer {
+    padding: 60px var(--r-pad-x) 0;
+  }
+
+  .footer-main {
+    padding-bottom: 60px;
+  }
+
+  .about-s2-text {
+    max-width: none;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand brand social"
+      "links divider contact";
+    column-gap: 0;
+    row-gap: 60px;
+    align-items: start;
+  }
+
+  .footer-brand {
+    grid-area: brand;
+    flex: none;
+    width: 349px;
+    max-width: 100%;
+  }
+
+  .footer-social {
+    grid-area: social;
+    justify-self: end;
+    flex: none;
+  }
+
+  .footer-links {
+    grid-area: links;
+    flex: none;
+  }
+
+  .footer-contact {
+    grid-area: contact;
+    flex: none;
+  }
+
+  /* three dividers in the DOM: only the one between QUICK LINKS and CONTACT stays */
+  .footer-columns>.footer-divider {
+    display: none;
+  }
+
+  .footer-columns>.footer-divider:nth-of-type(2) {
+    display: block;
+    grid-area: divider;
+    justify-self: center;
+  }
+
+  /* FOLLOW US accent line is grey in Figma (provisional: the footer gradient) */
+  .footer-social .footer-accent {
+    background: linear-gradient(90deg, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  }
+
+  /* type scale */
+  .footer-logo {
+    font-size: var(--r-h3);
+  }
+
+  .footer-col-heading {
+    font-size: var(--r-h5);
+  }
+
+  /* spacing measured from the 768 export */
+  .footer-nav-list {
+    gap: 16px;
+  }
+
+  .footer-contact-list {
+    gap: 16px;
+  }
+
+  /* 14px text on a 21px line (Figma), trim kept exact */
+  .footer-address {
+    line-height: 21px;
+    margin: calc(-0.327em - 1.4px) 0 calc(-0.275em - 1.4px);
+  }
+
+  /* bottom bar */
+  .footer-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "copy legal"
+      "credit credit";
+    align-items: center;
+    gap: 30px 24px;
+    padding: 11px 0;
+  }
+
+  .footer-copyright {
+    grid-area: copy;
+  }
+
+  .footer-legal {
+    grid-area: legal;
+  }
+
+  .footer-credit {
+    grid-area: credit;
+    justify-self: center;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — NAVBAR SEARCH ALIGNMENT FIX (tablet)
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .navbar>.nav-search--bar {
+    align-self: center;
+    box-sizing: border-box;
+    height: 31px;
+    padding: 0 4px 4px;
+    margin: 0 16px 0 auto;
+  }
+
+  .navbar>.nav-search--bar input {
+    height: 24px;
+    line-height: 24px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — FOUNDATION FIXES (tablet)
+   ============================================================ */
+
+/* Softer focus ring on the X (still visible for keyboard users) */
+@media (max-width: 1100px) {
+  .nav-overlay-close:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 6px;
+  }
+}
+
+/* Footer bottom bar: no wrapping at 701px and up */
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .footer-copyright,
+  .footer-legal {
+    white-space: nowrap;
+  }
+}
+
+/* Footer bottom bar: 601 to 700px, three centred rows (it is too narrow for one row) */
+@media (min-width: 601px) and (max-width: 700px) {
+  .footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "legal"
+      "credit";
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .footer-copyright,
+  .footer-legal {
+    white-space: normal;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — HIDE "About Us" ROW (desktop hover menu)
+   Phone and tablet: ABOUT text opens /about, the chevron expands
+   the two options, so this row is never needed.
+   ============================================================ */
+
+.nav-about-us {
+  display: none;
+}
+
+/* ============================================================
+   RESPONSIVE — HOME S1: HERO (tablet)
+   Figma 768: frame 1024 tall, padding 60, content pinned to the
+   bottom. H1 (H1 step), paragraph 20.16px (Figma Properties show
+   20.16, not the 19.58 of the H5 step), buttons side by side
+   (gap 20), red line, description 16px.
+   The desktop hero uses absolute positions, so here the hero
+   becomes a flex column and the two blocks flow normally.
+   The video stays, scaled to fill the taller hero.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .hero {
+    height: auto;
+    min-height: 1024px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 var(--r-pad-x) var(--r-pad-y);
+  }
+
+  /* video fills the hero (desktop box is a fixed 1550 x 872) */
+  .hero-video {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform: none;
+    object-fit: cover;
+  }
+
+  .hero-content,
+  .hero-description {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    z-index: 5;
+  }
+
+  .hero-content {
+    margin-bottom: 40px;
+  }
+
+  .hero-content h1 {
+    width: auto;
+    margin: 0 0 20px;
+    font-size: var(--r-h1);
+    line-height: 1.22;
+  }
+
+  .hero-content>p {
+    width: 100%;
+    margin: 0 0 36px;
+    font-size: 20.16px;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .hero-description .red-line {
+    margin-bottom: 24px;
+  }
+
+  .hero-description p {
+    width: 100%;
+    font-size: 16px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — HOME S2: ABOUT (tablet)
+   Figma 768: padding 60, order = heading, line + text, button,
+   60px between the three. The button lives in .about2__left with
+   the heading, so display: contents lets all three be ordered
+   as one column without touching the JSX.
+   Arc: top-right 170 x 70 (Figma Vector 6). The bottom-left arc is
+   hidden: it is not visible in the tablet export.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .about2 {
+    height: auto;
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about2__inner {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 60px;
+  }
+
+  .about2__left {
+    display: contents;
+  }
+
+  .about2__heading {
+    order: 1;
+    font-size: var(--r-h2);
+  }
+
+  .about2__right {
+    order: 2;
+    width: 100%;
+    gap: 24px;
+  }
+
+  .about2__btn {
+    order: 3;
+    align-self: flex-start;
+  }
+
+  .about2__arc--tr {
+    transform: scale(0.5667, 0.7);
+    transform-origin: top right;
+  }
+
+  .about2__arc--bl {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — HOME S3: DECADES (tablet)
+   Figma 768: padding 60, gap 60 between intro and cards, 2 x 2
+   cards of 312 x 252 with a 24px gap.
+   SectionIntro is a shared component, so every rule is scoped
+   under .decades.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .decades {
+    height: auto;
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .decades .decades-inner {
+    height: auto;
+    gap: 60px;
+  }
+
+  .decades .ui-intro__heading {
+    font-size: var(--r-h2);
+  }
+
+  .decades .ui-intro__rule {
+    margin-bottom: 24px;
+  }
+
+  .decades .decades-cards {
+    flex-wrap: wrap;
+    gap: var(--r-gap);
+  }
+
+  .decades .decades-card {
+    flex: 1 1 calc(50% - 12px);
+    height: 252px;
+  }
+
+  .decades .decades-value {
+    font-size: var(--r-h5);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — HOME S4: CONTROL GEAR (tablet)
+   Figma 768: padding 60, heading H2 on 2 lines (the <br> is hidden so it
+   wraps like Figma), gap 40 heading to caption, caption gap 24, list rows
+   68px (unchanged), image area FIXED 648 x 300, text gap 30 / 16 / 24,
+   two buttons side by side (gap 24, unchanged).
+   Slide animation untouched (transform only, same variables).
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .control-gear {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .control-gear-inner {
+    gap: var(--r-pad-y);
+    /* caption to list: 60 */
+  }
+
+  .control-gear-row {
+    gap: 40px;
+    /* heading to red line (measured 39) */
+  }
+
+  .control-gear-heading {
+    font-size: var(--r-h2);
+  }
+
+  .control-gear-heading br {
+    display: none;
+  }
+
+  .control-gear-body {
+    row-gap: 52px;
+    /* list to image (measured 52-53) */
+  }
+
+  /* fixed height, not the desktop ratio */
+  .control-gear-image-frame {
+    aspect-ratio: auto;
+    height: 300px;
+  }
+
+  .control-gear-panel {
+    gap: var(--r-gap);
+    /* text to buttons: 24 */
+  }
+
+  .control-gear-card-heading {
+    font-size: var(--r-h5);
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — HOME S5: WHY TEKNIC (tablet)
+   Figma 768: padding 60, heading H2 centred, gap 60. Each row is
+   red line, 20, heading (H4), 24, text, 24, photo 648 x 300 (cut corner
+   kept), 60 between rows.
+   STACKING KEPT (position: sticky). Sticky rows must be the same height,
+   otherwise a shorter row leaves the bottom of the row under it showing.
+   So every row is 445px tall (the tallest, row 1 with 3 text lines at 648).
+   Navbar on tablet = 40 top + 55 high = 95, plus 20 of air = 115.
+   With reduced motion the rows stay in normal flow (existing rule),
+   with auto height and the Figma spacing.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .why-teknic {
+    --why-row-gap: 60px;
+    --why-top: 115px;
+    --why-hold: 84px;
+    /* after-space = 84 - 60 = 24px hold */
+    --why-row-h: 445px;
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .why-teknic-inner {
+    gap: 60px;
+  }
+
+  .why-teknic-heading {
+    margin: -0.284em 0 -0.292em;
+    font-size: var(--r-h2);
+    line-height: 1.276;
+  }
+
+  .why-teknic-stack {
+    gap: var(--why-row-gap);
+  }
+
+  .why-teknic-row {
+    grid-template-rows: auto auto;
+    align-content: start;
+    /* extra row height stays at the bottom */
+    row-gap: var(--r-gap);
+  }
+
+  .why-teknic-row-heading {
+    font-size: var(--r-h4);
+  }
+
+  .why-teknic-media {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+}
+
+/* stacking back on (the older 1100px rule turned it off) */
+@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .why-teknic-stack::after {
+    display: block;
+  }
+
+  .why-teknic-row {
+    position: sticky;
+    top: var(--why-top);
+    z-index: var(--why-z, 1);
+    height: var(--why-row-h);
+  }
+}
+
+/* narrow tablets: the first text wraps to 4 lines */
+@media (min-width: 601px) and (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .why-teknic {
+    --why-row-h: 470px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — HOME S6: DESIGNED FOR MACHINES (tablet)
+   Figma 768: padding 60, heading H2 (line 1.276), red line, one-line
+   paragraph, 60 to the list. Rows: 1px line, 20, number column 60 wide,
+   title (H5) + 16 + text in the second column, 32 between rows (unchanged).
+   Text is trimmed (project convention) so it matches the export.
+   Arc: top-right, about 70 x 170 (scaled from the 112 x 178 SVG, like Home S2).
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .designed-machines {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .designed-row-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 29px;
+    /* heading to red line (measured 29) */
+  }
+
+  .designed-heading {
+    width: auto;
+    flex-shrink: 1;
+    margin: -0.284em 0 -0.292em;
+    font-size: var(--r-h2);
+    line-height: 1.276;
+  }
+
+  .designed-caption {
+    width: 100%;
+  }
+
+  .designed-caption p {
+    width: 100%;
+    line-height: 1.35;
+    margin: -0.352em 0 -0.3em;
+  }
+
+  .designed-rows {
+    margin-top: 60px;
+    gap: 32px;
+  }
+
+  .designed-row {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 16px;
+    align-items: start;
+  }
+
+  .designed-number {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: auto;
+    line-height: 1.35;
+    margin: -0.352em 0 -0.3em;
+  }
+
+  .designed-title {
+    grid-column: 2;
+    width: auto;
+    font-size: var(--r-h5);
+    line-height: 1.25;
+    margin: -0.271em 0 -0.279em;
+  }
+
+  .designed-desc {
+    grid-column: 2;
+    line-height: 1.35;
+    margin: -0.352em 0 -0.3em;
+  }
+
+  .designed-arc {
+    transform: scale(0.625, 0.955);
+    transform-origin: top right;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — HOME S7: GERMAN (tablet)
+   Figma 768: padding 60, heading H2 on 3 lines (the <br> stays),
+   gap 40 to the red line, caption (line + 24 + 2 paragraphs, gap 14),
+   gap 60 to the slider, slider 648 x 500 (radius 8), gap 60, button
+   264 x 60 centred (cut corner kept).
+   The slider height is fixed at 500 (not a ratio) so it never gets
+   taller than Figma on wide tablets. Crossfade timer untouched.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .german-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+    gap: 60px;
+  }
+
+  .german-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .german-left {
+    flex: 0 0 auto;
+  }
+
+  .german-heading {
+    font-size: var(--r-h2);
+  }
+
+  .german-caption {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .german-slider {
+    aspect-ratio: auto;
+    height: 500px;
+  }
+
+  .journey-button {
+    width: 264px;
+    padding: 0 16px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — HOME S8: QUALITY (tablet)
+   Figma 768: padding 60, order = heading (H2, 2 lines), photo
+   648 x 500 (radius 4), red line + text, button. 40 between each.
+   The heading lives in the same wrapper as the text, so
+   display: contents + order (no JSX change). Text gap 14.
+   Curves stay hidden (the older 1100px rule; none in the export).
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .quality-section {
+    height: auto;
+    padding: var(--r-pad-y) var(--r-pad-x);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 40px;
+  }
+
+  .quality-content {
+    display: contents;
+  }
+
+  .quality-heading {
+    order: 1;
+    width: auto;
+    font-size: var(--r-h2);
+  }
+
+  .quality-image-wrap {
+    order: 2;
+    width: 100%;
+    height: 500px;
+    aspect-ratio: auto;
+  }
+
+  .quality-body-wrap {
+    order: 3;
+  }
+
+  .quality-text-group {
+    gap: 14px;
+  }
+
+  .quality-text {
+    width: 100%;
+  }
+
+  .quality-button {
+    order: 4;
+    align-self: flex-start;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — HOME S9: TEEPL CERTIFICATIONS (tablet)
+   Figma 768: padding 60, everything centred. Heading H2, 40, red line
+   + 23, text (2 lines, wraps after "modern"), 100 to the logos,
+   4 round logos of 124 with gap 25 (571 wide).
+   Logos shrink evenly below 648px so they never overflow (601 -> ~101).
+   Curves stay hidden (none visible in the export).
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .certifications {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .cert-row {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 100px;
+  }
+
+  .cert-left {
+    flex: 0 0 auto;
+    width: 100%;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .cert-heading {
+    font-size: var(--r-h2);
+    text-align: center;
+  }
+
+  .cert-body {
+    align-items: center;
+  }
+
+  .cert-text {
+    max-width: 520px;
+    text-align: center;
+  }
+
+  .cert-logos {
+    width: 100%;
+    flex-shrink: 1;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .cert-logo,
+  .cert-logo--iso {
+    flex: 0 1 124px;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .cert-logo img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — HOME S10: FIND SOLUTION (tablet)
+   Figma 768: height 429 = 60 + heading 71 + 40 + block 98 + 40 +
+   buttons 60 + 60. Heading H2 on 2 lines, text 4 lines (about 600 wide),
+   buttons 196 + 20 + 224 side by side, centred.
+   The two curves (300 x 100, 50%) are visible in the tablet export, so
+   they are turned back on (the older 1100px rule hid them).
+   Text kept exactly as built.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .find-solution {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .find-solution::before,
+  .find-solution::after {
+    display: block;
+  }
+
+  .find-solution-heading {
+    font-size: var(--r-h2);
+    text-wrap: balance;
+  }
+
+  .find-solution-desc {
+    max-width: 600px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — HOME S4: CONTROL GEAR "BACK TO LIST" (tablet + phone)
+   The button is a new element. The base rule hides it on desktop;
+   it is the only rule here outside a media query.
+   ============================================================ */
+
+.control-gear-back {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .control-gear-foot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--r-gap);
+  }
+
+  .control-gear-back {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 0 0 6px;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #e60000;
+    border-radius: 0;
+    cursor: pointer;
+    color: #ffffff;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .control-gear-back svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  .control-gear-back:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 1101px) and (max-width: 1360px) {
+    .quality-section {
+      gap: 48px;
+    }
+
+    .quality-image-wrap {
+      flex: 1 1 585px;
+      width: auto;
+      min-width: 0;
+    }
+
+    .quality-content {
+      flex: 1 1 627px;
+      width: auto;
+      min-width: 0;
+    }
+
+    .quality-heading {
+      width: auto;
+      font-size: clamp(32px, 3.15vw, 40.33px);
+    }
+
+    .quality-text {
+      width: 100%;
+    }
+  }
+}
+
+/* ============================================================
+   RESPONSIVE LAYER 2 — PHONE (Figma 425)
+   Everything below is inside @media (max-width: 600px) or
+   smaller. Desktop and tablet are not touched.
+   The tablet rules above already apply down to 320px and read
+   the --r- variables, so most sizes follow from the tokens.
+   ============================================================ */
+
+
+/* ============================================================
+   RESPONSIVE — PHONE TOKENS
+   ============================================================ */
+
+@media (max-width: 600px) {
+  :root {
+    --r-pad-x: 20px;
+    --r-pad-y: 30px;
+    --r-gap: 24px;
+    --r-btn-h: 60px;
+    --r-content: 385px;
+
+    --r-h1: 40.84px;
+    --r-h2: 33.85px;
+    --r-h3: 28.06px;
+    --r-h4: 23.26px;
+    --r-h5: 19.29px;
+    --r-small: 13.27px;
+
+    --r-nav-top: 20px;
+    /* confirm in the Figma phone bar */
+    --r-nav-h: 55px;
+    --r-nav-side: 20px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE NAVBAR (bar + overlay)
+   Bar: same single row as tablet (logo | search | hamburger).
+   Overlay (Figma Menu-1): logo centre y=42, red line y=67,
+   first row 82 to 157, rows 75 tall, X at the right.
+   Logo and search shrink at the smallest widths so the row
+   always fits down to 320.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .navbar .nav-links {
+    padding: 82px var(--r-nav-side) 30px;
+  }
+
+  .navbar.is-open .nav-overlay-head {
+    top: 30px;
+    padding-bottom: 14px;
+    /* red line lands at y=67 */
+  }
+
+  /* chevron centre sits 16px from the right edge in Figma */
+  .navbar .nav-about-toggle {
+    width: 34px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar {
+    padding: 0 12px;
+  }
+
+  .navbar .logo-teknic,
+  .navbar .logo-euchner {
+    font-size: 18px;
+  }
+
+  .navbar>.nav-search--bar {
+    margin: 0 12px 0 auto;
+  }
+}
+
+@media (max-width: 350px) {
+
+  .navbar .logo-teknic,
+  .navbar .logo-euchner {
+    font-size: 16px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE FOOTER
+   Figma: one column. Brand, FOLLOW US, then QUICK LINKS | divider |
+   CONTACT, then TERMS | PRIVACY on one row, copyright and credit
+   centred below. All three short lines are grey.
+   Under 380px QUICK LINKS and CONTACT stack (too narrow for two).
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 30px var(--r-pad-x) 0;
+  }
+
+  .footer-main {
+    padding-bottom: 36px;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 132px 1px minmax(0, 1fr);
+    grid-template-areas:
+      "brand brand brand"
+      "social social social"
+      "links divider contact";
+    column-gap: 0;
+    row-gap: 40px;
+    align-items: start;
+  }
+
+  .footer-brand {
+    grid-area: brand;
+    flex: none;
+    width: 100%;
+  }
+
+  .footer-social {
+    grid-area: social;
+    justify-self: start;
+    flex: none;
+  }
+
+  .footer-links {
+    grid-area: links;
+    flex: none;
+  }
+
+  .footer-contact {
+    grid-area: contact;
+    flex: none;
+  }
+
+  .footer-columns>.footer-divider {
+    display: none;
+  }
+
+  .footer-columns>.footer-divider:nth-of-type(2) {
+    display: block;
+    grid-area: divider;
+    height: 248px;
+    margin: 0 24px 0 20px;
+  }
+
+  /* the three short lines are grey in the phone export */
+  .footer .footer-accent {
+    background: linear-gradient(90deg, #0f0f0f 0%, #7a7a7a 50%, #0f0f0f 100%);
+  }
+
+  .footer-tagline {
+    white-space: normal;
+  }
+
+  /* 32px at 425, shrinks so the logo never overflows at 320 */
+  .footer-logo {
+    font-size: min(32px, calc((100vw - 40px) / 9.1));
+  }
+
+  .footer-col-heading {
+    font-size: var(--r-h5);
+  }
+
+  .footer-nav-list,
+  .footer-contact-list {
+    gap: 16px;
+  }
+
+  .footer-address,
+  .footer-contact-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* bottom bar */
+  .footer-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "legal"
+      "copy"
+      "credit";
+    justify-items: center;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    text-align: center;
+  }
+
+  .footer-legal {
+    grid-area: legal;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copyright {
+    grid-area: copy;
+  }
+
+  .footer-credit {
+    grid-area: credit;
+  }
+
+  .footer-copyright,
+  .footer-credit,
+  .footer-legal,
+  .footer-legal a {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "social"
+      "links"
+      "contact";
+  }
+
+  .footer-columns>.footer-divider:nth-of-type(2) {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S1: HERO
+   Figma 425 x 900: H1 line height 58px, buttons stacked and full
+   width (TALK TO AN EXPERT first), then red line + paragraph.
+   Gaps measured from the export: H1 to text 10, text to buttons 34,
+   buttons to red line 30, buttons 20 apart.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 900px;
+  }
+
+  .hero-content {
+    margin-bottom: 30px;
+  }
+
+  .hero-content h1 {
+    line-height: 58px;
+    margin: 0 0 10px;
+  }
+
+  .hero-content>p {
+    margin: 0 0 34px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .hero-buttons .expert-button,
+  .hero-buttons .products-button {
+    width: 100%;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S2: ABOUT
+   Order heading, line + text, button (tablet already does this).
+   40px between the three, button full width.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about2__inner {
+    gap: 40px;
+  }
+
+  .about2__btn {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S3: DECADES
+   Four stacked cards, 24px apart. Cards hug their content
+   (the two-line titles make cards 3 and 4 taller, as in Figma).
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .decades .decades-inner {
+    gap: 60px;
+  }
+
+  .decades .ui-intro {
+    gap: 40px;
+  }
+
+  .decades .decades-card {
+    flex: 1 1 100%;
+    height: auto;
+    padding: 30px 24px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S4: CONTROL GEAR
+   Heading to line 32, list to picture 40, picture 385 x 300
+   (tablet rule already fixes the 300px), two buttons stacked.
+   List rows grow when a label wraps (Figma row 3 is 89px).
+   Slide animation untouched.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .control-gear-inner {
+    gap: 60px;
+    /* the tablet rule reads --r-pad-y here, which is 30 on phone */
+  }
+
+  .control-gear-row {
+    gap: 32px;
+  }
+
+  .control-gear-body {
+    row-gap: 40px;
+  }
+
+  .control-gear-link {
+    height: auto;
+    min-height: 67px;
+    padding: 23px 12px;
+  }
+
+  .control-gear-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--r-gap);
+  }
+
+  .control-gear-button {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S5: WHY TEKNIC
+   Stacking kept (sticky). Rows must be one equal height, so it is
+   set to the tallest row (row 1, 5 text lines at 425) and grows at
+   the narrower widths where that text wraps to more lines.
+   Photo 385 x 220, cut corner kept. 40px between rows.
+   Top offset follows the navbar variables.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .why-teknic {
+    --why-row-gap: 40px;
+    --why-hold: 64px;
+    /* 64 - 40 = 24px hold */
+    --why-top: calc(var(--r-nav-top) + var(--r-nav-h) + 20px);
+    --why-row-h: 436px;
+  }
+
+  .why-teknic-inner {
+    gap: 40px;
+  }
+
+  .why-teknic-media {
+    height: 220px;
+  }
+}
+
+@media (max-width: 400px) {
+  .why-teknic {
+    --why-row-h: 462px;
+  }
+}
+
+@media (max-width: 350px) {
+  .why-teknic {
+    --why-row-h: 500px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S6: DESIGNED FOR MACHINES
+   Tablet layout holds (number column 60, title + text beside it).
+   Only the gap from the paragraph to the first row is smaller.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .designed-rows {
+    margin-top: 40px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S7: GERMAN
+   Portrait photo 385 x 500 (the tablet rule fixes 500px height),
+   40px between blocks, button full width.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .german-section {
+    gap: 40px;
+  }
+
+  .journey-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S8: QUALITY
+   Order heading, photo, line + text, button (tablet already does
+   this). Photo 385 x 300, button full width.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .quality-image-wrap {
+    height: 300px;
+  }
+
+  .quality-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S9: TEEPL CERTIFICATIONS
+   Four round logos in one row (80px at 425), spread across the
+   width. They shrink evenly on narrower phones.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .cert-row {
+    gap: 60px;
+  }
+
+  .cert-logos {
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .cert-logo,
+  .cert-logo--iso {
+    flex: 0 1 80px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE HOME S10: FIND SOLUTION
+   Figma 425: padding 60 top and bottom, heading on 3 lines (the
+   <br> is hidden so it wraps like the export), buttons stacked,
+   FIND OUR DEALERS first, 16px apart. Curves shown smaller
+   (150 x 50). Text kept exactly as built.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .find-solution {
+    padding: 60px var(--r-pad-x);
+  }
+
+  .find-solution::before,
+  .find-solution::after {
+    width: 150px;
+    height: 50px;
+    border-bottom-left-radius: 50px;
+  }
+
+  .find-solution-heading br {
+    display: none;
+  }
+
+  .find-solution-desc {
+    max-width: none;
+  }
+
+  .find-solution-buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .find-solution-buttons .talk-expert-button-2,
+  .find-solution-buttons .explore-products-button-2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .find-solution-buttons .explore-products-button-2 {
+    order: -1;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — PHONE FIXES (from the 425 / 375 / 320 screenshots)
+   ============================================================ */
+
+/* Navbar: keep a gap between the logo and the search */
+@media (max-width: 600px) {
+  .navbar {
+    column-gap: 10px;
+  }
+}
+
+/* Footer: the divider needs its own 45px track (a 1px track cannot hold margins) */
+@media (max-width: 600px) {
+  .footer-columns {
+    grid-template-columns: 132px 45px minmax(0, 1fr);
+  }
+
+  .footer-columns>.footer-divider:nth-of-type(2) {
+    margin: 0 0 0 20px;
+    justify-self: start;
+  }
+}
+
+/* Under 380px QUICK LINKS and CONTACT stack (declared again so it wins) */
+@media (max-width: 380px) {
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* About: heading flows as one paragraph, like Figma */
+@media (max-width: 600px) {
+  .about2__heading span {
+    display: inline;
+  }
+
+  .about2__heading span+span::before {
+    content: " ";
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — PHONE: HERO HEADING (Figma wraps
+   "Precision That / Keeps Industry / Moving.")
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .hero-content h1 br {
+    display: none;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — PHONE FIX: FOOTER CONTACT COLUMN
+   Divider track 44px puts CONTACT at x=196 (Figma), which gives the
+   email room on one line at 425. Narrower phones may still wrap it.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .footer-columns {
+    grid-template-columns: 132px 44px minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 421px) and (max-width: 600px) {
+  .footer-contact-link {
+    white-space: nowrap;
+  }
+}
+
+/* 380px and below stays a single column (declared again so it wins) */
+@media (max-width: 380px) {
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT (Figma 425)
+   Every rule is inside @media (max-width: 600px) or smaller.
+   Shared classes are scoped to the About section classes, so the
+   Contact, Dealers, Products, Events, Quality Policy and Overview
+   pages are not affected.
+   ============================================================ */
+
+
+/* ============================================================
+   RESPONSIVE — PHONE NAVBAR: BAR LOGO + SEARCH (About export, 385 bar)
+   Bar logo 18px, search field about 126px so "Search..." shows in full.
+   The overlay logo (inside .nav-overlay-head) stays 22px.
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+  .navbar>.logo .logo-teknic,
+  .navbar>.logo .logo-euchner {
+    font-size: 18px;
+  }
+
+  .navbar>.nav-search--bar {
+    flex: 0 1 126px;
+    width: 126px;
+    margin: 0 22px 0 auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar>.nav-search--bar {
+    margin: 0 12px 0 auto;
+  }
+}
+
+@media (max-width: 350px) {
+
+  .navbar>.logo .logo-teknic,
+  .navbar>.logo .logo-euchner {
+    font-size: 16px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S1: HERO
+   Figma 425 x 516: tag at top 217, H1 on 4 lines (line height 58),
+   20px under the text. Scoped with :not(.contact-s1-hero) because the
+   other page heroes reuse these classes.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s1-hero:not(.contact-s1-hero) {
+    min-height: 516px;
+    padding: 217px var(--r-pad-x) 20px;
+  }
+
+  .about-s1-hero:not(.contact-s1-hero) .about-s1-heading {
+    font-size: var(--r-h1);
+    line-height: 58px;
+    /* text trim recalculated for the 58px line (1.42) */
+    margin: -0.356em 0 -0.364em;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S2: INTRO
+   Heading H2, photo 385 x 234 (the existing ratio already gives it).
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s2-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s2-section .about-s2-heading {
+    font-size: var(--r-h2);
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S3: HERITAGE
+   Centred tag + H2, three columns stacked 40 apart. Each card has a
+   minimum height of 371 (Figma: all three cards are 371 tall).
+   Curves come back, smaller (about 167 x 57 top-right, 150 x 56
+   bottom-left): approximate, from the export.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s3-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s3-inner {
+    gap: 60px;
+  }
+
+  .about-s3-cols {
+    row-gap: 40px;
+  }
+
+  .about-s3-col-title {
+    font-size: var(--r-h4);
+  }
+
+  .about-chg-3-card {
+    min-height: 371px;
+  }
+
+  .about-s3-section::before,
+  .about-s3-section::after {
+    display: block;
+  }
+
+  .about-s3-section::before {
+    width: 167px;
+    height: 57px;
+    border-bottom-left-radius: 57px;
+  }
+
+  .about-s3-section::after {
+    width: 150px;
+    height: 56px;
+    border-bottom-left-radius: 56px;
+  }
+}
+
+/* The long tag text needs to wrap on the narrowest phones */
+@media (max-width: 380px) {
+  .about-s3-section .about-s1-tag {
+    max-width: 100%;
+  }
+
+  .about-s3-section .about-s1-tag-text {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S4: APPLICATIONS
+   Heading to line 40, line dark (as in the export), photo 385 x 399,
+   tiles one column. The tile descriptions stay visible (existing
+   small-screen behaviour); the Figma export shows only the titles.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s4-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s4-section .about-s4-heading {
+    font-size: var(--r-h2);
+  }
+
+  .about-s4-section .about-s4-top {
+    gap: 40px;
+  }
+
+  .about-s4-section .about-s4-side .red-line {
+    margin-top: 0;
+    margin-bottom: 23px;
+    background: #0f0f0f;
+  }
+
+  .about-s4-section .about-s4-bottom {
+    gap: 40px;
+  }
+
+  .about-s4-media.about-chg-4-media {
+    aspect-ratio: 385 / 399;
+  }
+
+  .about-s4-section .about-s4-grid.about-chg-4-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S5: MANUFACTURING
+   Glass card 385 wide, padding 48 / 24, section padding 50 top and
+   bottom (card 660 tall). The red line is a faint light line in the
+   export. Animations untouched.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s5-section {
+    padding: 50px var(--r-pad-x);
+  }
+
+  .about-s5-card.about-chg-5-card {
+    padding: 48px 24px;
+  }
+
+  .about-s5-heading.about-chg-5-heading {
+    font-size: var(--r-h2);
+  }
+
+  .about-s5-body .red-line {
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S6: QUALITY COMES FIRST
+   Dark line under the heading, cards 25 apart, photos 385 x 300,
+   dashed top lines dark on cards 1 and 2, red on card 3 (export),
+   button full width 52 under the cards.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s6-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s6-section .about-s6-heading {
+    font-size: var(--r-h2);
+  }
+
+  .about-s6-inner {
+    gap: 30px;
+  }
+
+  .about-s6-head {
+    gap: 40px;
+  }
+
+  .about-s6-side .red-line {
+    background: #0f0f0f;
+  }
+
+  .about-s6-main {
+    gap: 52px;
+  }
+
+  .about-s6-cards {
+    row-gap: 25px;
+  }
+
+  .about-s6-photo {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+
+  .about-s6-card-title {
+    font-size: var(--r-h4);
+  }
+
+  .about-s6-card:nth-child(-n+2)::before {
+    background: repeating-linear-gradient(90deg,
+        #0f0f0f 0,
+        #0f0f0f 2px,
+        transparent 2px,
+        transparent 4px);
+  }
+
+  .about-s6-section .about-s6-button {
+    width: 100%;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S7: APPROACH
+   Heading to bullets 52, bullets 44 apart, photo 385 x 300, top-right
+   curve back at full size (300 x 100).
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s7-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s7-section::before {
+    display: block;
+  }
+
+  .about-s7-section .about-s7-heading.about-chg-7-heading {
+    font-size: var(--r-h2);
+  }
+
+  .about-s7-left {
+    gap: 52px;
+  }
+
+  .about-chg-7-list {
+    gap: 44px;
+  }
+
+  .about-s7-media {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S8: EXPERIENCE (stacking kept)
+   Same sticky stacking as Home. Rows must share one height, so it is
+   set to the tallest row (row 5, 4 text lines at 425) and grows on
+   narrower phones. Photo 385 x 220 (set in the Home phone block),
+   30 between rows. Only row 1 has a red line in the export.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s8-section {
+    --why-row-gap: 30px;
+    --why-hold: 54px;
+    /* 54 - 30 = 24px hold */
+    --why-top: calc(var(--r-nav-top) + var(--r-nav-h) + 20px);
+    --why-row-h: 386px;
+
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s8-section .about-s8-heading {
+    font-size: var(--r-h2);
+  }
+
+  .about-s8-section .why-teknic-row:nth-child(n+2) .why-teknic-text {
+    border-top-color: #0f0f0f;
+  }
+}
+
+@media (max-width: 400px) {
+  .about-s8-section {
+    --why-row-h: 410px;
+  }
+}
+
+@media (max-width: 350px) {
+  .about-s8-section {
+    --why-row-h: 460px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S9: COMMITMENT
+   Order: tag + heading, photo, line + text, buttons (red first).
+   display: contents lets the photo sit between the heading and the
+   text without touching the JSX. Top-right curve smaller (235 x 78).
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s9-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s9-section::before {
+    display: block;
+    width: 235px;
+    height: 78px;
+    border-bottom-left-radius: 78px;
+  }
+
+  .about-s9-inner {
+    gap: 30px;
+  }
+
+  .about-s9-content {
+    display: contents;
+  }
+
+  .about-s9-head {
+    order: 1;
+    gap: 32px;
+  }
+
+  .about-s9-media {
+    order: 2;
+  }
+
+  .about-s9-body {
+    order: 3;
+  }
+
+  .about-s9-buttons {
+    order: 4;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .about-s9-section .about-s9-heading.about-chg-9-heading {
+    font-size: var(--r-h2);
+  }
+
+  .about-s9-buttons .talk-expert-button-2,
+  .about-s9-buttons .explore-products-button-2 {
+    width: 100%;
+  }
+
+  .about-s9-buttons .explore-products-button-2 {
+    order: -1;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — PHONE ABOUT S10: CTA
+   Padding 60 top and bottom, heading to line 30, dark line, buttons
+   stacked (FIND OUR DEALERS first). Small curves (110 x 37).
+   Scoped with .about-chg-10-section because the other CTAs reuse
+   the .about-s10-* classes.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .about-s10-section.about-chg-10-section {
+    padding: 60px var(--r-pad-x);
+  }
+
+  .about-s10-section.about-chg-10-section::before,
+  .about-s10-section.about-chg-10-section::after {
+    display: block;
+    width: 110px;
+    height: 37px;
+    border-bottom-left-radius: 37px;
+  }
+
+  .about-chg-10-section .about-s10-heading {
+    font-size: var(--r-h2);
+  }
+
+  .about-chg-10-section .about-s10-content {
+    gap: 30px;
+  }
+
+  .about-chg-10-section .about-s10-lower {
+    gap: 36px;
+  }
+
+  .about-chg-10-section .red-line {
+    background: #0f0f0f;
+  }
+
+  .about-chg-10-section .about-s10-buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .about-chg-10-section .talk-expert-button-2,
+  .about-chg-10-section .explore-products-button-2 {
+    width: 100%;
+  }
+
+  .about-chg-10-section .explore-products-button-2 {
+    order: -1;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — ABOUT TABLET (601–1100) + PHONE FIXES
+   Paste at the very end of the file.
+   ============================================================ */
+
+/* ---- Both tablet and phone: heading tokens, S3 heading bug, S4 titles only ---- */
+@media (max-width: 1100px) {
+
+  .about-s2-section .about-s2-heading,
+  .about-s3-section .about-s3-heading.about-chg-3-heading,
+  /* phone fix */
+  .about-s4-section .about-s4-heading,
+  .about-s5-heading.about-chg-5-heading,
+  .about-s6-section .about-s6-heading,
+  .about-s7-section .about-s7-heading.about-chg-7-heading,
+  .about-s8-section .about-s8-heading,
+  .about-s9-section .about-s9-heading.about-chg-9-heading,
+  .about-chg-10-section .about-s10-heading {
+    font-size: var(--r-h2);
+  }
+
+  /* phone fix: Figma shows titles only (no hover on touch) */
+  .about-chg-4-reveal {
+    display: none;
+  }
+
+  .about-s4-tile.about-chg-4-tile {
+    padding-bottom: 24px;
+  }
+}
+
+/* ---- Tablet only ---- */
+@media (min-width: 601px) and (max-width: 1100px) {
+
+  /* paddings (60 / 60) */
+  .about-s2-section,
+  .about-s3-section,
+  .about-s4-section,
+  .about-s5-section,
+  .about-s6-section,
+  .about-s7-section,
+  .about-s8-section,
+  .about-s9-section {
+    padding: var(--r-pad-y) var(--r-pad-x);
+  }
+
+  .about-s10-section.about-chg-10-section {
+    padding: 60px var(--r-pad-x);
+  }
+
+  /* S1 Hero (provisional: top 217 kept) */
+  .about-s1-hero:not(.contact-s1-hero) {
+    min-height: 474px;
+    padding: 217px var(--r-pad-x) 60px;
+  }
+
+  .about-s1-hero:not(.contact-s1-hero) .about-s1-heading {
+    font-size: var(--r-h1);
+    line-height: 58px;
+    margin: -0.356em 0 -0.364em;
+  }
+
+  /* S3 Heritage: stacked, curves back */
+  .about-s3-inner {
+    gap: 60px;
+  }
+
+  .about-s3-col-title {
+    font-size: var(--r-h4);
+  }
+
+  .about-chg-3-card {
+    min-height: 0;
+  }
+
+  .about-s3-section::before,
+  .about-s3-section::after {
+    display: block;
+  }
+
+  .about-s3-section::before {
+    width: 250px;
+    height: 83px;
+    border-bottom-left-radius: 83px;
+  }
+
+  .about-s3-section::after {
+    width: 220px;
+    height: 70px;
+    border-bottom-left-radius: 70px;
+  }
+
+  /* S4 Applications: 2 tile columns (titles only), photo above */
+  .about-s4-section .about-s4-side .red-line {
+    margin-top: 0;
+    background: #0f0f0f;
+  }
+
+  .about-s4-section .about-s4-grid.about-chg-4-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-s4-media.about-chg-4-media {
+    aspect-ratio: 648 / 340;
+  }
+
+  /* S5 Manufacturing */
+  .about-s5-card.about-chg-5-card {
+    padding: 48px;
+  }
+
+  /* S6 Quality: stacked cards, photos 300 tall */
+  .about-s6-card-title {
+    font-size: var(--r-h4);
+  }
+
+  .about-s6-photo {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+
+  .about-s6-card:nth-child(-n+2)::before {
+    background: repeating-linear-gradient(90deg, #0f0f0f 0, #0f0f0f 2px, transparent 2px, transparent 4px);
+  }
+
+  .about-s6-side .red-line {
+    background: #0f0f0f;
+  }
+
+  .about-s6-section .about-s6-button {
+    width: auto;
+  }
+
+  /* S7 Approach */
+  .about-s7-section::before {
+    display: block;
+  }
+
+  .about-s7-media {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+
+  .about-s7-left {
+    gap: 52px;
+  }
+
+  /* S8 Experience: sticky stacking needs its own variables
+     (the Home tablet rules are scoped to .why-teknic, so About never got them) */
+  .about-s8-section {
+    --why-row-gap: 60px;
+    --why-top: 115px;
+    --why-hold: 84px;
+    --why-row-h: 440px;
+    /* provisional: all rows must share one height */
+  }
+
+  .about-s8-inner {
+    gap: 60px;
+  }
+
+  /* S9 Commitment: tag + heading, photo, text, buttons (same order as phone) */
+  .about-s9-inner {
+    gap: 40px;
+  }
+
+  .about-s9-content {
+    display: contents;
+  }
+
+  .about-s9-head {
+    order: 1;
+  }
+
+  .about-s9-media {
+    order: 2;
+    aspect-ratio: 648 / 400;
+  }
+
+  .about-s9-body {
+    order: 3;
+  }
+
+  .about-s9-buttons {
+    order: 4;
+  }
+
+  .about-s9-section::before {
+    display: block;
+    width: 235px;
+    height: 78px;
+    border-bottom-left-radius: 78px;
+  }
+
+  /* S10 CTA: curves back, buttons side by side */
+  .about-chg-10-section::before,
+  .about-chg-10-section::after {
+    display: block;
+  }
+
+  .about-chg-10-section .about-s10-heading {
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 700px) {
+  .about-s8-section {
+    --why-row-h: 470px;
+  }
+
+  /* text wraps to more lines */
+}
+
+/* ============================================================
+   RESPONSIVE — ABOUT TABLET (601–1100) + SHARED FIXES
+   Replaces the previous About tablet block. Measured from 768 frames.
+   ============================================================ */
+
+/* ---- Tablet + phone ---- */
+@media (max-width: 1100px) {
+
+  .about-s2-section .about-s2-heading,
+  .about-s3-section .about-s3-heading.about-chg-3-heading,
+  .about-s4-section .about-s4-heading,
+  .about-s5-heading.about-chg-5-heading,
+  .about-s6-section .about-s6-heading,
+  .about-s7-section .about-s7-heading.about-chg-7-heading,
+  .about-s8-section .about-s8-heading,
+  .about-s9-section .about-s9-heading.about-chg-9-heading,
+  .about-chg-10-section .about-s10-heading {
+    font-size: var(--r-h2);
+  }
+
+  /* Figma shows titles only; also stop the :hover padding change */
+  .about-chg-4-reveal {
+    display: none;
+  }
+
+  .about-s4-tile.about-chg-4-tile,
+  .about-s4-tile.about-chg-4-tile:hover,
+  .about-s4-tile.about-chg-4-tile:focus-visible {
+    padding-bottom: 24px;
+  }
+
+  /* S7: heading to bullets measured 49-50 on both tablet and phone */
+  .about-s7-left {
+    gap: 50px;
+  }
+}
+
+/* ---- Tablet only ---- */
+@media (min-width: 601px) and (max-width: 1100px) {
+
+  /* paddings */
+  .about-s2-section,
+  .about-s3-section,
+  .about-s4-section,
+  .about-s6-section,
+  .about-s7-section,
+  .about-s8-section,
+  .about-s9-section {
+    padding: 60px var(--r-pad-x);
+  }
+
+  .about-s10-section.about-chg-10-section {
+    padding: 60px var(--r-pad-x);
+  }
+
+  /* S1 Hero: 424 tall (217 + 36 + 40 + 89 + 42) */
+  .about-s1-hero:not(.contact-s1-hero) {
+    min-height: 0;
+    padding: 217px var(--r-pad-x) 42px;
+  }
+
+  .about-s1-hero:not(.contact-s1-hero) .about-s1-heading {
+    font-size: var(--r-h1);
+    line-height: 58px;
+    margin: -0.302em 0 -0.31em;
+    /* trim recalculated for a 58px line */
+    max-width: 631px;
+    /* keeps the break after "and" */
+  }
+
+  /* S2 Intro: photo 648 x 390 */
+  .about-s2-media {
+    height: 390px;
+    aspect-ratio: auto;
+  }
+
+  /* S3 Heritage: forced 2-line heading, cards 608 wide x 267 tall */
+  .about-s3-section .about-s3-heading.about-chg-3-heading span {
+    display: block;
+  }
+
+  .about-s3-inner {
+    gap: 60px;
+  }
+
+  .about-s3-col-title {
+    font-size: var(--r-h4);
+  }
+
+  .about-s3-cols.about-chg-3-cols {
+    width: 100%;
+    max-width: 648px;
+    margin: 0 auto;
+    padding: 0 20px;
+    row-gap: 40px;
+  }
+
+  .about-chg-3-card {
+    min-height: 267px;
+  }
+
+  .about-s3-section::before,
+  .about-s3-section::after {
+    display: block;
+  }
+
+  .about-s3-section::before {
+    width: 170px;
+    height: 56px;
+    border-bottom-left-radius: 56px;
+  }
+
+  .about-s3-section::after {
+    width: 185px;
+    height: 50px;
+    border-bottom-left-radius: 50px;
+  }
+
+  /* S4 Applications: red line, photo 648 x 400, 2 columns of titles */
+  .about-s4-section .about-s4-top {
+    gap: 40px;
+  }
+
+  .about-s4-section .about-s4-heading {
+    max-width: 600px;
+  }
+
+  /* wraps after "for" */
+  .about-s4-section .about-s4-side .red-line {
+    margin-top: 0;
+    margin-bottom: 23px;
+  }
+
+  .about-s4-section .about-s4-bottom {
+    gap: 40px;
+  }
+
+  .about-s4-media.about-chg-4-media {
+    height: 400px;
+    aspect-ratio: auto;
+  }
+
+  .about-s4-section .about-s4-grid.about-chg-4-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* S5 Manufacturing: section 694, card 648 x 494 */
+  .about-s5-section {
+    padding: 60px var(--r-pad-x);
+    min-height: 694px;
+  }
+
+  .about-s5-card.about-chg-5-card {
+    padding: 48px 24px;
+  }
+
+  .about-s5-heading.about-chg-5-heading span {
+    display: block;
+  }
+
+  /* S6 Quality: stacked, photos 300, dashed lines dark / red / dark */
+  .about-s6-head {
+    gap: 40px;
+  }
+
+  .about-s6-main {
+    gap: 60px;
+  }
+
+  .about-s6-cards {
+    row-gap: 25px;
+  }
+
+  .about-s6-card-title {
+    font-size: var(--r-h4);
+  }
+
+  .about-s6-photo {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+
+  .about-s6-card:nth-child(odd)::before {
+    background: repeating-linear-gradient(90deg,
+        #0f0f0f 0, #0f0f0f 2px, transparent 2px, transparent 4px);
+  }
+
+  /* S7 Approach: photo 648 x 400, full-size curve */
+  .about-s7-inner {
+    gap: 50px;
+  }
+
+  .about-s7-section::before {
+    display: block;
+  }
+
+  .about-s7-media {
+    height: 400px;
+    aspect-ratio: auto;
+  }
+
+  /* S8 Experience: sticky rows, all the same height (2 text lines) */
+  .about-s8-section {
+    --why-row-gap: 60px;
+    --why-top: 115px;
+    /* navbar 40 + 55 + 20 */
+    --why-hold: 84px;
+    --why-row-h: 445px;
+    /* narrow tablets: some text wraps to 3 lines */
+  }
+
+  .about-s8-inner {
+    gap: 60px;
+  }
+
+  .about-s8-section .why-teknic-row:nth-child(5) .why-teknic-text {
+    border-top-color: #0f0f0f;
+  }
+
+  /* S9 Commitment: heading, photo, text, buttons (DOM order) */
+  .about-s9-inner {
+    gap: 40px;
+  }
+
+  .about-s9-content {
+    display: contents;
+  }
+
+  .about-s9-head {
+    order: 1;
+  }
+
+  .about-s9-media.about-chg-9-media {
+    order: 2;
+    height: 400px;
+    aspect-ratio: auto;
+  }
+
+  .about-s9-body {
+    order: 3;
+  }
+
+  .about-s9-buttons {
+    order: 4;
+  }
+
+  .about-s9-heading.about-chg-9-heading span {
+    display: block;
+  }
+
+  .about-s9-section::before {
+    display: block;
+    width: 235px;
+    height: 78px;
+    border-bottom-left-radius: 78px;
+  }
+
+  /* S10 CTA: curves 180x60 (top-right) and 150x50 (bottom-left) */
+  .about-chg-10-section::before,
+  .about-chg-10-section::after {
+    display: block;
+  }
+
+  .about-chg-10-section::before {
+    width: 180px;
+    height: 60px;
+    border-bottom-left-radius: 60px;
+  }
+
+  .about-chg-10-section::after {
+    width: 150px;
+    height: 50px;
+    border-bottom-left-radius: 50px;
+  }
+
+  /* Footer (measured from the new 768 frame) */
+  .footer-columns {
+    row-gap: 72px;
+  }
+
+  .footer-logo {
+    font-size: 32px;
+  }
+
+  /* logo is 287px wide, as on phone */
+  .footer-nav-list,
+  .footer-contact-list {
+    gap: 24px;
+  }
+
+  /* item pitch is 34px in the frame */
+}
+
+/* wider tablets: these lines fit on one line, so force the Figma breaks */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .about-s2-section .about-s2-heading span {
+    display: block;
+  }
+
+  .about-s7-section .about-chg-7-heading span {
+    display: block;
+  }
+
+  .about-chg-10-section .about-s10-heading span {
+    display: block;
+  }
+}
+
+/* S8: from 741px the text is 2 lines, so rows are 424 */
+@media (min-width: 741px) and (max-width: 1100px) {
+  .about-s8-section {
+    --why-row-h: 424px;
+  }
+}
+
+/* Phone: footer list spacing (same 34px pitch in the 425 frame) */
+@media (max-width: 600px) {
+
+  .footer-nav-list,
+  .footer-contact-list {
+    gap: 24px;
+  }
+}

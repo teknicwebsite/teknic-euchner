@@ -4,27 +4,27 @@
 const ROWS = [
     {
         heading: "German Engineering Know-How",
-        desc: "Engineering knowledge and technology developed through Euchner Germany's long history in industrial switching and control.",
+        desc: "Technology and design expertise from Euchner Germany, a specialist in industrial safety engineering, brought to India through a joint venture since 1989.",
         image: "/assets/home/why-industry-needs.png",
     },
     {
         heading: "Indian Manufacturing Expertise",
-        desc: "Manufacturing experience developed in India to serve the requirements of industrial customers.",
+        desc: "Over three decades of manufacturing experience, with facilities in Bangalore and Navi Mumbai built to serve the needs of Indian industry.",
         image: "/assets/home/why-engineering.png",
     },
     {
-        heading: "Machine-Tool Expertise",
-        desc: "Products and experience developed around the requirements of machine tools and industrial equipment.",
+        heading: "A Complete Control Gear Range",
+        desc: "Limit switches, inductive proximity switches, photoelectric sensors, cable connectors and safety switch components from a single source.",
         image: "/assets/home/why-reliable.png",
     },
     {
-        heading: "Quality Focus",
-        desc: "A continued focus on customer requirements, product quality and continual improvement.",
+        heading: "Certified and Compliant",
+        desc: "ISO 9001:2015 certified quality, UL and CSA approvals, and products built to EN and IEC standards with IP67 protection.",
         image: "/assets/home/why-robust.png",
     },
     {
-        heading: "Application-Focused Solutions",
-        desc: "Sensing, switching and control products designed around practical industrial applications.",
+        heading: "Trusted Across Industries",
+        desc: "Used by manufacturers in machine tools, packaging, automotive and material handling, and supported by regional marketing contacts and a dealer network across India.",
         image: "/assets/home/why-industry-focused.png",
     },
 ];
@@ -40,7 +40,7 @@ export default function AboutExperience() {
                         <span className="about-s4-corner about-s4-corner--tr" />
                         <span className="about-s4-corner about-s4-corner--bl" />
                         <span className="about-s4-corner about-s4-corner--br" />
-                        <span className="about-s4-tag-text">QUALITY</span>
+                        <span className="about-s4-tag-text">WHY TEKNIC</span>
                     </div>
 
                     <h2 id="about-s8-title" className="about-s8-heading">

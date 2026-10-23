@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const PARAGRAPHS = [
-    "The Teknic Euchner joint venture was established in Bangalore with technology transfer from Euchner Germany.",
-    "This foundation combines German engineering know-how with manufacturing expertise in India, enabling Teknic Euchner to develop and manufacture industrial control gear for the requirements of the Indian market.",
-    "Our manufacturing approach focuses on precision, consistency and the practical requirements of industrial applications.",
+    "Teknic Euchner products are made at our manufacturing facilities in Bangalore and Navi Mumbai. Bangalore has been our home since the joint venture began in 1989 with technology transfer from Euchner Germany. In 2013 we added Navi Mumbai, which produces M12 connectors and safety switch solenoids.",
+    "Production is backed by continual testing and computer controlled inspection, and every switch is tested before dispatch, including checks to IP67 protection. Our quality system is ISO 9001:2015 certified.",
+    "The result is consistency from the first unit to the thousandth, and products built around the practical needs of industrial applications.",
 ];
 
 export default function AboutManufacturing() {
@@ -48,7 +48,7 @@ export default function AboutManufacturing() {
                 />
             </div>
 
-            <div className="about-s5-card">
+            <div className="about-s5-card about-chg-5-card">
                 <span className="about-s5-corner about-s5-corner--tl" />
                 <span className="about-s5-corner about-s5-corner--tr" />
                 <span className="about-s5-corner about-s5-corner--bl" />
@@ -62,9 +62,12 @@ export default function AboutManufacturing() {
                     <span className="about-s1-tag-text">MANUFACTURING</span>
                 </div>
 
-                <h2 id="about-s5-title" className="about-s5-heading">
-                    <span>German Engineering Know-How.</span>{" "}
-                    <span>Indian Manufacturing Expertise.</span>
+                <h2
+                    id="about-s5-title"
+                    className="about-s5-heading about-chg-5-heading"
+                >
+                    <span>Precision Built in India.</span>{" "}
+                    <span>Tested Before It Ships.</span>
                 </h2>
 
                 <div className="about-s5-body">

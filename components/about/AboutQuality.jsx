@@ -3,19 +3,19 @@ const CARDS = [
         src: "/assets/about/about-s6-customer-satisfaction.jpg",
         alt: "Robotic arm and automated assembly line in a manufacturing facility",
         title: "Customer Satisfaction",
-        text: "Providing products and services designed to meet or exceed customer requirements and expectations.",
+        text: "We aim to build such confidence in our customers that Teknic Euchner becomes their clear & preferred choice. We listen to requirements, deliver on them reliably and support customers long after the order ships.",
     },
     {
         src: "/assets/about/about-s6-right-first-time.jpg",
         alt: "Engineer pointing at a control panel while a colleague looks on",
-        title: "Right-First-Time Quality",
-        text: "Working towards achieving the right quality first time and every time.",
+        title: "Right First Time Quality",
+        text: "Our goal is 100% right, first time and every time. Continual testing and computer controlled inspection help us catch issues early, and every product is checked before dispatch.",
     },
     {
         src: "/assets/about/about-s6-continuous-improvement.jpg",
         alt: "Team of engineers reviewing technical drawings around a table",
         title: "Continuous Improvement",
-        text: "Continually improving the effectiveness of our quality management system through the involvement of our organisation and suppliers.",
+        text: "We continually improve the effectiveness of our quality system through the total involvement of everyone in the organisation, including our suppliers.",
     },
 ];
 
@@ -41,15 +41,14 @@ export default function AboutQuality() {
 
                     <div className="about-s6-side">
                         <div className="red-line"></div>
-                        <div className="about-s6-intro">
+                        <div className="about-s6-intro about-chg-6-intro">
                             <p>
-                                For industrial components, quality is about more than meeting a
-                                specification. It is about delivering products and services that
-                                meet customer requirements and expectations.
-                            </p>
-                            <p>
-                                These principles reflect our commitment to consistent quality,
-                                reliable products and long-term customer confidence.
+                                For industrial components, quality means more than meeting a
+                                specification. Our quality policy is to provide products and
+                                services that meet and exceed customer requirements and
+                                expectations. Every Teknic Euchner product is built, tested and
+                                inspected with that standard in mind, under an ISO 9001:2015
+                                certified quality management system
                             </p>
                         </div>
                     </div>
@@ -67,7 +66,7 @@ export default function AboutQuality() {
                                 />
                                 <div className="about-s6-card-text">
                                     <h3 className="about-s6-card-title">{card.title}</h3>
-                                    <p className="about-s6-card-desc">{card.text}</p>
+                                    <p className="about-s6-card-desc about-chg-6-desc">{card.text}</p>
                                 </div>
                             </article>
                         ))}

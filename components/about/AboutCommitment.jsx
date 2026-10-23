@@ -13,19 +13,19 @@ export default function AboutCommitment() {
         <section className="about-s9-section" aria-labelledby="about-s9-title">
             <div className="about-s9-inner">
                 {/* ---------- Image ---------- */}
-                <div className="about-s9-media">
+                <div className="about-s9-media about-chg-9-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                         src="/assets/about/about-s9-commitment.jpg"
                         alt="Technician inspecting a lathe with a checklist on a tablet"
                         width="610"
-                        height="519"
+                        height="479"
                         decoding="async"
                     />
                 </div>
 
                 {/* ---------- Content ---------- */}
-                <div className="about-s9-content">
+                <div className="about-s9-content about-chg-9-content">
                     <div className="about-s9-head">
                         <div className="about-s1-tag">
                             <span className="about-s1-corner about-s1-corner--tl" />
@@ -35,7 +35,10 @@ export default function AboutCommitment() {
                             <span className="about-s1-tag-text">OUR COMMITMENT</span>
                         </div>
 
-                        <h2 id="about-s9-title" className="about-s9-heading">
+                        <h2
+                            id="about-s9-title"
+                            className="about-s9-heading about-chg-9-heading"
+                        >
                             <span>Reliable Products.</span>{" "}
                             <span>Practical Solutions.</span>
                         </h2>
@@ -43,19 +46,20 @@ export default function AboutCommitment() {
 
                     <div className="about-s9-body">
                         <div className="red-line"></div>
-                        <div className="about-s9-text">
+                        <div className="about-s9-text about-chg-9-text">
                             <p>
-                                Our commitment is to provide industrial control gear that meets
-                                customer requirements and supports reliable machine operation.
+                                Our commitment is simple: industrial control gear that meets
+                                your requirements and keeps your machines running. We build on
+                                Euchner Germany’s engineering heritage and Teknic India’s
+                                manufacturing experience to serve the changing needs of
+                                industry.
                             </p>
                             <p>
-                                We continue to build on the engineering heritage of Euchner
-                                Germany and the manufacturing experience of Teknic India to
-                                serve the changing requirements of industry.
-                            </p>
-                            <p>
-                                Our focus remains on quality, reliability and solutions that
-                                deliver value in practical industrial applications.
+                                Every product is made to perform in demanding conditions, and
+                                every customer can count on responsive support from selection
+                                to supply. Our focus stays on quality, reliability and
+                                solutions that deliver real value in practical industrial
+                                applications.
                             </p>
                         </div>
                     </div>
