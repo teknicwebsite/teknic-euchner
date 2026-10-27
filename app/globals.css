@@ -18006,3 +18006,71 @@ textarea.contact-s4-control {
     max-width: none;
   }
 }
+
+/* ============================================================
+   ABOUT S4 — TAP TO OPEN / TAP AGAIN TO CLOSE (tablet + phone)
+   Desktop (1101px and up) keeps the hover behaviour, untouched.
+   Closed = title only. Open (.is-open) = description slides open.
+   The selectors are longer than the hover rules on purpose, so a
+   "stuck" hover on touch screens can never open a tile by itself.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .about-s4-section .about-s4-grid.about-chg-4-grid {
+    align-items: start;
+    /* tablet: the tile next to it stays small */
+  }
+
+  .about-s4-section .about-s4-tile.about-chg-4-tile {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: 24px;
+    transition: padding-bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* closed: descriptions are in the layout but collapsed (so they can animate) */
+  .about-s4-section .about-s4-tile.about-chg-4-tile .about-chg-4-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
+  }
+
+  /* open */
+  .about-s4-section .about-s4-tile.about-chg-4-tile.is-open {
+    padding-bottom: calc(24px - 0.281 * 16px);
+  }
+
+  .about-s4-section .about-s4-tile.about-chg-4-tile.is-open .about-chg-4-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* Figma: open tile shows the red square in front */
+  .about-s4-section .about-s4-tile.is-open .about-s4-sq--grey {
+    animation: none;
+    transform: translate(3px, 2px);
+    z-index: 1;
+  }
+
+  .about-s4-section .about-s4-tile.is-open .about-s4-sq--red {
+    animation: none;
+    transform: translate(0, 0);
+    z-index: 2;
+  }
+
+  .about-s4-section .about-s4-tile.about-chg-4-tile:focus-visible {
+    outline: 2px solid #0f0f0f;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-s4-section .about-s4-tile.about-chg-4-tile,
+  .about-s4-section .about-s4-tile.about-chg-4-tile .about-chg-4-reveal {
+    transition: none;
+  }
+}

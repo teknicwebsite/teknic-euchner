@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 const APPLICATIONS = [
     {
         name: "Machine Positioning",
@@ -26,6 +30,11 @@ const APPLICATIONS = [
 ];
 
 export default function AboutApplications() {
+    // index of the open tile, or null when all are closed
+    const [openTile, setOpenTile] = useState(null);
+
+    const toggle = (i) => setOpenTile((cur) => (cur === i ? null : i));
+
     return (
         <section
             className="about-s4-section"
@@ -75,11 +84,21 @@ export default function AboutApplications() {
                         </p>
 
                         <ul className="about-s4-grid about-chg-4-grid">
-                            {APPLICATIONS.map(({ name, info }) => (
+                            {APPLICATIONS.map(({ name, info }, i) => (
                                 <li
-                                    className="about-s4-tile about-chg-4-tile"
+                                    className={`about-s4-tile about-chg-4-tile${openTile === i ? " is-open" : ""
+                                        }`}
                                     key={name}
                                     tabIndex={0}
+                                    role="button"
+                                    aria-expanded={openTile === i}
+                                    onClick={() => toggle(i)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" || e.key === " ") {
+                                            e.preventDefault();
+                                            toggle(i);
+                                        }
+                                    }}
                                 >
                                     <span className="about-s4-tile-corner about-s4-tile-corner--tl" />
                                     <span className="about-s4-tile-corner about-s4-tile-corner--tr" />
