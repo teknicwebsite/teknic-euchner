@@ -1,6 +1,6 @@
 const COLUMNS = [
     {
-        title: "Euchner Germany ( Pillar 1)",
+        title: "Euchner Germany",
         items: [
             {
                 lead: "1940:",
@@ -13,7 +13,7 @@ const COLUMNS = [
         ],
     },
     {
-        title: "Teknic India (Pillar 2)",
+        title: "Teknic India",
         items: [
             {
                 lead: "1970:",
@@ -26,7 +26,7 @@ const COLUMNS = [
         ],
     },
     {
-        title: "Teknic Euchner ( Pillar 3)",
+        title: "Teknic Euchner",
         items: [
             {
                 lead: "1989:",
@@ -54,7 +54,7 @@ export default function AboutHeritage() {
                         <span className="about-s1-corner about-s1-corner--tr" />
                         <span className="about-s1-corner about-s1-corner--bl" />
                         <span className="about-s1-corner about-s1-corner--br" />
-                        <span className="about-s1-tag-text">OUR HERITAGE TO BE CHANGED TO OUR HISTORY</span>
+                        <span className="about-s1-tag-text">OUR HISTORY</span>
                     </div>
 
                     <h2

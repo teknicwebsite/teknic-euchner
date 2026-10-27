@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const CARDS = [
     {
         src: "/assets/about/about-s6-customer-satisfaction.jpg",
@@ -73,9 +75,9 @@ export default function AboutQuality() {
                     </div>
 
                     <div className="about-s6-action">
-                        <a href="#" className="quality-button about-s6-button">
+                        <Link href="/quality-policy" className="quality-button about-s6-button">
                             View Our Quality Policy
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>

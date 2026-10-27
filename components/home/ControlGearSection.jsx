@@ -61,8 +61,7 @@ const products = [
         label: "Cable Connectors",
         href: "/products#cable-connectors",
         image: "/assets/home/control-gear-6.png",
-        // TODO: confirm against Figma whether this headline is intended.
-        heading: "Reliable non-contact detection for automated machines.",
+        heading: "Dependable connections for demanding environments.", // proposed copy, confirm with client
         desc: "Our sensor and actuator cables are designed for demanding applications, including energy-chain environments, with options suited to different installation requirements.",
         button: "Explore Cable Connectors",
     },
@@ -70,9 +69,8 @@ const products = [
         label: "STM Pro",
         href: "/products#stm-pro",
         image: "/assets/home/control-gear-7.png",
-        // TODO: STM PRO copy is not in the Figma or the video. Replace.
-        heading: "Reliable non-contact detection for automated machines.",
-        desc: "Our sensor and actuator cables are designed for demanding applications, including energy-chain environments, with options suited to different installation requirements.",
+        heading: "Compact safety switching. Maximum functionality.",
+        desc: "The STM Pro combines a compact design with guard-locking functionality, flexible installation and clear status indication for applications where machine safety matters.",
         button: "Explore STM Pro",
     },
 ];

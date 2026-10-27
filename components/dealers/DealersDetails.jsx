@@ -109,7 +109,10 @@ export default async function DealersDetails() {
 
                         <div className="dealers-s3-cards">
                             {b.dealers.map((raw, i) => {
-                                const d = USE_PLACEHOLDER ? { ...raw, ...PLACEHOLDER } : raw;
+                                const d =
+                                    USE_PLACEHOLDER && !String(raw.id).startsWith("wp-")
+                                        ? { ...raw, ...PLACEHOLDER }
+                                        : raw;
                                 const href = telHref(d.phone);
 
                                 return (
