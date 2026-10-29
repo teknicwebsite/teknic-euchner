@@ -2,10 +2,9 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
-// Items in the ABOUT dropdown. To add one later, add one line here.
+// Items in the COMPANY dropdown. To add one later, add one line here.
 // "key" must match the `page` value used by that page's Navbar.
 const ABOUT_MENU = [
-    { key: "overview", label: "Overview", href: "/overview" },
     { key: "quality-policy", label: "Quality Policy", href: "/quality-policy" },
 ];
 
@@ -22,7 +21,7 @@ export default function Navbar({ page = "home" }) {
     const toggleRef = useRef(null);
     const closeRef = useRef(null);
     const prevOpenRef = useRef(false);
-    const aboutActive = page === "about" || page === "overview" || page === "quality-policy";
+    const aboutActive = page === "overview" || page === "quality-policy";
     const [navSearch, setNavSearch] = useState("");
     const router = useRouter();
 
@@ -253,15 +252,15 @@ export default function Navbar({ page = "home" }) {
                     }}
                 >
                     <a
-                        href="/about"
+                        href="/overview"
                         className={aboutActive ? "about-link is-active" : "about-link"}
-                        aria-current={page === "about" ? "page" : undefined}
+                        aria-current={page === "overview" ? "page" : undefined}
                         aria-haspopup="true"
                         aria-expanded={aboutOpen}
                         aria-controls="about-menu"
                         onClick={handleAboutClick}
                     >
-                        <span>ABOUT</span>
+                        <span>COMPANY</span>
                         <span className="nav-arrow">› </span>
                     </a>
 
@@ -287,17 +286,7 @@ export default function Navbar({ page = "home" }) {
                     </button>
 
                     <ul className="nav-dropdown" id="about-menu">
-                        {/* Tablet only (display:none from 1101px up): keeps /about reachable */}
-                        <li className="nav-about-us">
-                            <a
-                                href="/about"
-                                className={page === "about" ? "is-active" : undefined}
-                                aria-current={page === "about" ? "page" : undefined}
-                                onClick={handleNavClick}
-                            >
-                                About Us
-                            </a>
-                        </li>
+
                         {ABOUT_MENU.map((item) => (
                             <li key={item.key}>
                                 <a

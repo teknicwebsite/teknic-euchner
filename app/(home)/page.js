@@ -1,12 +1,14 @@
 import HeroSection from "../../components/home/HeroSection";
-import AboutSection from "../../components/home/AboutSection";
+import AboutIntro from "../../components/about/AboutIntro";
+import AboutHeritage from "../../components/about/AboutHeritage";
 import DecadesSection from "../../components/home/DecadesSection";
 import ControlGearSection from "../../components/home/ControlGearSection";
-import WhyTeknicSection from "../../components/home/WhyTeknicSection";
-import DesignedSection from "../../components/home/DesignedSection";
-import GermanSection from "../../components/home/GermanSection";
-import QualitySection from "../../components/home/QualitySection";
+import AboutApplications from "../../components/about/AboutApplications";
+import AboutManufacturing from "../../components/about/AboutManufacturing";
+import AboutApproach from "../../components/about/AboutApproach";
+import AboutExperience from "../../components/about/AboutExperience";
 import CertificationsSection from "../../components/home/CertificationsSection";
+import AboutCta from "../../components/about/AboutCta";
 import FindSolutionSection from "../../components/home/FindSolutionSection";
 import Footer from "../../components/Footer";
 
@@ -15,14 +17,17 @@ export default function Home() {
         <>
             <main>
                 <HeroSection />
-                <AboutSection />
+                <AboutIntro />
+                <AboutHeritage />
                 <DecadesSection />
                 <ControlGearSection />
-                <WhyTeknicSection />
-                <DesignedSection />
-                <GermanSection />
-                <QualitySection />
+                <AboutApplications />
+                <AboutManufacturing />
+                <AboutExperience />
+                <AboutApproach />
+
                 <CertificationsSection />
+
                 <FindSolutionSection />
             </main>
             <Footer />

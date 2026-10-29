@@ -2,24 +2,11 @@ import Image from "next/image";
 import { getDealers } from "../../lib/dealers";
 import DealersBackButton from "./DealersBackButton";
 
-/* TEMPORARY: every dealer shows the same data.
-   Set to false when real dealer data is ready. */
-const USE_PLACEHOLDER = true;
-
-const PLACEHOLDER = {
-    name: "Simhapuri Technologies",
-    address:
-        "No.25/2/813, First Floor, Savithri Nagar, 8th Cross Rd,Vedayapalem, Nellore-524004",
-    contactPerson: "Mr. Mahesh",
-    phone: "9322251679",
-    tel: "022-22085553/22095882",
-    fax: "022-22085554",
-};
-
+// third value true = always shown, "N/A" when the dealer has no value
 const FIELDS = [
-    ["Address", "address"],
-    ["Contact person", "contactPerson"],
-    ["Phone", "phone"],
+    ["Address", "address", true],
+    ["Contact person", "contactPerson", true],
+    ["Phone", "phone", true],
     ["Tel", "tel"],
     ["Fax", "fax"],
 ];
@@ -108,15 +95,11 @@ export default async function DealersDetails() {
                         </div>
 
                         <div className="dealers-s3-cards">
-                            {b.dealers.map((raw, i) => {
-                                const d =
-                                    USE_PLACEHOLDER && !String(raw.id).startsWith("wp-")
-                                        ? { ...raw, ...PLACEHOLDER }
-                                        : raw;
+                            {b.dealers.map((d, i) => {
                                 const href = telHref(d.phone);
 
                                 return (
-                                    <article key={raw.id ?? `${b.id}-${i}`} className="dealers-s3-card">
+                                    <article key={d.id ?? `${b.id}-${i}`} className="dealers-s3-card">
 
                                         <div className="dealers-s3-card-top">
                                             <div className="dealers-s3-card-place">
@@ -136,10 +119,10 @@ export default async function DealersDetails() {
                                         </div>
 
                                         <dl className="dealers-s3-fields">
-                                            {FIELDS.filter(([, key]) => d[key]).map(([label, key]) => (
+                                            {FIELDS.filter(([, key, always]) => always || d[key]).map(([label, key]) => (
                                                 <div key={key} className="dealers-s3-field">
                                                     <dt className="dealers-s3-label">{label}</dt>
-                                                    <dd className="dealers-s3-value">{d[key]}</dd>
+                                                    <dd className="dealers-s3-value">{d[key] || "N/A"}</dd>
                                                 </div>
                                             ))}
                                         </dl>

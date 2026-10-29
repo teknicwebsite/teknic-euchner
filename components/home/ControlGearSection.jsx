@@ -36,7 +36,7 @@ const products = [
     {
         label: "Single Limit Switches — NK Series",
         href: "/products#single-limit-switches-nk-series",
-        image: "/assets/home/control-gear-5.png",
+        image: "/assets/home/control-gear-3.png",
         heading: "Compact. Robust. Built for dependable switching.",
         desc: "Designed to meet demanding industrial requirements, NK Limit Switches offer flexible actuation, robust construction and options suited to safety-related applications.",
         button: "Explore NK Limit Switches",
@@ -44,7 +44,7 @@ const products = [
     {
         label: "Precision Single and Multiple Limit Switches",
         href: "/products#precision-single-and-multiple-limit-switches",
-        image: "/assets/home/control-gear-3.png",
+        image: "/assets/home/control-gear-4.png",
         heading: "Engineered for accurate machine positioning.",
         desc: "Developed with decades of machine-tool expertise, these solutions provide reliable control and positioning for industrial machinery and equipment.",
         button: "Explore Precision Limit Switches",
@@ -52,7 +52,7 @@ const products = [
     {
         label: "Photoelectric Sensors",
         href: "/products#photoelectric-sensors",
-        image: "/assets/home/control-gear-4.png",
+        image: "/assets/home/control-gear-5.png",
         heading: "Detect with precision. Respond with confidence.",
         desc: "Our photoelectric sensors use light-based detection to support reliable object sensing and automation across a range of industrial applications.",
         button: "Explore Photoelectric Sensors",

@@ -2,8 +2,7 @@ export const QPOLICY_S1 = {
     tag: "OUR QUALITY POLICY",
     heading: ["Quality in Every", "Product"],
     paragraphs: [
-        "Quality is an important part of Teknic Euchner’s products, manufacturing processes and customer service.",
-        "We aim to maintain consistent quality and product standards while meeting customer requirements and expectations.",
+        "At Teknic Euchner, our policy is to deliver products and services that consistently meet and exceed the requirements and expectations of our customers.",
     ],
 };
 
@@ -11,8 +10,7 @@ export const QPOLICY_S2 = {
     tag: "WHAT WE AIM TO BE",
     heading: ["Meeting Requirements.", "Building Trust."],
     paragraphs: [
-        "Our policy is to provide customers with products and services that meet or exceed their requirements and expectations.",
-        "We focus on consistent quality so that customers can depend on Teknic Euchner products for their industrial applications.",
+        "At Teknic Euchner, our policy is to deliver products and services that consistently meet and exceed the requirements and expectations of our customers.",
     ],
     image: {
         src: "/assets/about/about-s2-engineer.jpg",
@@ -28,12 +26,12 @@ export const QPOLICY_S3 = {
         {
             icon: "people",
             title: "Customer Confidence",
-            text: "To build customer confidence through consistent quality and reliable products and services.",
+            text: "Build the kind of confidence in our customers that makes Teknic Euchner their clear and natural preference.",
         },
         {
             icon: "/assets/quality-policy/quality-policy-s3-quality-icon.svg",
             title: "Right-First-Time Quality",
-            text: "To achieve the required quality right first time and every time.",
+            text: "Achieve 100% right — first time, every time — in everything we manufacture and deliver.",
         },
     ],
 };
@@ -42,8 +40,7 @@ export const QPOLICY_S4 = {
     tag: "OUR COMMITMENT",
     heading: ["Quality Starts with", "Everyone"],
     paragraphs: [
-        "We are committed to complying with the requirements of our quality management system and continually improving its effectiveness.",
-        "This commitment involves all members of the organisation, including our suppliers, working together to maintain quality and improve our processes.",
+        "We are committed to complying with the requirements of our Quality Management System and to continually improving its effectiveness, through the total involvement of every member of our organization, including our suppliers.",
     ],
     photos: [
         {

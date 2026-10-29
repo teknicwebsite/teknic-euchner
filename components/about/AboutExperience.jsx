@@ -40,7 +40,7 @@ export default function AboutExperience() {
                         <span className="about-s4-corner about-s4-corner--tr" />
                         <span className="about-s4-corner about-s4-corner--bl" />
                         <span className="about-s4-corner about-s4-corner--br" />
-                        <span className="about-s4-tag-text">WHY TEKNIC</span>
+                        <span className="about-s4-tag-text">EXPERIENCE</span>
                     </div>
 
                     <h2 id="about-s8-title" className="about-s8-heading">

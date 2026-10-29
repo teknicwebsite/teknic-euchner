@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const QUICK_LINKS = [
     { label: "Home", href: "/#home", exact: true },
-    { label: "About", href: "/about", match: ["/about", "/overview", "/quality-policy"] },
+    { label: "Company", href: "/overview", match: ["/overview", "/quality-policy"] },
     { label: "Products", href: "/products", match: ["/products"] },
     { label: "Dealers", href: "/dealers", match: ["/dealers"] },
     { label: "Events", href: "/events", match: ["/events"] },

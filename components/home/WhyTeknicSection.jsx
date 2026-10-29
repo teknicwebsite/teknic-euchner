@@ -5,37 +5,36 @@
    Image files go in public/assets/. */
 const ROWS = [
     {
-        heading: "Built Around What Industry Needs.",
-        desc: "Industrial environments leave little room for uncertainty. That's why our approach combines engineering expertise, robust materials and manufacturing experience to create products designed for dependable performance.",
-        image: "/assets/home/why-industry-needs.png",
+        heading: "German technology, Indian manufacturing",
+        desc: "Direct technology transfer from EUCHNER, Germany's industrial safety engineering expertise, built and tested in-house across our Bangalore and Navi Mumbai facilities.",
+        image: "/assets/overview/sets-apart-german-technology.jpg",
+        position: "50% 35%",
     },
     {
-        heading: "Engineering Expertise",
-        desc: "Built on decades of experience and strengthened by Euchner Germany's engineering heritage.",
-        image: "/assets/home/why-engineering.png",
+        heading: "Three decades of precision engineering",
+        desc: "Serving the control gear needs of machine tool, automation, and industrial equipment manufacturers since 1989.",
+        image: "/assets/overview/sets-apart-precision-engineering.jpg",
+        position: "50% 50%",
     },
     {
-        heading: "Reliable Performance",
-        desc: "Products designed to deliver consistent operation in demanding industrial environments.",
-        image: "/assets/home/why-reliable.png",
+        heading: "Full-spectrum product range",
+        desc: "Inductive proximity switches, single and multiple limit switches, precision positioning switches, photoelectric sensors, M12 cable connectors, and solenoids for safety switch applications, all engineered to international standards.",
+        image: "/assets/overview/sets-apart-product-range.jpg",
+        position: "50% 65%",
     },
     {
-        heading: "Robust Construction",
-        desc: "Quality materials, precision manufacturing and application-focused design for long-term performance.",
-        image: "/assets/home/why-robust.png",
+        heading: "Rigorous quality standards",
+        desc: "IP67 protection across our range, CE/CSA/UL approvals, and switches rated for up to 50 million operating cycles.",
+        image: "/assets/overview/sets-apart-quality-standards.jpg",
+        position: "50% 50%",
     },
     {
-        heading: "Industry-Focused Solutions",
-        desc: "Products developed around the practical requirements of machines, automation systems and industrial equipment.",
-        image: "/assets/home/why-industry-focused.png",
-    },
-    {
-        heading: "Quality as a Standard",
-        desc: "Our commitment to quality extends from product development and manufacturing to customer service.",
-        image: "/assets/home/why-industry-needs.png",
+        heading: "A committed partner network",
+        desc: "Backed by a competent marketing setup and selling partners who understand industrial automation and safety needs on the ground.",
+        image: "/assets/overview/sets-apart-partner-network.jpg",
+        position: "50% 35%",
     },
 ];
-
 export default function WhyTeknicSection() {
     return (
         <section
@@ -45,7 +44,7 @@ export default function WhyTeknicSection() {
         >
             <div className="why-teknic-inner">
                 <h2 className="why-teknic-heading" id="why-teknic-heading">
-                    Why Teknic Euchner
+                    What Sets Us Apart
                 </h2>
 
                 <div className="why-teknic-stack">
@@ -70,6 +69,7 @@ export default function WhyTeknicSection() {
                                     width="383"
                                     height="190"
                                     decoding="async"
+                                    style={{ objectPosition: row.position }}
                                 />
                             </div>
                         </article>

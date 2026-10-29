@@ -5,27 +5,48 @@ import EventsOurEvents from "../../components/events/EventsOurEvents";
 import EventsGallerySection from "../../components/events/EventsGallerySection";
 import EventsCta from "../../components/events/EventsCta";
 import { EVENTS_S3, EVENTS_S4, EVENTS_S5, EVENTS_S6 } from "../../data/events";
+import { getEventPhotos } from "../../lib/events";
 
 export const metadata = {
     title: "Events | Teknic Euchner",
 };
 
-export default function EventsPage() {
+// If WordPress has photos for a category, show them.
+// If not, keep the 4 grey boxes from data/events.js.
+function withPhotos(content, photos) {
+    return photos.length > 0 ? { ...content, items: photos } : content;
+}
+
+export default async function EventsPage() {
+    const photos = await getEventPhotos();
+
     return (
         <>
             <Navbar page="events" />
             <main>
                 <EventsHero />
-                <EventsOurEvents />
-                <EventsGallerySection id="events-s3-title" theme="dark" content={EVENTS_S3} />
-                <EventsGallerySection id="events-s4-title" theme="light" content={EVENTS_S4} />
-                <EventsGallerySection id="events-s5-title" theme="dark" content={EVENTS_S5} />
-                <EventsGallerySection id="events-s6-title" theme="light" content={EVENTS_S6} />
+                <EventsOurEvents wpPhotos={photos.ourEvents} />
+                <EventsGallerySection
+                    id="events-s3-title"
+                    theme="dark"
+                    content={withPhotos(EVENTS_S3, photos.labourDay)}
+                />
+                <EventsGallerySection
+                    id="events-s4-title"
+                    theme="light"
+                    content={withPhotos(EVENTS_S4, photos.companyEvents)}
+                />
+                <EventsGallerySection
+                    id="events-s5-title"
+                    theme="dark"
+                    content={withPhotos(EVENTS_S5, photos.specialOccasions)}
+                />
+                <EventsGallerySection
+                    id="events-s6-title"
+                    theme="light"
+                    content={withPhotos(EVENTS_S6, photos.industryEvents)}
+                />
                 <EventsCta />
-                {/* Section 3: events-s3-labour-day-1.jpg to -4.jpg */}
-                {/* Section 4: events-s4-company-events-1.jpg to -4.jpg */}
-                {/* Section 5: events-s5-special-occasions-1.jpg to -4.jpg */}
-                {/* Section 6: events-s6-industry-events-1.jpg to -4.jpg */}
             </main>
             <Footer />
         </>

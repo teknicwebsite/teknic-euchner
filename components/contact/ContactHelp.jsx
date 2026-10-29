@@ -7,7 +7,7 @@ const CARDS = [
     {
         icon: "/assets/contact/contact-s2-phone.svg",
         title: "Bangalore",
-        value: "+91 (080) 28520713",
+        value: "+91 (080) 28520713 / 28522717",
     },
     {
         icon: "/assets/contact/contact-s2-phone.svg",
@@ -41,9 +41,8 @@ export default function ContactHelp() {
                     <div className="contact-s2-side">
                         <div className="red-line" aria-hidden="true" />
                         <p className="contact-s2-intro">
-                            Whether you need product information, application
-                            support or details about our dealer network, our
-                            team is available to help.
+                            We'd love to hear from you. Whether you have a technical query, need a custom quote, or want
+                            to discuss a project, our team is here to help.
                         </p>
                     </div>
                 </div>

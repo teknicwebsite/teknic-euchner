@@ -1,5 +1,12 @@
 const LOCATIONS = [
     {
+        title: "Head Office",
+        lines: [
+            "No. 36, SNS Chambers,",
+            "239, Sankey Road, Bangalore, Karnataka 560080",
+        ],
+    },
+    {
         title: "Bangalore",
         lines: [
             "5th Cross Road, Electronics City Phase 1,",
@@ -13,13 +20,7 @@ const LOCATIONS = [
             "Mahape, Navi Mumbai, Maharashtra 400710",
         ],
     },
-    {
-        title: "Head Office",
-        lines: [
-            "No. 36, SNS Chambers,",
-            "239, Sankey Road, Bangalore, Karnataka 560080",
-        ],
-    },
+
 ];
 
 export default function ContactLocations() {

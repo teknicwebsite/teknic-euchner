@@ -322,7 +322,7 @@ export default function DealersFinder({ initialData = { regions: [] } }) {
                         if (placeMatch) return c;
 
                         const dealers = (c.dealers || []).filter((d) =>
-                            [d.name, d.address, d.contactPerson, d.phone, d.tel, d.email].some((v) =>
+                            [d.name, d.address, d.contactPerson, d.phone, d.tel].some((v) =>
                                 (v || "").toLowerCase().includes(q)
                             )
                         );

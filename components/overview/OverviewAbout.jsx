@@ -38,7 +38,7 @@ export default function OverviewAbout() {
             <div className="overview-s2-inner">
                 <div className="overview-s2-left">
                     <h2 id="overview-s2-title" className="about-s2-heading">
-                        About Teknic Euchner
+                        About Us
                     </h2>
 
                     <div className="about-s2-body">
@@ -46,28 +46,40 @@ export default function OverviewAbout() {
 
                         <div className="about-s2-text">
                             <p>
-                                Teknic Euchner Electronics Pvt. Ltd. is a family-driven
-                                company and a pioneer in the control gear industry in India
-                                since 1989.
+                                Teknic Euchner Electronics Pvt. Ltd. is the Indian joint
+                                venture between Euchner, Germany, a specialist in industrial
+                                safety engineering and Teknic India, founded in 1970 by the
+                                Late Mr. Shyam Jaising to develop high-quality
+                                electromechanical products.
                             </p>
                             <p>
-                                Founded by the late Mr. Shyam Jaising, the company was built
-                                around a commitment to quality, engineering expertise and
-                                reliable industrial products. Today, under the leadership of
-                                Mr. Rajesh Jaising, Managing Director, Teknic Euchner
-                                continues to build on this foundation while responding to the
-                                evolving requirements of modern industry.
+                                The joint venture was approved by the Government of India in
+                                1989, bringing Euchner’s German engineering know-how directly
+                                into our Bangalore manufacturing facility. We began by
+                                manufacturing inductive proximity switches and
+                                single/multiple limit switches, and have since grown our
+                                range over three decades to include photoelectric sensors and
+                                industrial cable connectors. In 2013, we expanded our
+                                manufacturing footprint with a second facility in Navi
+                                Mumbai, dedicated to producing M12 connectors for sensor
+                                applications and solenoids used in safety switch applications.
                             </p>
                             <p>
-                                With decades of industrial experience, Teknic Euchner
-                                combines engineering know-how, manufacturing expertise and a
-                                customer-focused approach to provide reliable control gear
-                                and sensing solutions for machines, machine tools and
-                                industrial equipment.
+                                Today, under the leadership of Managing Director Mr. Rajesh
+                                Jaising, Teknic Euchner remains a family-driven business that
+                                combines German precision safety engineering with Indian
+                                manufacturing scale. Every product, from our EN 50041/EN
+                                50047-compliant limit switches to our IP67-rated proximity
+                                sensors, is built on our founding buzzword: reliability,
+                                precision, and quality, backed by continual testing and
+                                computer-controlled inspection systems.
                             </p>
                             <p>
-                                Our journey is built on quality, continuous improvement and a
-                                commitment to serving the practical requirements of industry.
+                                From our first switch off the line in 1989 to the full
+                                product family we manufacture today across two dedicated
+                                facilities, Teknic Euchner remains your trusted partner for
+                                control gear and safety engineering solutions that perform
+                                reliably, however demanding the conditions.
                             </p>
                         </div>
                     </div>
