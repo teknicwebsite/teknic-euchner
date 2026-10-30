@@ -3,9 +3,9 @@ import ContactHero from "../../components/contact/ContactHero";
 import ContactHelp from "../../components/contact/ContactHelp";
 import ContactLocations from "../../components/contact/ContactLocations";
 import Footer from "../../components/Footer";
-import ContactEnquiry from "../../components/contact/ContactEnquiry";
+//import ContactEnquiry from "../../components/contact/ContactEnquiry";//
 import ContactTeam from "../../components/contact/ContactTeam";
-import ContactCta from "../../components/contact/ContactCta";
+//*import ContactCta from "../../components/contact/ContactCta";//
 import ContactFindProduct from "../../components/contact/ContactFindProduct";
 export const metadata = {
     title: "Contact Us | Teknic Euchner",
@@ -19,9 +19,9 @@ export default function ContactPage() {
                 <ContactHero />
                 <ContactHelp />
                 <ContactLocations />
-                <ContactEnquiry />
+                {/* <ContactEnquiry />*/}
                 <ContactTeam />
-                <ContactCta />
+                {/* <ContactCta />*/}
                 <ContactFindProduct />
             </main>
             <Footer />

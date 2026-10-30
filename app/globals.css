@@ -36498,3 +36498,133 @@ textarea.contact-s4-control {
     font-size: min(25.4px, calc((100cqw - 40px) / 13.2));
   }
 }
+
+/* ============================================================
+   404 PAGE — NOT FOUND
+   Figma (1440): hero 1440 x 800 (same background and black 20%
+   overlay as the Contact hero). Content block 469 wide, top 265,
+   centred, gap 50: text group (gap 40: "404" IBM Plex Mono 500
+   200px, cap height 140 + paragraph 16px, 2 lines = 32) + button
+   176 x 60. Total 322.
+   Reuses .about-s1-hero, .contact-s1-hero (overlay) and
+   .quality-button + .about-s6-button (red button, cut corner,
+   shine hover). Static section.
+   ============================================================ */
+
+.about-s1-hero.notfound-hero {
+  height: 800px;
+}
+
+.notfound-content {
+  position: absolute;
+  z-index: 1;
+  top: 265px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 469px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+
+.notfound-text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* line-height 1, cap-height trim (Plex Mono): 140px at 200px */
+.notfound-code {
+  margin: -0.177em 0 -0.125em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 200px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.notfound-message {
+  width: 100%;
+  margin: -0.327em 0 -0.275em;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Figma breaks the text after "moved." */
+.notfound-message span {
+  display: block;
+}
+
+.notfound-hero .notfound-button {
+  flex: none;
+}
+
+/* Keyboard focus (not in Figma): drawn inside, because clip-path
+   would cut an outside outline */
+.notfound-hero .notfound-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+
+/* ---------- Tablet + phone ---------- */
+
+@media (max-width: 1100px) {
+  .about-s1-hero.notfound-hero {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 640px;
+    padding: 200px var(--r-pad-x) 120px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .notfound-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 469px;
+  }
+
+  .notfound-code {
+    font-size: clamp(120px, 26vw, 200px);
+  }
+
+  /* the shared .quality-button tablet rule left-aligns it: centre it here */
+  .notfound-hero .notfound-button {
+    order: 0;
+    align-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-s1-hero.notfound-hero {
+    min-height: 560px;
+    padding: 160px var(--r-pad-x) 80px;
+  }
+
+  /* text flows as one paragraph on narrow screens */
+  .notfound-message span {
+    display: inline;
+  }
+
+  /* button full width, same as the other phone pages */
+  .notfound-hero .notfound-button {
+    align-self: stretch;
+    width: 100%;
+  }
+}
