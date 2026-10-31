@@ -24,6 +24,7 @@ export const PRODUCTS = [
         title: "Inductive Proximity Switches",
         subtitle: "Built for extreme conditions",
         image: "/assets/home/control-gear-1.png",
+        catalogue: "/catalogues/inductive-proximity-switches.pdf",
         paragraphs: [
             "Teknic Euchner’s Inductive Proximity Switches are solid-state, non-contact sensing devices that detect metallic targets without physical touch — eliminating mechanical wear and giving you maintenance-free, bounce-free switching signals even under continuous, high-speed cycling.",
             "Manufactured in Bangalore & Navi Mumbai with technology transfer from EUCHNER, Germany — a company that built the world’s first multiple limit switch back in 1952 — these switches connect directly into both conventional relay systems and modern electronic/PLC control architectures. Every switch is rated to IP67 (DIN 40050), operates reliably from -25°C to +70°C, and comes with built-in short-circuit, reverse-polarity, and transient-voltage protection as standard.",
@@ -74,6 +75,7 @@ export const PRODUCTS = [
         number: "02",
         title: "Single Limit Switch - NG Series",
         subtitle: "Precision, reliability and versatility",
+        catalogue: "/catalogues/single-limit-switch-ng-series.pdf",
         image: "/assets/home/control-gear-2.png",
         // Figma: photo 531 x 354 at left 32 / top 23.5 inside the 595 x 400 box
         imageInset: { top: 23.5, right: 32, bottom: 22.5, left: 32 },
@@ -123,6 +125,7 @@ export const PRODUCTS = [
         number: "03",
         title: "Single Limit Switch - NK Series",
         subtitle: "Precision, reliability and versatility",
+        catalogue: "/catalogues/single-limit-switch-nk-series.pdf",
         image: "/assets/home/control-gear-3.png",
         // TODO: send the Figma image Properties for 03 (size, left, top) to set imageInset.
         paragraphs: [
@@ -169,6 +172,7 @@ export const PRODUCTS = [
         number: "04",
         title: "Precision Single and Multiple Limit Switches",
         subtitle: "Precision and know-how, the basis for your confidence",
+        catalogue: "/catalogues/precision-single-multiple-limit-switches.pdf",
         image: "/assets/home/control-gear-4.png",
         // Estimated from the Figma screenshot (selection box). Send the Properties to confirm.
         imageInset: { top: 21, right: 43, bottom: 23, left: 45 },
@@ -264,6 +268,7 @@ export const PRODUCTS = [
         title: "Photoelectric Sensors",
         subtitle: "Precision light-based sensing for automation",
         image: "/assets/home/control-gear-5.png",
+        catalogue: "/catalogues/photoelectric-sensors.pdf",
         paragraphs: [
             "Teknic Euchner’s Photoelectric Sensors use an emitter-receiver light principle — infrared or red light is emitted, interrupted or reflected by a target, and the resulting change in the light signal is converted into a clean electrical switching output. They’re immune to ambient light interference and offer stock-reduction flexibility, since the standard programmable versions are easily interchangeable with most sensors available on the market.",
             "Available in direct reflection, reflector, polarized-reflector, and thru-beam emitter/receiver configurations, these sensors are built for presence detection, counting, and position control across automation applications, and are compatible with most logic programmers/PLCs.",
@@ -390,6 +395,7 @@ export const PRODUCTS = [
         number: "07",
         title: "STM Pro: Safety Switch",
         subtitle: "More than safety. Versatile and compact.",
+        catalogue: "/catalogues/stm-pro.pdf",
         image: "/assets/home/control-gear-7.png",
         // estimated from Figma: product is about 1.6x larger
         imageScale: 1.6,

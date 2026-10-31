@@ -87,13 +87,23 @@ export default function ProductsBlock({ product, infoHeading, buttonLabel }) {
                     <p className="products-s2-sub">{product.subtitle}</p>
                 </div>
 
-                {/* no link yet (target is added at the end of the project) */}
-                <button
-                    type="button"
-                    className="quality-button about-s6-button products-s2-button"
-                >
-                    {buttonLabel}
-                </button>
+                {product.catalogue ? (
+                    <a
+                        href={product.catalogue}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="quality-button about-s6-button products-s2-button"
+                    >
+                        {buttonLabel}
+                    </a>
+                ) : (
+                    <button
+                        type="button"
+                        className="quality-button about-s6-button products-s2-button"
+                    >
+                        {buttonLabel}
+                    </button>
+                )}
             </div>
 
             {/* image + information */}
