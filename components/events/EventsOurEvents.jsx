@@ -2,10 +2,9 @@ import EventsSectionHeader from "./EventsSectionHeader";
 import EventsStrip from "./EventsStrip";
 import { EVENTS_S2 } from "../../data/events";
 
-// The scrolling strip is built for a fixed number of photos
-// (8 now), or the loop would jump. So it always shows exactly that many:
-// new WordPress photos first, then the existing ones fill the rest.
-const STRIP_COUNT = EVENTS_S2.photos.length;
+// The strip animation (CSS) moves exactly 8 photos per loop,
+// so the strip must always get exactly 8 photos.
+const STRIP_COUNT = 8;
 
 export default function EventsOurEvents({ wpPhotos = [] }) {
     const fromWordPress = wpPhotos.map((p) => ({
@@ -13,7 +12,14 @@ export default function EventsOurEvents({ wpPhotos = [] }) {
         alt: p.alt || "",
     }));
 
-    const photos = [...fromWordPress, ...EVENTS_S2.photos].slice(0, STRIP_COUNT);
+    // Fewer than 8 photos: repeat them to fill 8. More than 8: the newest 8 show.
+    const photos =
+        fromWordPress.length === 0
+            ? []
+            : Array.from(
+                { length: STRIP_COUNT },
+                (_, i) => fromWordPress[i % fromWordPress.length]
+            );
 
     return (
         <section className="events-s2-section" aria-labelledby="events-s2-title">
@@ -25,7 +31,7 @@ export default function EventsOurEvents({ wpPhotos = [] }) {
                     paragraphs={EVENTS_S2.paragraphs}
                 />
 
-                <EventsStrip items={photos} />
+                {photos.length > 0 ? <EventsStrip items={photos} /> : null}
             </div>
         </section>
     );

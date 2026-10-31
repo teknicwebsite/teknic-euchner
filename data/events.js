@@ -6,16 +6,7 @@ export const EVENTS_S2 = {
         "Take a look at some of the celebrations and activities from Teknic Euchner.",
     ],
     // Add the real description in "alt" for each photo when you have it.
-    photos: [
-        { src: "/assets/events/events-s2-01.jpg", alt: "" },
-        { src: "/assets/events/events-s2-02.jpg", alt: "" },
-        { src: "/assets/events/events-s2-03.jpg", alt: "" },
-        { src: "/assets/events/events-s2-04.jpg", alt: "" },
-        { src: "/assets/events/events-s2-05.jpg", alt: "" },
-        { src: "/assets/events/events-s2-06.jpg", alt: "" },
-        { src: "/assets/events/events-s2-07.jpg", alt: "" },
-        { src: "/assets/events/events-s2-08.jpg", alt: "" },
-    ],
+    photos: [],
 };
 
 export const EVENTS_S3 = {
