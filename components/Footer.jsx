@@ -126,7 +126,7 @@ export default function Footer() {
                                 </a>
 
                                 <a
-                                    href="#"
+                                    href="https://in.linkedin.com/company/teknic-euchner-electronics-private-limited"
                                     className="footer-social-btn"
                                     aria-label="LinkedIn"
                                     target="_blank"
@@ -143,7 +143,7 @@ export default function Footer() {
                                 </a>
 
                                 <a
-                                    href="#"
+                                    href="https://www.instagram.com/tekniceuchner/"
                                     className="footer-social-btn"
                                     aria-label="Instagram"
                                     target="_blank"
