@@ -326,7 +326,8 @@ export default function Navbar({ page = "home" }) {
                 >
                     EVENTS
                 </a>
-                <a
+
+                {/*<a
                     href="/contact"
                     className={page === "contact" ? "is-active" : undefined}
                     aria-current={page === "contact" ? "page" : undefined}
@@ -334,6 +335,7 @@ export default function Navbar({ page = "home" }) {
                 >
                     CONTACT
                 </a>
+                    */}
 
                 {renderSearch("nav-search")}
 

@@ -4,7 +4,7 @@ import OverviewHero from "../../components/overview/OverviewHero";
 import OverviewAbout from "../../components/overview/OverviewAbout";
 
 {/* import OverviewTeam from "../../components/overview/OverviewTeam";*/ }
-import OverviewCertifications from "../../components/overview/OverviewCertifications";
+// import OverviewCertifications from "../../components/overview/OverviewCertifications";
 
 import OverviewClients from "../../components/overview/OverviewClients";
 import OverviewCommitment from "../../components/overview/OverviewCommitment";
@@ -31,7 +31,7 @@ export default function OverviewPage() {
 
 
                 <OverviewClients />
-                <OverviewCertifications />
+                {/* <OverviewCertifications /> */}
                 <OverviewExperience />
 
                 <OverviewCommitment />

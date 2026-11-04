@@ -7,14 +7,14 @@ const LOCATIONS = [
         ],
     },
     {
-        title: "Bangalore",
+        title: "Bangalore Office",
         lines: [
             "5th Cross Road, Electronics City Phase 1,",
             "Electronic City, Bengaluru, Karnataka 560100",
         ],
     },
     {
-        title: "Mumbai",
+        title: "Mumbai Office",
         lines: [
             "EL 77, Electronic Zone, MIDC Industrial Area,",
             "Mahape, Navi Mumbai, Maharashtra 400710",
