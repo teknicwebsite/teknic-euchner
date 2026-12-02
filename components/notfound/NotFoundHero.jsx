@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageHeroBg from "../ui/PageHeroBg";
 
 export default function NotFoundHero() {
     return (
@@ -6,6 +7,7 @@ export default function NotFoundHero() {
             className="about-s1-hero contact-s1-hero notfound-hero"
             aria-labelledby="notfound-title"
         >
+            <PageHeroBg />
             <div className="notfound-content">
                 <div className="notfound-text">
                     <h1 id="notfound-title" className="notfound-code">

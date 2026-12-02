@@ -1,9 +1,12 @@
+import PageHeroBg from "../ui/PageHeroBg";
+
 export default function OverviewHero() {
     return (
         <section
             className="about-s1-hero contact-s1-hero"
             aria-labelledby="overview-s1-title"
         >
+            <PageHeroBg />
             <div className="about-s1-content">
                 <div className="about-s1-tag">
                     <span className="about-s1-corner about-s1-corner--tl" />

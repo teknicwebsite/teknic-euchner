@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const APPLICATIONS = [
     {
@@ -71,10 +72,13 @@ export default function AboutApplications() {
                 {/* ---------- Bottom row: image | applications ---------- */}
                 <div className="about-s4-bottom about-chg-4-bottom">
                     <div className="about-s4-media about-chg-4-media">
-                        <img
+                        <Image
                             className="about-chg-4-img"
                             src="/assets/about/about-s4-control-gear.webp"
                             alt="Technician connecting a cable to an industrial control panel"
+                            width={736}
+                            height={1096}
+                            sizes="(max-width: 1100px) 100vw, 615px"
                         />
                     </div>
 

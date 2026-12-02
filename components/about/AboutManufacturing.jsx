@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 const PARAGRAPHS = [
     "Teknic Euchner products are made at our manufacturing facilities in Bangalore and Navi Mumbai. Bangalore has been our home since the joint venture began in 1989 with technology transfer from Euchner Germany. In 2013 we added Navi Mumbai, which produces M12 connectors and safety switch solenoids.",
@@ -42,9 +43,12 @@ export default function AboutManufacturing() {
             aria-labelledby="about-s5-title"
         >
             <div className="about-s5-media" aria-hidden="true">
-                <img
+                <Image
                     src="/assets/about/about-s5-manufacturing-bg.webp"
                     alt=""
+                    width={1713}
+                    height={895}
+                    sizes="100vw"
                 />
             </div>
 

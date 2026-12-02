@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 /* Image files in public/assets/home:
@@ -89,9 +90,30 @@ function scrollToElement(el) {
 export default function ControlGearSection() {
     const [active, setActive] = useState(0);
     const [duration, setDuration] = useState(0.5);
+    const [nearViewport, setNearViewport] = useState(false);
     const activeRef = useRef(0);
+    const sectionRef = useRef(null);
     const listRef = useRef(null);
     const detailRef = useRef(null);
+
+    useEffect(() => {
+        const el = sectionRef.current;
+        if (!el || typeof IntersectionObserver === "undefined") {
+            setNearViewport(true);
+            return;
+        }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    setNearViewport(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "600px 0px" }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
 
     const select = (index) => {
         if (index === activeRef.current) return;
@@ -113,7 +135,7 @@ export default function ControlGearSection() {
     const handleBack = () => scrollToElement(listRef.current);
 
     return (
-        <section id="control-gear" className="control-gear">
+        <section id="control-gear" ref={sectionRef} className="control-gear">
             <div className="control-gear-inner">
                 <div className="control-gear-row">
                     <h2 className="control-gear-heading">
@@ -168,13 +190,15 @@ export default function ControlGearSection() {
                                     <span className="cg-corner cg-corner-bl"></span>
                                     <span className="cg-corner cg-corner-br"></span>
 
-                                    <img
+                                    <Image
                                         src={product.image}
                                         alt={product.label}
+                                        width={628}
+                                        height={300}
+                                        sizes="(max-width: 1100px) 100vw, 628px"
                                         className="control-gear-image"
-                                        loading="eager"
-                                        decoding="async"
-                                        draggable="false"
+                                        loading={nearViewport ? "eager" : "lazy"}
+                                        draggable={false}
                                     />
                                 </div>
 

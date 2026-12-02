@@ -1,9 +1,12 @@
+import PageHeroBg from "../ui/PageHeroBg";
+
 export default function DealersHero() {
     return (
         <section
             className="about-s1-hero contact-s1-hero"
             aria-labelledby="dealers-s1-title"
         >
+            <PageHeroBg />
             <div className="contact-s1-content">
                 <div className="dealers-s1-left">
                     <div className="about-s1-tag">

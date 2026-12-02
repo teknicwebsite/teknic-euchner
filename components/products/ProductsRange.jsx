@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, Suspense } from "react";
+import { useCallback, useEffect, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductsBlock from "./ProductsBlock";
 import { PRODUCTS, RANGE } from "../../data/products";
@@ -69,41 +69,38 @@ function Chevron() {
     );
 }
 
-function ProductsRangeInner() {
+function ProductsSearchParamsSync({ onUrlQuery }) {
     const searchParams = useSearchParams();
+    const prevUrlQRef = useRef(null);
+
+    useEffect(() => {
+        const urlQ = searchParams.get("q") || "";
+        if (urlQ && prevUrlQRef.current !== urlQ) {
+            prevUrlQRef.current = urlQ;
+            onUrlQuery(urlQ);
+        } else if (!urlQ) {
+            prevUrlQRef.current = "";
+        }
+    }, [searchParams, onUrlQuery]);
+
+    return null;
+}
+
+export default function ProductsRange() {
     const [query, setQuery] = useState("");
     const [selected, setSelected] = useState(ALL);
     const [open, setOpen] = useState(false);
     const [activeIdx, setActiveIdx] = useState(0);
     const fieldRef = useRef(null);
     const sectionRef = useRef(null);
-    const didScrollRef = useRef(false);
 
-    // On first mount, read ?q from the URL and pre-fill the search.
-    // Only fires once; subsequent client-side query changes are ignored here.
-    useEffect(() => {
-        const urlQ = searchParams.get("q");
-        if (urlQ) {
-            setQuery(urlQ);
-            setSelected(ALL);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []); // run once on mount
-
-    // Smooth-scroll to this section whenever a ?q param lands us here
-    // (either on initial load or after navigation). Guard with a ref so
-    // we only scroll once per fresh URL-driven search.
-    useEffect(() => {
-        const urlQ = searchParams.get("q");
-        if (urlQ && sectionRef.current && !didScrollRef.current) {
-            didScrollRef.current = true;
-            // requestAnimationFrame lets the DOM settle before scrolling
-            requestAnimationFrame(() => {
-                sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-        }
-        if (!urlQ) didScrollRef.current = false;
-    }, [searchParams]);
+    const handleUrlQuery = useCallback((urlQ) => {
+        setQuery(urlQ);
+        setSelected(ALL);
+        requestAnimationFrame(() => {
+            sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    }, []);
 
     const total = PRODUCTS.length;
 
@@ -179,6 +176,9 @@ function ProductsRangeInner() {
 
     return (
         <section ref={sectionRef} className="products-s2-section" aria-labelledby="products-s2-heading">
+            <Suspense fallback={null}>
+                <ProductsSearchParamsSync onUrlQuery={handleUrlQuery} />
+            </Suspense>
             <div className="products-s2-inner">
                 <div className="products-s2-head">
                     <div className="about-s4-tag">
@@ -299,13 +299,5 @@ function ProductsRangeInner() {
                 </div>
             </div>
         </section>
-    );
-}
-
-export default function ProductsRange() {
-    return (
-        <Suspense fallback={null}>
-            <ProductsRangeInner />
-        </Suspense>
     );
 }

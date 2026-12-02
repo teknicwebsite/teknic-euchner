@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { QPOLICY_S2 } from "../../data/quality-policy";
 
 export default function QualityPolicyIntro() {
@@ -31,7 +32,13 @@ export default function QualityPolicyIntro() {
                 </div>
 
                 <div className="qpolicy-s2-media">
-                    <img src={QPOLICY_S2.image.src} alt={QPOLICY_S2.image.alt} />
+                    <Image
+                        src={QPOLICY_S2.image.src}
+                        alt={QPOLICY_S2.image.alt}
+                        width={736}
+                        height={736}
+                        sizes="(max-width: 1100px) 100vw, 600px"
+                    />
                 </div>
             </div>
         </section>

@@ -1,15 +1,17 @@
 /* Static section. The photo is reused from the About page (no new file).
    The buttons do not navigate yet: wire them up at the end. */
+import Image from "next/image";
 import Link from "next/link";
 export default function ContactFindProduct() {
     return (
         <section className="contact-s7-section" aria-labelledby="contact-s7-title">
             <div className="contact-s7-inner">
                 <div className="contact-s7-media">
-                    <img
+                    <Image
                         src="/assets/about/about-s9-commitment.webp"
-                        width="1024"
-                        height="1024"
+                        width={1024}
+                        height={1024}
+                        sizes="(max-width: 1100px) 100vw, 610px"
                         alt="Technician holding a tablet beside a lathe machine"
                     />
                 </div>

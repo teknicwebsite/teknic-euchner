@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 export default function OverviewAbout() {
     const sectionRef = useRef(null);
@@ -86,14 +87,20 @@ export default function OverviewAbout() {
                 </div>
 
                 <div className="overview-s2-media">
-                    <img
+                    <Image
                         className="overview-s2-photo overview-s2-photo--1"
-                        src="/assets/overview/overview-s2-facility-1.webp" width="736" height="1308"
+                        src="/assets/overview/overview-s2-facility-1.webp"
+                        width={736}
+                        height={1308}
+                        sizes="(max-width: 1100px) 46vw, 275px"
                         alt="Trucks and workers at an industrial warehouse loading dock"
                     />
-                    <img
+                    <Image
                         className="overview-s2-photo overview-s2-photo--2"
-                        src="/assets/overview/overview-s2-facility-2.webp" width="1024" height="1024"
+                        src="/assets/overview/overview-s2-facility-2.webp"
+                        width={1024}
+                        height={1024}
+                        sizes="(max-width: 1100px) 46vw, 275px"
                         alt="Aerial view of an industrial manufacturing facility"
                     />
                 </div>

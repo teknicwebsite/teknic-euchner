@@ -62,6 +62,8 @@ export default function ContactTeam() {
                                     alt=""
                                     width="14"
                                     height="20"
+                                    loading="lazy"
+                                    decoding="async"
                                 />
                             </span>
 

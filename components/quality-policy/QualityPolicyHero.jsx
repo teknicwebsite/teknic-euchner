@@ -1,4 +1,5 @@
 import { QPOLICY_S1 } from "../../data/quality-policy";
+import PageHeroBg from "../ui/PageHeroBg";
 
 export default function QualityPolicyHero() {
     return (
@@ -6,6 +7,7 @@ export default function QualityPolicyHero() {
             className="about-s1-hero contact-s1-hero"
             aria-labelledby="qpolicy-s1-title"
         >
+            <PageHeroBg />
             <div className="contact-s1-content products-s1-content">
                 <div className="dealers-s1-left">
                     <div className="about-s1-tag">

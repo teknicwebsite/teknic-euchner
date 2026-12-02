@@ -40,6 +40,8 @@ export default function EventsStrip({ items = [] }) {
                                 <img
                                     src={item.src}
                                     alt={item.alt || ""}
+                                    loading="lazy"
+                                    decoding="async"
                                     draggable={false}
                                 />
                             ) : null}
@@ -54,7 +56,13 @@ export default function EventsStrip({ items = [] }) {
                             aria-hidden="true"
                         >
                             {item.src ? (
-                                <img src={item.src} alt="" draggable={false} />
+                                <img
+                                    src={item.src}
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable={false}
+                                />
                             ) : null}
                         </div>
                     ))}

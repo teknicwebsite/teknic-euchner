@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /* No "use client" and no scroll code: the stacking is pure CSS (position: sticky),
    the same as the Home "Why Teknic Euchner" section.
    Images are the existing Home files in /public/assets/. */
@@ -5,27 +7,27 @@ const ROWS = [
     {
         heading: "German Engineering Know-How",
         desc: "Technology and design expertise from Euchner Germany, a specialist in industrial safety engineering, brought to India through a joint venture since 1989.",
-        image: "/assets/home/why-industry-needs.png",
+        image: "/assets/home/why-industry-needs.webp",
     },
     {
         heading: "Indian Manufacturing Expertise",
         desc: "Over three decades of manufacturing experience, with facilities in Bangalore and Navi Mumbai built to serve the needs of Indian industry.",
-        image: "/assets/home/why-engineering.png",
+        image: "/assets/home/why-engineering.webp",
     },
     {
         heading: "A Complete Control Gear Range",
         desc: "Limit switches, inductive proximity switches, photoelectric sensors, cable connectors and safety switch components from a single source.",
-        image: "/assets/home/why-reliable.png",
+        image: "/assets/home/why-reliable.webp",
     },
     {
         heading: "Certified and Compliant",
         desc: "ISO 9001:2015 certified quality, UL and CSA approvals, and products built to EN and IEC standards with IP67 protection.",
-        image: "/assets/home/why-robust.png",
+        image: "/assets/home/why-robust.webp",
     },
     {
         heading: "Trusted Across Industries",
         desc: "Used by manufacturers in machine tools, packaging, automotive and material handling, and supported by regional marketing contacts and a dealer network across India.",
-        image: "/assets/home/why-industry-focused.png",
+        image: "/assets/home/why-industry-focused.webp",
     },
 ];
 
@@ -65,13 +67,12 @@ export default function AboutExperience() {
                             </div>
 
                             <div className="why-teknic-media">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                     src={row.image}
                                     alt=""
-                                    width="383"
-                                    height="190"
-                                    decoding="async"
+                                    width={383}
+                                    height={190}
+                                    sizes="(max-width: 1100px) 100vw, 383px"
                                 />
                             </div>
                         </article>

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 // Items in the COMPANY dropdown. To add one later, add one line here.
@@ -225,14 +226,14 @@ export default function Navbar({ page = "home" }) {
             </div>
 
             <nav className="nav-links" id="site-nav">
-                <a
+                <Link
                     href={`${base}#home`}
                     className={page === "home" ? "is-active" : undefined}
                     aria-current={page === "home" ? "page" : undefined}
                     onClick={handleNavClick}
                 >
                     HOME
-                </a>
+                </Link>
 
                 <div
                     className={aboutOpen ? "nav-item is-open" : "nav-item"}
@@ -251,7 +252,7 @@ export default function Navbar({ page = "home" }) {
                         if (!e.currentTarget.contains(e.relatedTarget)) setAboutOpen(false);
                     }}
                 >
-                    <a
+                    <Link
                         href="/overview"
                         className={aboutActive ? "about-link is-active" : "about-link"}
                         aria-current={page === "overview" ? "page" : undefined}
@@ -262,7 +263,7 @@ export default function Navbar({ page = "home" }) {
                     >
                         <span>COMPANY</span>
                         <span className="nav-arrow">› </span>
-                    </a>
+                    </Link>
 
                     {/* Tablet / phone only (hidden by CSS on desktop): expands the two options */}
                     <button
@@ -289,43 +290,43 @@ export default function Navbar({ page = "home" }) {
 
                         {ABOUT_MENU.map((item) => (
                             <li key={item.key}>
-                                <a
+                                <Link
                                     href={item.href}
                                     className={page === item.key ? "is-active" : undefined}
                                     aria-current={page === item.key ? "page" : undefined}
                                     onClick={handleNavClick}
                                 >
                                     {item.label}
-                                </a>
+                                </Link>
                             </li>
                         ))}
                     </ul>
                 </div>
 
-                <a
+                <Link
                     href="/products"
                     className={page === "products" ? "is-active" : undefined}
                     aria-current={page === "products" ? "page" : undefined}
                     onClick={handleNavClick}
                 >
                     PRODUCTS
-                </a>
-                <a
+                </Link>
+                <Link
                     href="/dealers"
                     className={page === "dealers" ? "is-active" : undefined}
                     aria-current={page === "dealers" ? "page" : undefined}
                     onClick={handleNavClick}
                 >
                     DEALERS
-                </a>
-                <a
+                </Link>
+                <Link
                     href="/events"
                     className={page === "events" ? "is-active" : undefined}
                     aria-current={page === "events" ? "page" : undefined}
                     onClick={handleNavClick}
                 >
                     EVENTS
-                </a>
+                </Link>
 
                 {/*<a
                     href="/contact"
@@ -339,9 +340,9 @@ export default function Navbar({ page = "home" }) {
 
                 {renderSearch("nav-search")}
 
-                <a href="/contact" className="contact-button" onClick={handleNavClick}>
+                <Link href="/contact" className="contact-button" onClick={handleNavClick}>
                     GET IN TOUCH
-                </a>
+                </Link>
             </nav>
         </header>
     );

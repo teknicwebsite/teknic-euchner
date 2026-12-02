@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function AboutIntro() {
     return (
         <section className="about-s2-section">
@@ -29,9 +31,12 @@ export default function AboutIntro() {
                 </div>
 
                 <div className="about-s2-media">
-                    <img
+                    <Image
                         src="/assets/about/about-s2-engineer.webp"
                         alt="Engineer checking machine data on a tablet in a manufacturing facility"
+                        width={736}
+                        height={736}
+                        sizes="(max-width: 1100px) 100vw, 595px"
                     />
                 </div>
             </div>

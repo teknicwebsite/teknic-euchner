@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /* No "use client" and no scroll code: the stacking is pure CSS (position: sticky),
    so scrolling stays 100% native and smooth.
 
@@ -62,13 +64,12 @@ export default function WhyTeknicSection() {
                             </div>
 
                             <div className="why-teknic-media">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                     src={row.image}
                                     alt=""
-                                    width="383"
-                                    height="190"
-                                    decoding="async"
+                                    width={383}
+                                    height={190}
+                                    sizes="(max-width: 1100px) 100vw, 383px"
                                     style={{ objectPosition: row.position }}
                                 />
                             </div>

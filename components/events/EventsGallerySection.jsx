@@ -53,7 +53,13 @@ export default function EventsGallerySection({ id, theme = "light", content }) {
                                     onClick={(e) => handleOpen(i, e)}
                                 >
                                     {small ? (
-                                        <img src={small} alt="" draggable={false} />
+                                        <img
+                                            src={small}
+                                            alt=""
+                                            loading="lazy"
+                                            decoding="async"
+                                            draggable={false}
+                                        />
                                     ) : null}
                                 </button>
                             );

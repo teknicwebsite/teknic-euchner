@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 
 function Marks() {
     return (
@@ -116,14 +117,13 @@ export default function ProductsBlock({ product, infoHeading, buttonLabel }) {
                             : undefined
                     }
                 >
-                    <img
+                    <Image
                         src={product.image}
                         alt={product.title}
-                        width="565"
-                        height="354"
-                        loading="lazy"
-                        decoding="async"
-                        draggable="false"
+                        width={565}
+                        height={354}
+                        sizes="(max-width: 600px) 92vw, (max-width: 1100px) 95vw, 565px"
+                        draggable={false}
                         style={
                             product.imageScale
                                 ? {

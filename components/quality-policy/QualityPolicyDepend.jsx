@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { QPOLICY_S6 } from "../../data/quality-policy";
 
 export default function QualityPolicyDepend() {
@@ -30,12 +31,13 @@ export default function QualityPolicyDepend() {
                 </div>
 
                 <div className="qpolicy-s6-media">
-                    <img
+                    <Image
                         className="qpolicy-s6-photo"
                         src={QPOLICY_S6.image.src}
                         alt={QPOLICY_S6.image.alt}
-                        loading="lazy"
-                        decoding="async"
+                        width={736}
+                        height={736}
+                        sizes="(max-width: 1100px) 100vw, 610px"
                     />
                 </div>
             </div>

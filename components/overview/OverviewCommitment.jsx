@@ -40,8 +40,12 @@ export default function OverviewCommitment() {
                         <li key={card.icon} className="overview-s8-card">
                             <span className="overview-s8-icon" aria-hidden="true">
                                 <img
-                                    src={`/assets/overview/overview-s8-icon-${card.icon}.svg`} width="40" height="40"
+                                    src={`/assets/overview/overview-s8-icon-${card.icon}.svg`}
+                                    width="40"
+                                    height="40"
                                     alt=""
+                                    loading="lazy"
+                                    decoding="async"
                                 />
                             </span>
 

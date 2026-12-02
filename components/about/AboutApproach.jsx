@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const ITEMS = [
     {
         label: "Understand:",
@@ -54,9 +56,12 @@ export default function AboutApproach() {
 
                 {/* ---------- Image ---------- */}
                 <div className="about-s7-media">
-                    <img
+                    <Image
                         src="/assets/about/about-s7-approach.webp"
                         alt="Technician in a hard hat and safety vest checking an industrial control cabinet with a tablet"
+                        width={1024}
+                        height={1024}
+                        sizes="(max-width: 1100px) 100vw, 610px"
                     />
                 </div>
             </div>

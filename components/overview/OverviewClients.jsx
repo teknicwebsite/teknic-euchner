@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const CLIENTS = [
     { src: "bfw", width: 320, height: 166, alt: "Bharat Fritz Werner" },
     { src: "schwing-stetter", width: 320, height: 104, alt: "Schwing Stetter" },
@@ -61,11 +63,13 @@ export default function OverviewClients() {
                 <ul className="overview-s7-grid">
                     {CLIENTS.map((client) => (
                         <li key={client.src} className="overview-s7-card">
-                            <img
+                            <Image
                                 className="overview-s7-logo"
                                 src={`/assets/overview/overview-s7-${client.src}.png`}
-                                alt={client.alt} width={client.width} height={client.height}
-                                loading="lazy"
+                                alt={client.alt}
+                                width={client.width}
+                                height={client.height}
+                                sizes="(max-width: 600px) 40vw, 160px"
                             />
                         </li>
                     ))}

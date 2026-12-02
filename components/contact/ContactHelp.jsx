@@ -56,7 +56,7 @@ export default function ContactHelp() {
                             <span className="about-s4-corner about-s4-corner--br" aria-hidden="true" />
 
                             <span className="contact-s2-icon">
-                                <img src={card.icon} alt="" width="18" height="18" />
+                                <img src={card.icon} alt="" width="18" height="18" loading="lazy" decoding="async" />
                             </span>
 
                             <div className="contact-s2-card-text">
