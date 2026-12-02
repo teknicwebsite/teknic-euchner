@@ -30,7 +30,7 @@ export default function AboutIntro() {
 
                 <div className="about-s2-media">
                     <img
-                        src="/assets/about/about-s2-engineer.jpg"
+                        src="/assets/about/about-s2-engineer.webp"
                         alt="Engineer checking machine data on a tablet in a manufacturing facility"
                     />
                 </div>

@@ -88,12 +88,12 @@ export default function OverviewAbout() {
                 <div className="overview-s2-media">
                     <img
                         className="overview-s2-photo overview-s2-photo--1"
-                        src="/assets/overview/overview-s2-facility-1.jpg"
+                        src="/assets/overview/overview-s2-facility-1.webp" width="736" height="1308"
                         alt="Trucks and workers at an industrial warehouse loading dock"
                     />
                     <img
                         className="overview-s2-photo overview-s2-photo--2"
-                        src="/assets/overview/overview-s2-facility-2.jpg"
+                        src="/assets/overview/overview-s2-facility-2.webp" width="1024" height="1024"
                         alt="Aerial view of an industrial manufacturing facility"
                     />
                 </div>

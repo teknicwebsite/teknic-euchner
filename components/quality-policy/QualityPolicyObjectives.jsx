@@ -33,6 +33,8 @@ export default function QualityPolicyObjectives() {
                 className="qpolicy-s3-bg"
                 src={image}
                 alt=""
+                width={735}
+                height={490}
                 loading="lazy"
                 decoding="async"
             />

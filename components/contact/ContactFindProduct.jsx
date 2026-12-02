@@ -7,7 +7,9 @@ export default function ContactFindProduct() {
             <div className="contact-s7-inner">
                 <div className="contact-s7-media">
                     <img
-                        src="/assets/about/about-s9-commitment.jpg"
+                        src="/assets/about/about-s9-commitment.webp"
+                        width="1024"
+                        height="1024"
                         alt="Technician holding a tablet beside a lathe machine"
                     />
                 </div>

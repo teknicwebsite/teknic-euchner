@@ -5,7 +5,7 @@ export default function DealersHelp() {
     return (
         <section className="dealers-s4">
             <Image
-                src="/assets/dealers/dealers-s4-arc.png"
+                src="/assets/dealers/dealers-s4-arc.webp"
                 alt=""
                 width={300}
                 height={100}
@@ -16,7 +16,7 @@ export default function DealersHelp() {
             <div className="dealers-s4-inner">
                 <div className="dealers-s4-media">
                     <Image
-                        src="/assets/about/about-s9-commitment.jpg"
+                        src="/assets/about/about-s9-commitment.webp"
                         alt="Technician operating a CNC machine"
                         fill
                         sizes="(max-width: 1100px) 100vw, 610px"

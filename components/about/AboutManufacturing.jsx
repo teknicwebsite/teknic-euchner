@@ -43,7 +43,7 @@ export default function AboutManufacturing() {
         >
             <div className="about-s5-media" aria-hidden="true">
                 <img
-                    src="/assets/about/about-s5-manufacturing-bg.jpg"
+                    src="/assets/about/about-s5-manufacturing-bg.webp"
                     alt=""
                 />
             </div>

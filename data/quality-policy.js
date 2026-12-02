@@ -13,7 +13,7 @@ export const QPOLICY_S2 = {
         "At Teknic Euchner, our policy is to deliver products and services that consistently meet and exceed the requirements and expectations of our customers.",
     ],
     image: {
-        src: "/assets/about/about-s2-engineer.jpg",
+        src: "/assets/about/about-s2-engineer.webp",
         alt: "Engineer in a hard hat checking quality data on a tablet beside a robotic arm in a manufacturing facility",
     },
 };
@@ -21,7 +21,9 @@ export const QPOLICY_S2 = {
 export const QPOLICY_S3 = {
     tag: "QUALITY OBJECTIVES",
     heading: ["Right First Time.", "Every Time."],
-    image: "/assets/quality-policy/quality-policy-s3-robot-arm.jpg",
+    image: "/assets/quality-policy/quality-policy-s3-robot-arm.webp",
+    imageWidth: 735,
+    imageHeight: 490,
     cards: [
         {
             icon: "people",
@@ -45,17 +47,23 @@ export const QPOLICY_S4 = {
     photos: [
         {
             pos: "large",
-            src: "/assets/quality-policy/quality-policy-s4-robot-arms.jpg",
+            src: "/assets/quality-policy/quality-policy-s4-robot-arms.webp",
+            width: 720,
+            height: 880,
             alt: "Orange robotic arms assembling parts on a production line in a bright factory",
         },
         {
             pos: "top",
-            src: "/assets/quality-policy/quality-policy-s4-machine-top.jpg",
+            src: "/assets/quality-policy/quality-policy-s4-machine-top.webp",
+            width: 736,
+            height: 1308,
             alt: "Industrial machine with a control panel in a manufacturing facility",
         },
         {
             pos: "bottom",
-            src: "/assets/quality-policy/quality-policy-s4-machine-bottom.jpg",
+            src: "/assets/quality-policy/quality-policy-s4-machine-bottom.webp",
+            width: 736,
+            height: 1308,
             alt: "Yellow and grey industrial machinery with piping in a factory",
         },
     ],

@@ -1,31 +1,31 @@
 const CLIENTS = [
-    { src: "bfw", alt: "Bharat Fritz Werner" },
-    { src: "schwing-stetter", alt: "Schwing Stetter" },
-    { src: "kennametal-1", alt: "Kennametal" },
-    { src: "micromatic", alt: "Micromatic Grinding" },
-    { src: "corob", alt: "Corob" },
+    { src: "bfw", width: 320, height: 166, alt: "Bharat Fritz Werner" },
+    { src: "schwing-stetter", width: 320, height: 104, alt: "Schwing Stetter" },
+    { src: "kennametal-1", width: 320, height: 60, alt: "Kennametal" },
+    { src: "micromatic", width: 320, height: 150, alt: "Micromatic Grinding" },
+    { src: "corob", width: 320, height: 98, alt: "Corob" },
 
-    { src: "pragati-1", alt: "Pragati" },
-    { src: "pragati-2", alt: "Pragati" },
-    { src: "jyoti", alt: "Jyoti" },
-    { src: "ams", alt: "AMS" },
-    { src: "electro-pneumatics", alt: "Electro Pneumatics" },
+    { src: "pragati-1", width: 320, height: 148, alt: "Pragati" },
+    { src: "pragati-2", width: 320, height: 148, alt: "Pragati" },
+    { src: "jyoti", width: 320, height: 86, alt: "Jyoti" },
+    { src: "ams", width: 320, height: 164, alt: "AMS" },
+    { src: "electro-pneumatics", width: 320, height: 238, alt: "Electro Pneumatics" },
 
-    { src: "ace-designers", alt: "ACE Designers" },
-    { src: "ambuja-cement", alt: "Ambuja Cement" },
-    { src: "ashok-leyland", alt: "Ashok Leyland" },
-    { src: "hero", alt: "Hero" },
-    { src: "kennametal-2", alt: "Kennametal" },
+    { src: "ace-designers", width: 320, height: 240, alt: "ACE Designers" },
+    { src: "ambuja-cement", width: 280, height: 280, alt: "Ambuja Cement" },
+    { src: "ashok-leyland", width: 320, height: 214, alt: "Ashok Leyland" },
+    { src: "hero", width: 320, height: 214, alt: "Hero" },
+    { src: "kennametal-2", width: 320, height: 178, alt: "Kennametal" },
 
-    { src: "tata-motors", alt: "Tata Motors" },
-    { src: "bajaj", alt: "Bajaj" },
-    { src: "hyt", alt: "HYT Engineering Company" },
-    { src: "honda", alt: "Honda" },
-    { src: "tvs", alt: "TVS" },
+    { src: "tata-motors", width: 320, height: 204, alt: "Tata Motors" },
+    { src: "bajaj", width: 320, height: 208, alt: "Bajaj" },
+    { src: "hyt", width: 320, height: 178, alt: "HYT Engineering Company" },
+    { src: "honda", width: 320, height: 168, alt: "Honda" },
+    { src: "tvs", width: 320, height: 114, alt: "TVS" },
 
-    { src: "wirtgen", alt: "Wirtgen Group" },
-    { src: "maruti-suzuki", alt: "Maruti Suzuki" },
-    { src: "mahindra", alt: "Mahindra" },
+    { src: "wirtgen", width: 320, height: 320, alt: "Wirtgen Group" },
+    { src: "maruti-suzuki", width: 320, height: 134, alt: "Maruti Suzuki" },
+    { src: "mahindra", width: 320, height: 178, alt: "Mahindra" },
 ];
 
 export default function OverviewClients() {
@@ -64,7 +64,7 @@ export default function OverviewClients() {
                             <img
                                 className="overview-s7-logo"
                                 src={`/assets/overview/overview-s7-${client.src}.png`}
-                                alt={client.alt}
+                                alt={client.alt} width={client.width} height={client.height}
                                 loading="lazy"
                             />
                         </li>

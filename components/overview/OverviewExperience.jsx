@@ -7,7 +7,7 @@ export default function OverviewExperience() {
             <div className="overview-s9-inner">
                 <div className="overview-s9-media">
                     <img
-                        src="/assets/overview/overview-s9-experience.jpg"
+                        src="/assets/overview/overview-s9-experience.webp"
                         alt="Teknic Euchner team member reviewing production on the factory floor"
                         width="610"
                         height="408"

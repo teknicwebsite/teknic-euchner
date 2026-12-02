@@ -13,6 +13,8 @@ export default function QualityPolicyCommitment() {
                             className={`qpolicy-s4-photo qpolicy-s4-photo--${photo.pos}`}
                             src={photo.src}
                             alt={photo.alt}
+                            width={photo.width}
+                            height={photo.height}
                             loading="lazy"
                             decoding="async"
                         />

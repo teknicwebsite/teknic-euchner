@@ -73,7 +73,7 @@ export default function AboutApplications() {
                     <div className="about-s4-media about-chg-4-media">
                         <img
                             className="about-chg-4-img"
-                            src="/assets/about/about-s4-control-gear.jpg"
+                            src="/assets/about/about-s4-control-gear.webp"
                             alt="Technician connecting a cable to an industrial control panel"
                         />
                     </div>

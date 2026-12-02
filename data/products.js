@@ -23,7 +23,7 @@ export const PRODUCTS = [
         number: "01",
         title: "Inductive Proximity Switches",
         subtitle: "Built for extreme conditions",
-        image: "/assets/home/control-gear-1.png",
+        image: "/assets/home/control-gear-1.webp",
         catalogue: "/catalogues/inductive-proximity-switches.pdf",
         paragraphs: [
             "Teknic Euchner’s Inductive Proximity Switches are solid-state, non-contact sensing devices that detect metallic targets without physical touch — eliminating mechanical wear and giving you maintenance-free, bounce-free switching signals even under continuous, high-speed cycling.",
@@ -76,7 +76,7 @@ export const PRODUCTS = [
         title: "Single Limit Switch - NG Series",
         subtitle: "Precision, reliability and versatility",
         catalogue: "/catalogues/single-limit-switch-ng-series.pdf",
-        image: "/assets/home/control-gear-2.png",
+        image: "/assets/home/control-gear-2.webp",
         // Figma: photo 531 x 354 at left 32 / top 23.5 inside the 595 x 400 box
         imageInset: { top: 23.5, right: 32, bottom: 22.5, left: 32 },
         paragraphs: [
@@ -126,7 +126,7 @@ export const PRODUCTS = [
         title: "Single Limit Switch - NK Series",
         subtitle: "Precision, reliability and versatility",
         catalogue: "/catalogues/single-limit-switch-nk-series.pdf",
-        image: "/assets/home/control-gear-3.png",
+        image: "/assets/home/control-gear-3.webp",
         // TODO: send the Figma image Properties for 03 (size, left, top) to set imageInset.
         paragraphs: [
             "Teknic’s NK Series Limit Switches are built to EN 50047, offering a compact, modular design where different actuators mount onto the same basic housing — giving you flexibility to standardize on one switch family across varied machine applications.",
@@ -173,7 +173,7 @@ export const PRODUCTS = [
         title: "Precision Single and Multiple Limit Switches",
         subtitle: "Precision and know-how, the basis for your confidence",
         catalogue: "/catalogues/precision-single-multiple-limit-switches.pdf",
-        image: "/assets/home/control-gear-4.png",
+        image: "/assets/home/control-gear-4.webp",
         // Estimated from the Figma screenshot (selection box). Send the Properties to confirm.
         imageInset: { top: 21, right: 43, bottom: 23, left: 45 },
         paragraphs: [
@@ -267,7 +267,7 @@ export const PRODUCTS = [
         number: "05",
         title: "Photoelectric Sensors",
         subtitle: "Precision light-based sensing for automation",
-        image: "/assets/home/control-gear-5.png",
+        image: "/assets/home/control-gear-5.webp",
         catalogue: "/catalogues/photoelectric-sensors.pdf",
         paragraphs: [
             "Teknic Euchner’s Photoelectric Sensors use an emitter-receiver light principle — infrared or red light is emitted, interrupted or reflected by a target, and the resulting change in the light signal is converted into a clean electrical switching output. They’re immune to ambient light interference and offer stock-reduction flexibility, since the standard programmable versions are easily interchangeable with most sensors available on the market.",
@@ -345,7 +345,7 @@ export const PRODUCTS = [
         number: "06",
         title: "Cable Connectors",
         subtitle: "Compact, robust, and engineered for performance",
-        image: "/assets/home/control-gear-6.png",
+        image: "/assets/home/control-gear-6.webp",
         // estimated from Figma: cables are about 1.3x larger and run to the left edge
         imageScale: 1.3,
         imageOrigin: "24% 39%",
@@ -396,7 +396,7 @@ export const PRODUCTS = [
         title: "STM Pro: Safety Switch",
         subtitle: "More than safety. Versatile and compact.",
         catalogue: "/catalogues/stm-pro.pdf",
-        image: "/assets/home/control-gear-7.png",
+        image: "/assets/home/control-gear-7.webp",
         // estimated from Figma: product is about 1.6x larger
         imageScale: 1.6,
         imageOrigin: "37% 40%",

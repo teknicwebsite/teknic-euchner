@@ -2,19 +2,19 @@ import Link from "next/link";
 
 const CARDS = [
     {
-        src: "/assets/about/about-s6-customer-satisfaction.jpg",
+        src: "/assets/about/about-s6-customer-satisfaction.webp",
         alt: "Robotic arm and automated assembly line in a manufacturing facility",
         title: "Customer Satisfaction",
         text: "We aim to build such confidence in our customers that Teknic Euchner becomes their clear & preferred choice. We listen to requirements, deliver on them reliably and support customers long after the order ships.",
     },
     {
-        src: "/assets/about/about-s6-right-first-time.jpg",
+        src: "/assets/about/about-s6-right-first-time.webp",
         alt: "Engineer pointing at a control panel while a colleague looks on",
         title: "Right First Time Quality",
         text: "Our goal is 100% right, first time and every time. Continual testing and computer controlled inspection help us catch issues early, and every product is checked before dispatch.",
     },
     {
-        src: "/assets/about/about-s6-continuous-improvement.jpg",
+        src: "/assets/about/about-s6-continuous-improvement.webp",
         alt: "Team of engineers reviewing technical drawings around a table",
         title: "Continuous Improvement",
         text: "We continually improve the effectiveness of our quality system through the total involvement of everyone in the organisation, including our suppliers.",

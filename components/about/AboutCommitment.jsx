@@ -16,7 +16,7 @@ export default function AboutCommitment() {
                 <div className="about-s9-media about-chg-9-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src="/assets/about/about-s9-commitment.jpg"
+                        src="/assets/about/about-s9-commitment.webp"
                         alt="Technician inspecting a lathe with a checklist on a tablet"
                         width="610"
                         height="479"

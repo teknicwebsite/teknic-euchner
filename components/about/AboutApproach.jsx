@@ -55,7 +55,7 @@ export default function AboutApproach() {
                 {/* ---------- Image ---------- */}
                 <div className="about-s7-media">
                     <img
-                        src="/assets/about/about-s7-approach.jpg"
+                        src="/assets/about/about-s7-approach.webp"
                         alt="Technician in a hard hat and safety vest checking an industrial control cabinet with a tablet"
                     />
                 </div>

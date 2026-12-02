@@ -5,7 +5,7 @@ export default function QualitySection() {
         <section id="quality" className="quality-section">
             <div className="quality-image-wrap">
                 <img
-                    src="/assets/home/teknic-quality.png"
+                    src="/assets/home/teknic-quality.webp"
                     alt="Precision machined component with TEKNIC branding"
                     className="quality-image"
                 />

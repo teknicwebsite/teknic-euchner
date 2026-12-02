@@ -16,7 +16,7 @@ export default function CertificationsSection() {
                 <div className="cert-logos">
                     <div className="cert-logo cert-logo--iso">
                         <img
-                            src="/assets/home/cert-iso.png"
+                            src="/assets/home/cert-iso.webp"
                             alt="ISO 9001:2015 certified company"
                             width="124.81"
                             height="124"
@@ -25,7 +25,7 @@ export default function CertificationsSection() {
 
                     <div className="cert-logo">
                         <img
-                            src="/assets/home/cert-ul.png"
+                            src="/assets/home/cert-ul.webp"
                             alt="UL certification mark"
                             width="124"
                             height="124"
@@ -34,7 +34,7 @@ export default function CertificationsSection() {
 
                     <div className="cert-logo">
                         <img
-                            src="/assets/home/cert-csa.png"
+                            src="/assets/home/cert-csa.webp"
                             alt="CSA certification mark"
                             width="124"
                             height="124"
@@ -43,7 +43,7 @@ export default function CertificationsSection() {
 
                     <div className="cert-logo cert-logo--bordered">
                         <img
-                            src="/assets/home/cert-gptw.png"
+                            src="/assets/home/cert-gptw.webp"
                             alt="Great Place To Work Certified, May 2024 to May 2025, India"
                             width="124"
                             height="124"

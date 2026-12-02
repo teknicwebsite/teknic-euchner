@@ -20,7 +20,7 @@ const products = [
     {
         label: "Inductive Proximity Switches",
         href: "/products#inductive-proximity-switches",
-        image: "/assets/home/control-gear-1.png",
+        image: "/assets/home/control-gear-1.webp",
         heading: "Reliable non-contact detection for automated machines.",
         desc: "Designed for control and positioning applications, our inductive proximity switches deliver precise object detection without physical contact.",
         button: "Explore Proximity Switches",
@@ -28,7 +28,7 @@ const products = [
     {
         label: "Single Limit Switches — NG Series",
         href: "/products#single-limit-switches-ng-series",
-        image: "/assets/home/control-gear-2.png",
+        image: "/assets/home/control-gear-2.webp",
         heading: "Precision switching for dependable machine control.",
         desc: "Robust construction, corrosion-resistant materials and high protection ratings make our limit switches suitable for demanding industrial environments.",
         button: "Explore NG Limit Switches",
@@ -36,7 +36,7 @@ const products = [
     {
         label: "Single Limit Switches — NK Series",
         href: "/products#single-limit-switches-nk-series",
-        image: "/assets/home/control-gear-3.png",
+        image: "/assets/home/control-gear-3.webp",
         heading: "Compact. Robust. Built for dependable switching.",
         desc: "Designed to meet demanding industrial requirements, NK Limit Switches offer flexible actuation, robust construction and options suited to safety-related applications.",
         button: "Explore NK Limit Switches",
@@ -44,7 +44,7 @@ const products = [
     {
         label: "Precision Single and Multiple Limit Switches",
         href: "/products#precision-single-and-multiple-limit-switches",
-        image: "/assets/home/control-gear-4.png",
+        image: "/assets/home/control-gear-4.webp",
         heading: "Engineered for accurate machine positioning.",
         desc: "Developed with decades of machine-tool expertise, these solutions provide reliable control and positioning for industrial machinery and equipment.",
         button: "Explore Precision Limit Switches",
@@ -52,7 +52,7 @@ const products = [
     {
         label: "Photoelectric Sensors",
         href: "/products#photoelectric-sensors",
-        image: "/assets/home/control-gear-5.png",
+        image: "/assets/home/control-gear-5.webp",
         heading: "Detect with precision. Respond with confidence.",
         desc: "Our photoelectric sensors use light-based detection to support reliable object sensing and automation across a range of industrial applications.",
         button: "Explore Photoelectric Sensors",
@@ -60,7 +60,7 @@ const products = [
     {
         label: "Cable Connectors",
         href: "/products#cable-connectors",
-        image: "/assets/home/control-gear-6.png",
+        image: "/assets/home/control-gear-6.webp",
         heading: "Dependable connections for demanding environments.", // proposed copy, confirm with client
         desc: "Our sensor and actuator cables are designed for demanding applications, including energy-chain environments, with options suited to different installation requirements.",
         button: "Explore Cable Connectors",
@@ -68,7 +68,7 @@ const products = [
     {
         label: "STM Pro",
         href: "/products#stm-pro",
-        image: "/assets/home/control-gear-7.png",
+        image: "/assets/home/control-gear-7.webp",
         heading: "Compact safety switching. Maximum functionality.",
         desc: "The STM Pro combines a compact design with guard-locking functionality, flexible installation and clear status indication for applications where machine safety matters.",
         button: "Explore STM Pro",

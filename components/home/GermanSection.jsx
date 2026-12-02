@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import ScrollButton from "./ScrollButton";
 
 const IMAGES = [
-    { src: "/assets/home/german-1.jpg", alt: "Workers on the production line at Teknic Euchner" },
-    { src: "/assets/home/german-2.jpg", alt: "Teknic Euchner employee holding safety glasses during a training session" },
-    { src: "/assets/home/german-3.jpg", alt: "Gloved hands testing a component on a power supply" },
-    { src: "/assets/home/german-4.jpg", alt: "Teknic Euchner manufacturing" }, // TODO: describe
-    { src: "/assets/home/german-5.jpg", alt: "Teknic Euchner manufacturing" }, // TODO: describe
-    { src: "/assets/home/german-6.jpg", alt: "Teknic Euchner manufacturing" }, // TODO: describe
+    { src: "/assets/home/german-1.webp", alt: "Workers on the production line at Teknic Euchner" },
+    { src: "/assets/home/german-2.webp", alt: "Teknic Euchner employee holding safety glasses during a training session" },
+    { src: "/assets/home/german-3.webp", alt: "Gloved hands testing a component on a power supply" },
+    { src: "/assets/home/german-4.webp", alt: "Teknic Euchner manufacturing" }, // TODO: describe
+    { src: "/assets/home/german-5.webp", alt: "Teknic Euchner manufacturing" }, // TODO: describe
+    { src: "/assets/home/german-6.webp", alt: "Teknic Euchner manufacturing" }, // TODO: describe
 ];
 
 const INTERVAL_MS = 3000;
