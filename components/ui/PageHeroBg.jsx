@@ -7,6 +7,7 @@ export default function PageHeroBg() {
             alt=""
             fill
             preload
+            fetchPriority="high"
             sizes="100vw"
             className="about-s1-bg"
             aria-hidden="true"
