@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { getDealers } from "../../lib/dealers";
-import DealersBackButton from "./DealersBackButton";
+import { DealersBackDelegate } from "./DealersBackButton";
 
 // third value true = always shown, "N/A" when the dealer has no value
 const FIELDS = [
@@ -62,7 +61,7 @@ export default async function DealersDetails() {
             className="dealers-s3-section"
             aria-label="Dealer details"
         >
-            <div className="dealers-s3-inner">
+            <DealersBackDelegate className="dealers-s3-inner">
                 {blocks.map((b) => (
                     <section
                         key={b.id}
@@ -109,11 +108,13 @@ export default async function DealersDetails() {
                                                 </p>
                                             </div>
                                             <div className="dealers-s2-card-icon" aria-hidden="true">
-                                                <Image
+                                                <img
                                                     src="/assets/overview/overview-s8-icon-customer-delight.svg"
                                                     alt=""
-                                                    width={40}
-                                                    height={40}
+                                                    width="40"
+                                                    height="40"
+                                                    loading="lazy"
+                                                    decoding="async"
                                                 />
                                             </div>
                                         </div>
@@ -128,7 +129,14 @@ export default async function DealersDetails() {
                                         </dl>
 
                                         <div className="dealers-s3-actions">
-                                            <DealersBackButton />
+                                            <button
+                                                type="button"
+                                                className="dealers-s3-back"
+                                                data-dealer-back="true"
+                                                aria-label="Back to dealer finder"
+                                            >
+                                                Back
+                                            </button>
                                             {href && (
                                                 <a
                                                     className="quality-button about-s6-button dealers-s3-call"
@@ -159,7 +167,7 @@ export default async function DealersDetails() {
                         </div>
                     </section>
                 ))}
-            </div>
+            </DealersBackDelegate>
         </section>
     );
 }

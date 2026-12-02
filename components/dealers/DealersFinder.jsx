@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 
 const ALL = "all";
 
@@ -500,11 +499,13 @@ export default function DealersFinder({ initialData = { regions: [] } }) {
                                                         <p className="dealers-s2-card-state">{b.name}</p>
                                                     </div>
                                                     <div className="dealers-s2-card-icon" aria-hidden="true">
-                                                        <Image
+                                                        <img
                                                             src="/assets/overview/overview-s8-icon-customer-delight.svg"
                                                             alt=""
-                                                            width={40}
-                                                            height={40}
+                                                            width="40"
+                                                            height="40"
+                                                            loading="lazy"
+                                                            decoding="async"
                                                         />
                                                     </div>
                                                 </div>

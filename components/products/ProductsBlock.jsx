@@ -97,7 +97,10 @@ export default function ProductsBlock({ product, infoHeading, buttonLabel }) {
 
             {/* tabs (products without tabs, like 07, skip this) */}
             {tabs.length > 0 && (
-                <ProductsTabs productId={product.id} tabs={tabs}>
+                <ProductsTabs
+                    productId={product.id}
+                    tabs={tabs.map((t, i) => (i === 0 ? { id: t.id, label: t.label } : t))}
+                >
                     <ProductsPanel productId={product.id} tab={tabs[0]} />
                 </ProductsTabs>
             )}
