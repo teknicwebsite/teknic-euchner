@@ -1,37 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, Suspense } from "react";
+import { Children, useCallback, useEffect, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import ProductsBlock from "./ProductsBlock";
-import { PRODUCTS, RANGE } from "../../data/products";
+import { RANGE } from "../../data/products";
 
 const ALL = "all";
 
 const normalize = (s) =>
     s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
-
-// Everything a visitor can read in a product, as one searchable string.
-function collectText(product) {
-    const parts = [product.title, product.subtitle, ...product.paragraphs];
-    (product.tabs || []).forEach((tab) => {
-        parts.push(tab.label);
-        tab.columns.forEach((col) =>
-            col.forEach((entry) => {
-                if (typeof entry === "string") parts.push(entry);
-                else if (entry.term) parts.push(entry.term, entry.description);
-                else if (entry.heading) parts.push(entry.heading, ...entry.items);
-            })
-        );
-    });
-    return normalize(parts.join(" "));
-}
-
-const INDEX = PRODUCTS.map((product) => ({ product, text: collectText(product) }));
-
-const OPTIONS = [
-    { id: ALL, label: RANGE.productDefault },
-    ...PRODUCTS.map((p) => ({ id: p.id, label: p.title })),
-];
 
 function SearchIcon() {
     return (
@@ -86,13 +62,18 @@ function ProductsSearchParamsSync({ onUrlQuery }) {
     return null;
 }
 
-export default function ProductsRange() {
+export default function ProductsRange({ items, children }) {
     const [query, setQuery] = useState("");
     const [selected, setSelected] = useState(ALL);
     const [open, setOpen] = useState(false);
     const [activeIdx, setActiveIdx] = useState(0);
     const fieldRef = useRef(null);
     const sectionRef = useRef(null);
+
+    const options = [
+        { id: ALL, label: RANGE.productDefault },
+        ...items.map((p) => ({ id: p.id, label: p.title })),
+    ];
 
     const handleUrlQuery = useCallback((urlQ) => {
         setQuery(urlQ);
@@ -102,20 +83,27 @@ export default function ProductsRange() {
         });
     }, []);
 
-    const total = PRODUCTS.length;
+    const total = items.length;
+    const childList = Children.toArray(children);
 
     const words = normalize(query).split(" ").filter(Boolean);
     const patterns = words.map(
         (w) => new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
     );
 
-    const visible = INDEX.filter(({ product, text }) => {
-        if (selected !== ALL && product.id !== selected) return false;
-        return patterns.every((p) => p.test(text));
-    }).map(({ product }) => product);
+    const visibleChildren =
+        selected === ALL && patterns.length === 0
+            ? childList
+            : items.reduce((acc, item, i) => {
+                if (selected !== ALL && item.id !== selected) return acc;
+                if (patterns.every((p) => p.test(item.text))) {
+                    acc.push(childList[i]);
+                }
+                return acc;
+            }, []);
 
-    const selectedIdx = Math.max(0, OPTIONS.findIndex((o) => o.id === selected));
-    const selectedLabel = OPTIONS[selectedIdx].label;
+    const selectedIdx = Math.max(0, options.findIndex((o) => o.id === selected));
+    const selectedLabel = options[selectedIdx].label;
 
     // close the list when clicking outside it
     useEffect(() => {
@@ -133,7 +121,7 @@ export default function ProductsRange() {
     };
 
     const choose = (idx) => {
-        setSelected(OPTIONS[idx].id);
+        setSelected(options[idx].id);
         setQuery("");
         setOpen(false);
     };
@@ -145,7 +133,7 @@ export default function ProductsRange() {
     };
 
     const onSelectKeyDown = (e) => {
-        const last = OPTIONS.length - 1;
+        const last = options.length - 1;
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();
             if (!open) return openList();
@@ -217,7 +205,7 @@ export default function ProductsRange() {
                                 <SearchIcon />
                             </div>
                             <p className="products-s2-count" aria-live="polite">
-                                {`Showing ${visible.length} of ${total} products`}
+                                {`Showing ${visibleChildren.length} of ${total} products`}
                             </p>
                         </div>
 
@@ -251,7 +239,7 @@ export default function ProductsRange() {
                                     role="listbox"
                                     aria-labelledby="products-s2-product"
                                 >
-                                    {OPTIONS.map((opt, i) => (
+                                    {options.map((opt, i) => (
                                         <li
                                             key={opt.id}
                                             id={`products-s2-opt-${i}`}
@@ -274,15 +262,8 @@ export default function ProductsRange() {
                     </div>
 
                     <div className="products-s2-list">
-                        {visible.length > 0 ? (
-                            visible.map((product) => (
-                                <ProductsBlock
-                                    key={product.id}
-                                    product={product}
-                                    infoHeading={RANGE.infoHeading}
-                                    buttonLabel={RANGE.buttonLabel}
-                                />
-                            ))
+                        {visibleChildren.length > 0 ? (
+                            visibleChildren
                         ) : (
                             <div className="products-s2-empty" role="status">
                                 <p className="products-s2-empty-text">No products match your search.</p>

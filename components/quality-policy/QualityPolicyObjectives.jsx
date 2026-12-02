@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { QPOLICY_S3 } from "../../data/quality-policy";
 
 /* People + sparkle icon: same paths as the Home "1989" Decades icon,
@@ -29,14 +30,13 @@ export default function QualityPolicyObjectives() {
 
     return (
         <section className="qpolicy-s3-section">
-            <img
+            <Image
                 className="qpolicy-s3-bg"
                 src={image}
                 alt=""
                 width={735}
                 height={490}
-                loading="lazy"
-                decoding="async"
+                sizes="100vw"
             />
 
             <div className="qpolicy-s3-inner">

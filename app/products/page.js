@@ -3,12 +3,38 @@ import Footer from "../../components/Footer";
 import ProductsHero from "../../components/products/ProductsHero";
 import ProductsCta from "../../components/products/ProductsCta";
 import ProductsRange from "../../components/products/ProductsRange";
+import ProductsBlock from "../../components/products/ProductsBlock";
+import { PRODUCTS, RANGE } from "../../data/products";
 
 export const metadata = {
     title: "Products | Teknic Euchner",
 };
 
+const normalize = (s) =>
+    s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+
+function collectText(product) {
+    const parts = [product.title, product.subtitle, ...product.paragraphs];
+    (product.tabs || []).forEach((tab) => {
+        parts.push(tab.label);
+        tab.columns.forEach((col) =>
+            col.forEach((entry) => {
+                if (typeof entry === "string") parts.push(entry);
+                else if (entry.term) parts.push(entry.term, entry.description);
+                else if (entry.heading) parts.push(entry.heading, ...entry.items);
+            })
+        );
+    });
+    return normalize(parts.join(" "));
+}
+
 export default function ProductsPage() {
+    const searchItems = PRODUCTS.map((p) => ({
+        id: p.id,
+        title: p.title,
+        text: collectText(p),
+    }));
+
     return (
         <>
             <Navbar page="products" />
@@ -17,7 +43,16 @@ export default function ProductsPage() {
                 <ProductsHero />
 
                 {/* Section 2: product range */}
-                <ProductsRange />
+                <ProductsRange items={searchItems}>
+                    {PRODUCTS.map((product) => (
+                        <ProductsBlock
+                            key={product.id}
+                            product={product}
+                            infoHeading={RANGE.infoHeading}
+                            buttonLabel={RANGE.buttonLabel}
+                        />
+                    ))}
+                </ProductsRange>
 
                 {/* Section 3: call to action */}
                 <ProductsCta
