@@ -16730,6 +16730,8 @@ textarea.contact-s4-control {
   }
 
   .about-s1-hero[aria-labelledby="overview-s1-title"] .about-s1-content {
+    top: auto;
+    left: auto;
     gap: 40px;
   }
 
