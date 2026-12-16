@@ -7,6 +7,11 @@ import QualityPolicyCta from "../../components/quality-policy/QualityPolicyCta";
 
 export const metadata = {
     title: "Quality Policy | Teknic Euchner",
+    description:
+        "Read Teknic Euchner's quality policy, quality objectives, and commitment to continual improvement and right-first-time manufacturing.",
+    alternates: {
+        canonical: "/quality-policy",
+    },
 };
 
 export default function QualityPolicyPage() {

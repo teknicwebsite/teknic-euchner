@@ -9,6 +9,11 @@ import { getEventPhotos } from "../../lib/events";
 
 export const metadata = {
     title: "Events | Teknic Euchner",
+    description:
+        "Explore Teknic Euchner company events, Labour Day celebrations, special occasions, and industry milestones bringing our teams together.",
+    alternates: {
+        canonical: "/events",
+    },
 };
 
 // If WordPress has photos for a category, show them.

@@ -3,6 +3,7 @@
 import "./globals.css";
 
 export const metadata = {
+    metadataBase: new URL("https://www.teknic-euchner.co.in"),
     title: "Teknic Euchner",
 };
 

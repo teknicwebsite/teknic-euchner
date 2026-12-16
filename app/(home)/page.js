@@ -12,6 +12,14 @@ import AboutCta from "../../components/about/AboutCta";
 import FindSolutionSection from "../../components/home/FindSolutionSection";
 import Footer from "../../components/Footer";
 
+export const metadata = {
+    description:
+        "Teknic Euchner develops and manufactures industrial sensing, switching, and control gear engineered for precision, durability, and reliable machine performance.",
+    alternates: {
+        canonical: "/",
+    },
+};
+
 export default function Home() {
     return (
         <>

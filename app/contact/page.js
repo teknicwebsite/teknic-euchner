@@ -9,6 +9,11 @@ import ContactTeam from "../../components/contact/ContactTeam";
 import ContactFindProduct from "../../components/contact/ContactFindProduct";
 export const metadata = {
     title: "Contact Us | Teknic Euchner",
+    description:
+        "Contact Teknic Euchner for product enquiries, application assistance, office locations, and direct support from our engineering and sales team.",
+    alternates: {
+        canonical: "/contact",
+    },
 };
 
 export default function ContactPage() {

@@ -1,10 +1,43 @@
 "use client";
 
-import { Children, useCallback, useEffect, useRef, useState, Suspense } from "react";
+import { Children, useCallback, useEffect, useMemo, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { RANGE } from "../../data/products";
 
 const ALL = "all";
+const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
+
+function getValidHash(validIds) {
+    const raw = window.location.hash.slice(1);
+    if (!raw) return null;
+    try {
+        const decoded = decodeURIComponent(raw);
+        return validIds.has(decoded) ? decoded : null;
+    } catch {
+        return null;
+    }
+}
+
+function isInteractiveTarget(target) {
+    if (!target || typeof target.tagName !== "string") return false;
+    const tag = target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") return true;
+    if (target.isContentEditable) return true;
+    const role = target.getAttribute?.("role");
+    return role === "option" || role === "tab" || role === "listbox";
+}
+
+function getStickyOffset(filtersEl) {
+    const nav = document.querySelector(".navbar");
+    const navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+    if (!filtersEl) return navBottom + 20;
+    const style = window.getComputedStyle(filtersEl);
+    if (style.position === "sticky") {
+        const stickyTop = parseFloat(style.top) || navBottom;
+        return Math.max(navBottom, stickyTop) + filtersEl.offsetHeight + 16;
+    }
+    return navBottom + 20;
+}
 
 const normalize = (s) =>
     s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
@@ -69,6 +102,11 @@ export default function ProductsRange({ items, children }) {
     const [activeIdx, setActiveIdx] = useState(0);
     const fieldRef = useRef(null);
     const sectionRef = useRef(null);
+    const filtersRef = useRef(null);
+    const pendingHashRef = useRef(null);
+    const navGenRef = useRef(0);
+    const userInteractedRef = useRef(false);
+    const validIds = useMemo(() => new Set(items.map((item) => item.id)), [items]);
 
     const options = [
         { id: ALL, label: RANGE.productDefault },
@@ -85,6 +123,148 @@ export default function ProductsRange({ items, children }) {
 
     const total = items.length;
     const childList = Children.toArray(children);
+
+    const scrollToProduct = useCallback((id, smooth = false) => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const offset = getStickyOffset(filtersRef.current);
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top, behavior: smooth && !reduce ? "smooth" : "auto" });
+        return true;
+    }, []);
+
+    useEffect(() => {
+        let raf1 = 0;
+        let raf2 = 0;
+        let cancelled = false;
+        let lastPop = { hash: null, time: 0 };
+
+        const markInteracted = () => {
+            userInteractedRef.current = true;
+            pendingHashRef.current = null;
+        };
+
+        const onKeyDown = (e) => {
+            if (!SCROLL_KEYS.has(e.key) || isInteractiveTarget(e.target)) return;
+            markInteracted();
+        };
+
+        const alignHash = (smooth) => {
+            const gen = ++navGenRef.current;
+            pendingHashRef.current = null;
+            cancelAnimationFrame(raf1);
+            cancelAnimationFrame(raf2);
+
+            const id = getValidHash(validIds);
+            if (!id) return;
+
+            if (!document.getElementById(id)) {
+                userInteractedRef.current = false;
+                pendingHashRef.current = { id, smooth, gen };
+                setSelected(ALL);
+                setQuery("");
+                return;
+            }
+
+            userInteractedRef.current = false;
+
+            raf1 = requestAnimationFrame(() => {
+                raf2 = requestAnimationFrame(() => {
+                    if (cancelled || userInteractedRef.current || navGenRef.current !== gen) return;
+                    if (getValidHash(validIds) !== id) return;
+                    scrollToProduct(id, smooth);
+
+                    if (!smooth && document.fonts?.ready) {
+                        document.fonts.ready.then(() => {
+                            if (cancelled || userInteractedRef.current || navGenRef.current !== gen) return;
+                            if (getValidHash(validIds) !== id) return;
+                            const target = document.getElementById(id);
+                            if (!target) return;
+                            const expectedOffset = getStickyOffset(filtersRef.current);
+                            if (Math.abs(target.getBoundingClientRect().top - expectedOffset) > 4) {
+                                scrollToProduct(id, false);
+                            }
+                        });
+                    }
+                });
+            });
+        };
+
+        const onHashChange = () => {
+            if (
+                lastPop.hash === window.location.hash &&
+                performance.now() - lastPop.time < 50
+            ) {
+                return;
+            }
+            alignHash(true);
+        };
+
+        const onPopState = () => {
+            lastPop = { hash: window.location.hash, time: performance.now() };
+            alignHash(false);
+        };
+
+        window.addEventListener("hashchange", onHashChange);
+        window.addEventListener("popstate", onPopState);
+        window.addEventListener("wheel", markInteracted, { passive: true });
+        window.addEventListener("touchstart", markInteracted, { passive: true });
+        window.addEventListener("pointerdown", markInteracted, { passive: true });
+        window.addEventListener("keydown", onKeyDown, { passive: true });
+
+        alignHash(false);
+
+        return () => {
+            cancelled = true;
+            navGenRef.current += 1;
+            pendingHashRef.current = null;
+            cancelAnimationFrame(raf1);
+            cancelAnimationFrame(raf2);
+            window.removeEventListener("hashchange", onHashChange);
+            window.removeEventListener("popstate", onPopState);
+            window.removeEventListener("wheel", markInteracted);
+            window.removeEventListener("touchstart", markInteracted);
+            window.removeEventListener("pointerdown", markInteracted);
+            window.removeEventListener("keydown", onKeyDown);
+        };
+    }, [validIds, scrollToProduct]);
+
+    useEffect(() => {
+        const pending = pendingHashRef.current;
+        if (!pending) return;
+
+        if (
+            userInteractedRef.current ||
+            navGenRef.current !== pending.gen ||
+            getValidHash(validIds) !== pending.id
+        ) {
+            pendingHashRef.current = null;
+            return;
+        }
+
+        if (!document.getElementById(pending.id)) return;
+        pendingHashRef.current = null;
+
+        let raf1 = 0;
+        let raf2 = 0;
+        raf1 = requestAnimationFrame(() => {
+            raf2 = requestAnimationFrame(() => {
+                if (
+                    userInteractedRef.current ||
+                    navGenRef.current !== pending.gen ||
+                    getValidHash(validIds) !== pending.id
+                ) {
+                    return;
+                }
+                scrollToProduct(pending.id, pending.smooth);
+            });
+        });
+        return () => {
+            cancelAnimationFrame(raf1);
+            cancelAnimationFrame(raf2);
+        };
+    }, [selected, query, validIds, scrollToProduct]);
 
     const words = normalize(query).split(" ").filter(Boolean);
     const patterns = words.map(
@@ -182,7 +362,7 @@ export default function ProductsRange({ items, children }) {
                 </div>
 
                 <div className="products-s2-content">
-                    <div className="products-s2-filters">
+                    <div className="products-s2-filters" ref={filtersRef}>
                         <div className="products-s2-field products-s2-field--search">
                             <label className="products-s2-label" htmlFor="products-s2-search">
                                 {RANGE.searchLabel}

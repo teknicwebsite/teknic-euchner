@@ -14,6 +14,11 @@ import WhyTeknicSection from "../../components/home/WhyTeknicSection";
 
 export const metadata = {
     title: "Overview | Teknic Euchner",
+    description:
+        "Learn about Teknic Euchner Electronics Pvt. Ltd., the Indian joint venture with Euchner Germany manufacturing precision industrial control gear since 1989.",
+    alternates: {
+        canonical: "/overview",
+    },
 };
 
 export default function OverviewPage() {

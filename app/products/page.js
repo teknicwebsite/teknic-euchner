@@ -8,6 +8,11 @@ import { PRODUCTS, RANGE } from "../../data/products";
 
 export const metadata = {
     title: "Products | Teknic Euchner",
+    description:
+        "Explore Teknic Euchner industrial control, sensing, and switching products including inductive proximity switches, limit switches, and safety solutions.",
+    alternates: {
+        canonical: "/products",
+    },
 };
 
 const normalize = (s) =>
