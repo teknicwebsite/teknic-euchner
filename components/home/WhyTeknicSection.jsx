@@ -70,6 +70,8 @@ export default function WhyTeknicSection() {
                                     width={383}
                                     height={190}
                                     sizes="(max-width: 1100px) 100vw, 383px"
+                                    loading="eager"
+                                    fetchPriority="low"
                                     style={{ objectPosition: row.position }}
                                 />
                             </div>

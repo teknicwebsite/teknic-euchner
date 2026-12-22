@@ -11,23 +11,36 @@ export default function OverviewAbout() {
         const el = sectionRef.current;
         if (!el) return;
 
-        if (typeof IntersectionObserver === "undefined") {
+        if (
+            typeof IntersectionObserver === "undefined" ||
+            el.getBoundingClientRect().top < window.innerHeight
+        ) {
             setVisible(true);
             return;
         }
 
+        let fallbackTimer;
+
         const observer = new IntersectionObserver(
             (entries) => {
                 if (entries[0].isIntersecting) {
+                    clearTimeout(fallbackTimer);
                     setVisible(true);
                     observer.disconnect(); // plays once
                 }
             },
-            { threshold: 0.35 }
+            { threshold: 0.05 }
         );
 
         observer.observe(el);
-        return () => observer.disconnect();
+        fallbackTimer = setTimeout(() => {
+            setVisible(true);
+            observer.disconnect();
+        }, 2000);
+        return () => {
+            clearTimeout(fallbackTimer);
+            observer.disconnect();
+        };
     }, []);
 
     return (
@@ -93,6 +106,8 @@ export default function OverviewAbout() {
                         width={736}
                         height={1308}
                         sizes="(max-width: 1100px) 46vw, 275px"
+                        loading="eager"
+                        fetchPriority="low"
                         alt="Trucks and workers at an industrial warehouse loading dock"
                     />
                     <Image
@@ -101,6 +116,8 @@ export default function OverviewAbout() {
                         width={1024}
                         height={1024}
                         sizes="(max-width: 1100px) 46vw, 275px"
+                        loading="eager"
+                        fetchPriority="low"
                         alt="Aerial view of an industrial manufacturing facility"
                     />
                 </div>
