@@ -36,7 +36,7 @@ export default function QualityPolicyObjectives() {
                 alt=""
                 width={735}
                 height={490}
-                sizes="100vw"
+                sizes="(max-width: 735px) 100vw, 735px"
             />
 
             <div className="qpolicy-s3-inner">

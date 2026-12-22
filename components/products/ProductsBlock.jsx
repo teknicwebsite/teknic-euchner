@@ -39,7 +39,7 @@ export default function ProductsBlock({ product, infoHeading, buttonLabel }) {
                     <p className="products-s2-sub">{product.subtitle}</p>
                 </div>
 
-                {product.catalogue ? (
+                {product.catalogue && (
                     <a
                         href={product.catalogue}
                         target="_blank"
@@ -48,13 +48,6 @@ export default function ProductsBlock({ product, infoHeading, buttonLabel }) {
                     >
                         {buttonLabel}
                     </a>
-                ) : (
-                    <button
-                        type="button"
-                        className="quality-button about-s6-button products-s2-button"
-                    >
-                        {buttonLabel}
-                    </button>
                 )}
             </div>
 

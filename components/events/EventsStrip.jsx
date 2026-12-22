@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 export default function EventsStrip({ items = [] }) {
     const galleryRef = useRef(null);
@@ -35,11 +36,13 @@ export default function EventsStrip({ items = [] }) {
             <div className="events-s2-viewport">
                 <div className={`events-s2-track${playing ? " is-playing" : ""}`}>
                     {items.map((item, i) => (
-                        <div key={`a-${i}`} className="events-s2-item">
+                        <div key={`a-${i}`} className="events-s2-item" style={{ position: "relative" }}>
                             {item.src ? (
-                                <img
+                                <Image
                                     src={item.src}
                                     alt={item.alt || ""}
+                                    fill
+                                    sizes="302px"
                                     loading="lazy"
                                     decoding="async"
                                     draggable={false}
@@ -53,12 +56,15 @@ export default function EventsStrip({ items = [] }) {
                         <div
                             key={`b-${i}`}
                             className="events-s2-item"
+                            style={{ position: "relative" }}
                             aria-hidden="true"
                         >
                             {item.src ? (
-                                <img
+                                <Image
                                     src={item.src}
                                     alt=""
+                                    fill
+                                    sizes="302px"
                                     loading="lazy"
                                     decoding="async"
                                     draggable={false}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import EventsSectionHeader from "./EventsSectionHeader";
 import EventsLightbox from "./EventsLightbox";
 
@@ -44,6 +45,7 @@ export default function EventsGallerySection({ id, theme = "light", content }) {
                                     key={i}
                                     type="button"
                                     className="events-s3-item"
+                                    style={{ position: "relative" }}
                                     aria-haspopup="dialog"
                                     aria-label={
                                         item.alt
@@ -53,9 +55,11 @@ export default function EventsGallerySection({ id, theme = "light", content }) {
                                     onClick={(e) => handleOpen(i, e)}
                                 >
                                     {small ? (
-                                        <img
+                                        <Image
                                             src={small}
                                             alt=""
+                                            fill
+                                            sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 304px"
                                             loading="lazy"
                                             decoding="async"
                                             draggable={false}

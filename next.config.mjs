@@ -1,6 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     devIndicators: false,
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "cms.teknic-euchner.co.in",
+                port: "",
+                pathname: "/wp-content/uploads/**",
+                search: "",
+            },
+        ],
+    },
     async redirects() {
         return [
             {
